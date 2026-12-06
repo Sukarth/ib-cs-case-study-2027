@@ -234,6 +234,29 @@ before starting the next page.
 
 Depth pass complete for all four challenge pages.
 
+**Convention added (2026-12-06): inline citations link to their source-list
+entry.** On challenge pages, every inline `(Author, Year)` mention in the
+text (not just the bibliography) is a link to that source's entry in
+`## Credible sources`, so a reader can jump straight from a claim to the
+exact reference backing it. Mechanism, verified working on GitHub before
+rolling out to all four pages:
+- Give each `## Credible sources` bullet a manually-chosen HTML anchor id,
+  placed right at the start of the bullet: `- <a id="src-ddpm"></a>**[Title](url)** — ...`
+- Link every inline mention to it: `([Ho, Jain & Abbeel, 2020](#src-ddpm))`.
+- **Use a self-chosen id, don't rely on GitHub's auto-generated heading
+  slug** — that mechanism is for `#`/`##`/`###` headings only (see the
+  heading-anchor rule above); these bibliography bullets aren't headings,
+  and author-name text full of commas/ampersands/parens is exactly the
+  kind of input that made heading-slug guessing unreliable elsewhere in
+  this repo. A manual id sidesteps that entirely.
+- Not every source needs an inline link — some are general background
+  reading only cited in the bibliography itself (e.g. a broad survey paper
+  used as further reading, not tied to one specific claim). Only link where
+  a real inline mention already exists or naturally belongs.
+- Verify with `grep -oc '<a id="..."></a>'` and `grep -oc 'href="#..."'`
+  against the live rendered page, same as any other link in this repo —
+  don't assume a new mechanism works without checking.
+
 ## Structure
 
 - `README.md` — the repo's front page *is* the section-by-section case
