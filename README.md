@@ -138,7 +138,7 @@ exam prompts):
    project goals.
 2. Computational efficiency — can existing infrastructure train/deploy
    the model without unacceptable delay or resource cost?
-3. [Training stability](notes/glossary.md#training-stability) — some models destabilize easily
+3. [Training stability](notes/glossary.md#training-stability) [📄](notes/ethics-and-training.md) — some models destabilize easily
    (repetitive/suboptimal output); more stable alternatives may cost more
    time/compute.
 4. Flexibility and scalability — adaptable across use cases (ads, concept
@@ -194,3 +194,6 @@ essay/short-answer themes — see [notes/exam-prep.md](notes/exam-prep.md).
   comparison of unconditional, text-to-image, class-conditional and
   image-to-image generation, plus character consistency (linked via 📄 at
   its mention above).
+- [notes/ethics-and-training.md](notes/ethics-and-training.md) — distinguishes dataset
+  curation, bias mitigation and training stability (linked via 📄 at its
+  mention above).
