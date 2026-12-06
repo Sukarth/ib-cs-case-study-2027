@@ -6,6 +6,12 @@ case study *"Generative AI for image creation—a diffuse vision"*
 Source PDF (copyrighted IBO material — do not add it to this repo, link only):
 https://faq.computersciencewiki.org/images/uploads/d_4_comsc_css_2606_1_e.pdf
 
+The booklet's *text*, not just the PDF file, is copyrighted: notes must
+paraphrase/summarize its content in original wording, never copy its
+sentences verbatim. Named terms, model names (DALL·E, DDPM, etc.) and the
+booklet's own vocabulary are fine to reuse — it's the prose expression that
+must not be lifted.
+
 ## Structure
 
 - `notes/` — derived study material: summary, glossary, diagrams, exam prep.
