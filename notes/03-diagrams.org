@@ -21,10 +21,11 @@ flowchart LR
     N6 -->|denoise| N7["Coherent photorealistic image"]
 #+END_SRC
 
-Key point: every "denoise" arrow is one pass of the *neural denoiser*
-(a CNN), trained to predict and remove a bit more noise each step. The
-*content* that emerges depends entirely on the training dataset, not the
-starting noise (the noise is just a random seed).
+Key points:
+- Each "denoise" arrow = one pass of the *neural denoiser* (a CNN).
+- The denoiser is trained to predict and remove a bit more noise each step.
+- *Content* is set by the training dataset, not the starting noise (the
+  noise is just a random seed).
 
 * Figure 2 — GAN architecture
 
@@ -39,10 +40,11 @@ flowchart LR
     L -.->|trains| D
 #+END_SRC
 
-Reading it: the generator only ever sees noise; the discriminator sees both
-real and fake images and has to tell them apart. The dotted lines show that
-the prediction error flows back to improve *both* networks — that feedback
-loop is the "adversarial dynamic".
+Reading it:
+- Generator only ever sees noise.
+- Discriminator sees both real and fake images and must tell them apart.
+- Dotted lines = prediction error flowing back to improve *both* networks —
+  that feedback loop is the "adversarial dynamic".
 
 * Model comparison (revision table)
 

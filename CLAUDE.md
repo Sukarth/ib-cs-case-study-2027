@@ -21,6 +21,10 @@ Source PDF: https://faq.computersciencewiki.org/images/uploads/d_4_comsc_css_260
   (VAEs, flow-based models) are HL only; everything else is SL + HL.
 - Commit messages in this repo should not include Claude co-authorship
   trailers.
+- Material must be *summarizing*: prefer concise bullet lists, tables and
+  diagrams over long prose paragraphs. A paragraph, if used at all to
+  connect ideas, should be 1-2 short sentences; otherwise break it into a
+  list.
 
 ## Audience / math level
 
