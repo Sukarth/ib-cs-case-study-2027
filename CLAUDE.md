@@ -24,18 +24,17 @@ Source PDF: https://faq.computersciencewiki.org/images/uploads/d_4_comsc_css_260
 
 ## Audience / math level
 
-The students only know **univariate functions and their optimization**
-(single-variable derivatives, finding minima/maxima of f(x)). They have
-**no** multivariate calculus and **no** linear algebra (no vectors-as-
-mathematical-objects, no matrices, no dot products, no eigenvalues). The
-topic is inherently mathematical, but all explanations must stay at or below
-the univariate-optimization level:
+The students know **univariate functions and their optimization**
+(single-variable derivatives, finding minima/maxima of f(x)) and **vectors**,
+including the **dot product**. They have **no** matrices/linear algebra
+beyond that (no matrix notation/operations, no eigenvalues, no general
+vector spaces of transformations). The topic is inherently mathematical, but
+all explanations must stay at or below that level:
 
 - OK: "the denoiser is trained to minimize an error", "noise is random
-  values added to each pixel", "a vector is just a list of numbers".
-- Avoid: gradients/partial derivatives over many parameters, matrix
-  notation/operations, dot products, eigenvectors, describing latent space
-  via linear-algebra structure (describe it informally instead).
-- Where a concept genuinely needs multivariate/matrix reasoning to be
-  precise, explain it qualitatively instead of introducing the formal
-  machinery.
+  values added to each pixel", vectors and dot products used directly
+  (e.g. a noise vector, measuring similarity via a dot product).
+- Avoid: matrix notation/operations (weight matrices, matrix multiplication),
+  eigenvectors, gradients/partial derivatives over many parameters.
+- Where a concept genuinely needs matrix reasoning to be precise, explain it
+  qualitatively instead of introducing the formal machinery.
