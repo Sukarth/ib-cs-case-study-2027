@@ -81,16 +81,31 @@ must not be lifted.
   already has a glossary entry (or needs one), add it if not, then look up
   its real anchor (via the method above) before linking — don't guess it.
 - A term that has its own one-page deep dive (see Structure above) gets a
-  small 📄 link immediately after its normal glossary link at the term's
-  first mention, e.g.
+  small 📄 link, e.g.
   `[segmentation maps](notes/glossary.md#segmentation-map) [📄](notes/segmentation-maps.md)`
   — the glossary link stays the primary one; 📄 is a secondary "read more"
-  pointer. When a page covers several glossary terms together (e.g.
-  `diffusion-models.md` covers Diffusion model, DDPM, Denoising and Noise
-  injection), add only **one** 📄 marker for that page, at the primary/title
-  term's first mention — don't repeat it after every covered sub-term, that
-  just clutters the text for no benefit. Also add the new deep-dive file to
-  the "Further study material" list in `README.md`.
+  pointer. **Place it at the most logical spot, not necessarily the literal
+  first mention**: if `README.md` has a section heading dedicated to that
+  topic (e.g. `## Diffusion models (SL + HL)`), put the marker on that
+  heading — `## Diffusion models (SL + HL) [📄](notes/diffusion-models.md)` —
+  even if the term was mentioned in passing earlier (e.g. the intro
+  paragraph). A reader looking for "more on this" checks the section that's
+  *about* the topic, not a one-line teaser mention higher up; a marker only
+  on the teaser was a real mistake made and corrected in this repo
+  (2026-12-06). Only fall back to "first mention in running text" when
+  there's no dedicated section/heading for the topic at all. When a page
+  covers several glossary terms together (e.g. `diffusion-models.md` covers
+  Diffusion model, DDPM, Denoising and Noise injection), add only **one** 📄
+  marker *per section* — don't repeat it after every covered sub-term within
+  the same section. But if the page's covered terms are themselves split
+  across multiple distinct `README.md` sections (e.g.
+  `ethics-and-training.md` covers Training stability, discussed under
+  "## Evaluating generative AI models", *and* Dataset curation/Bias
+  mitigation, discussed under "## Ethical and legal considerations"), put a
+  marker in each relevant section heading — one page, multiple legitimate
+  entry points.
+  Also add the new deep-dive file to the "Further study material" list in
+  `README.md`.
 
 ## Planned: concept deep-dive pages
 

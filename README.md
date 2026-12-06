@@ -11,11 +11,11 @@ link only; notes below paraphrase it, they don't quote it):
 Scenario company: Visionary Studios, a creative design company evaluating
 generative AI to produce images for advertising campaigns, concept art and
 digital media. They compare
-[diffusion models](notes/glossary.md#diffusion-model) [📄](notes/diffusion-models.md),
-[GANs](notes/glossary.md#generative-adversarial-network-gan) [📄](notes/gan-mechanics.md)
-(HL) and [hybrid models](notes/glossary.md#hybrid-model) [📄](notes/hybrid-models.md)
+[diffusion models](notes/glossary.md#diffusion-model),
+[GANs](notes/glossary.md#generative-adversarial-network-gan)
+(HL) and [hybrid models](notes/glossary.md#hybrid-model)
 (HL), each offering unique capabilities in
-[image generation](notes/glossary.md#image-generation) [📄](notes/conditioning-image-generation.md).
+[image generation](notes/glossary.md#image-generation).
 
 ## Level notes
 
@@ -24,7 +24,7 @@ digital media. They compare
   as the deep-focus topics (VAEs/flow-based only need broad understanding).
 - Unless marked (HL only) below, a section is examinable at both SL and HL.
 
-## Image generation techniques
+## Image generation techniques [📄](notes/conditioning-image-generation.md)
 
 ### [Text-to-image generation](notes/glossary.md#text-to-image-generation-appendix-only)
 
@@ -53,7 +53,7 @@ Exam angle: be ready to classify a described scenario as conditional vs
 unconditional, and pick the right conditional sub-type (class label vs
 image-to-image).
 
-## Diffusion models (SL + HL)
+## Diffusion models (SL + HL) [📄](notes/diffusion-models.md)
 
 - Generate images via an iterative [denoising](notes/glossary.md#denoising-appendix-only) process.
 - Start from [noise injection](notes/glossary.md#noise-injection): random noise as the starting point.
@@ -75,7 +75,7 @@ Exam angle: explain why diffusion models need many sequential steps, and
 what that costs computationally; explain the role of the training dataset in
 determining output content.
 
-## Generative adversarial networks — GANs (HL only, lines 48–59)
+## Generative adversarial networks — GANs (HL only, lines 48–59) [📄](notes/gan-mechanics.md)
 
 Two neural networks trained against each other:
 
@@ -100,7 +100,7 @@ Exam angle: explain the adversarial training loop in your own words;
 define and explain the consequence of mode collapse; this is a classic
 "describe how X works" / "explain a problem with X" pairing.
 
-## Hybrid models (HL only, lines 60–75)
+## Hybrid models (HL only, lines 60–75) [📄](notes/hybrid-models.md)
 
 Combine more than one generative approach to overcome a single model's
 limitations — better quality, more control over attributes, more flexibility.
@@ -144,14 +144,14 @@ exam prompts):
 4. Flexibility and scalability — adaptable across use cases (ads, concept
    art, branded assets) and scalable to future demand?
 5. Consistency — needed for brand identity/artistic coherence:
-   - [Character consistency](notes/glossary.md#character-consistency): same character/motif must look
+   - [Character consistency](notes/glossary.md#character-consistency) [📄](notes/conditioning-image-generation.md): same character/motif must look
      uniform across many images;
      [embedding-based approaches](notes/glossary.md#embedding-based-approach-appendix-only)
      help with this.
    - Style adherence: conditional/text-to-image models must keep
      generated output aligned to the prompt's intended style.
 
-## Ethical and legal considerations
+## Ethical and legal considerations [📄](notes/ethics-and-training.md)
 
 1. [Dataset curation](notes/glossary.md#dataset-curation) — training data must be vetted to exclude
    copyrighted material and satisfy IP law.
@@ -193,10 +193,10 @@ essay/short-answer themes — see [notes/exam-prep.md](notes/exam-prep.md).
 - [notes/conditioning-image-generation.md](notes/conditioning-image-generation.md) — one-page
   comparison of unconditional, text-to-image, class-conditional and
   image-to-image generation, plus character consistency (linked via 📄 at
-  its mention above).
+  its mentions above).
 - [notes/ethics-and-training.md](notes/ethics-and-training.md) — distinguishes dataset
   curation, bias mitigation and training stability (linked via 📄 at its
-  mention above).
+  mentions above).
 - [notes/convolutional-neural-networks.md](notes/convolutional-neural-networks.md) — one-page
   explanation of CNNs with a sliding-filter example, and why they're the
   usual choice of denoiser (linked via 📄 at its mention above).
