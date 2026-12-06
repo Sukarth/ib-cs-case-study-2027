@@ -87,7 +87,16 @@ next.
       2020 (DDPM paper), Song/Meng/Ermon 2020 (DDIM paper), MIT Technology
       Review 2025 (measured energy cost) — all fetched and verified live
       before citing.
-- [ ] `challenge-dataset-ethics.md`
+- [x] `challenge-dataset-ethics.md` — done, pushed. Sources: Mayer Brown
+      legal analysis of Getty Images v Stability AI (2025), Girrbach et al.
+      2025 gender-bias study (arXiv), PBS NewsHour Dec 2023 (Stanford
+      Internet Observatory's LAION dataset finding) — all fetched and
+      verified live before citing. Note: a Nature/Scientific Reports
+      article was found first but dropped because WebFetch hit a
+      cookie-consent redirect loop and couldn't confirm it was actually
+      readable — don't cite a source that can't be positively verified,
+      swap in an equally credible alternative instead (here: the arXiv
+      paper).
 - [ ] `challenge-gan-balance.md`
 - [ ] `challenge-hybrid-tradeoffs.md`
 

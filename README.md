@@ -171,6 +171,7 @@ SL + HL:
   [📄](notes/challenge-diffusion-cost.md)
 - Navigating ethical issues of large training datasets — IP and
   [bias mitigation](notes/glossary.md#bias-mitigation) specifically.
+  [📄](notes/challenge-dataset-ethics.md)
 
 HL only:
 - Balancing generator vs. discriminator performance in GANs to get realistic
