@@ -1,23 +1,177 @@
 #+TITLE: IB Computer Science Case Study 2027 — Summary Material
 
-Study material for the IB Computer Science case study "Generative AI for
+Revision material for the IB Computer Science case study "Generative AI for
 image creation—a diffuse vision" (exam code 5527–4420), used for HL/SL
 Paper 1 in May and November 2027.
 
 Source document (copyrighted IBO material — not redistributed in this repo,
-link only): [[https://faq.computersciencewiki.org/images/uploads/d_4_comsc_css_2606_1_e.pdf]]
+link only; notes below paraphrase it, they don't quote it):
+[[https://faq.computersciencewiki.org/images/uploads/d_4_comsc_css_2606_1_e.pdf]]
 
-* Contents
-
-- [[file:notes/01-summary.org][notes/01-summary.org]] — section-by-section summary, tagged SL/HL.
-- [[file:notes/02-glossary.org][notes/02-glossary.org]] — every term from the booklet's terminology list, defined.
-- [[file:notes/03-diagrams.org][notes/03-diagrams.org]] — redrawn versions of Figure 1 (diffusion denoising) and
-  Figure 2 (GAN architecture) as Mermaid diagrams, plus a model-comparison table.
-- [[file:notes/04-exam-prep.org][notes/04-exam-prep.org]] — likely question angles, command terms, and a
-  self-test checklist.
+Scenario company: *Visionary Studios*, a creative design company evaluating
+generative AI to produce images for advertising campaigns, concept art and
+digital media. They compare *diffusion models*, *GANs* (HL) and
+*hybrid models* (HL).
 
 * Level notes
 
 - *SL*: everything except GANs and hybrid models.
 - *HL*: all sections, with GANs, VAEs, flow-based models and hybrid models
   as the deep-focus topics (VAEs/flow-based only need broad understanding).
+- Unless marked *(HL only)* below, a section is examinable at both SL and HL.
+
+* Image generation techniques
+
+** Text-to-image generation
+
+- Generates an image from a text prompt (e.g. DALL·E, Stable Diffusion).
+- Lets a user translate a written description into a visual output.
+- Good for: concept art, advertising — anything needing a specific theme/style.
+
+** Conditional image generation
+
+Generates images constrained by a specific input, so the output matches a
+predefined objective or style. Inputs can be:
+- *Class labels* → /class-conditional models/ generate a specific category
+  of image (e.g. "a dog", "a landscape").
+- *Sketches / segmentation maps* → *image-to-image translation* turns one
+  image type into another (sketch → realistic render, black-and-white → colour).
+
+** Unconditional image generation
+
+- No predefined input at all — the model generates purely from patterns
+  learned during training, i.e. it samples from what it learned, unguided.
+- Useful for: exploratory/abstract creativity, novel unexpected visuals, and
+  generating *synthetic training datasets* for other AI models.
+
+*Exam angle*: be ready to classify a described scenario as conditional vs
+unconditional, and pick the right conditional sub-type (class label vs
+image-to-image).
+
+* Diffusion models (SL + HL)
+
+- Generate images via an *iterative denoising process*.
+- Start from *noise injection*: random noise as the starting point.
+- A *neural denoiser* — typically a *CNN* — repeatedly refines the noisy
+  image over many steps until it becomes a coherent output (see
+  [[file:notes/02-diagrams.org::*Figure 1 — Diffusion model denoising process][Figure 1 in notes/02-diagrams.org]]).
+- What the model produces is determined by its *training data*: a model
+  trained on animals reveals cats/dogs; trained on cities, it reveals urban
+  scenes.
+- Strength: photorealistic output quality.
+- Weakness: the iterative, step-by-step nature is *computationally expensive*
+  — this is the central engineering trade-off for diffusion models, and a
+  named "challenge" in the case study.
+- Modern diffusion models formalize this with the *denoising diffusion
+  probabilistic model (DDPM)*: a formal model of gradually adding noise
+  (training) and gradually removing it (generation).
+
+*Exam angle*: explain /why/ diffusion models need many sequential steps, and
+what that costs computationally; explain the role of the training dataset in
+determining output content.
+
+* Generative adversarial networks — GANs (HL only, lines 48–59)
+
+Two neural networks trained *against each other*:
+
+| Network           | Role                                                                                    |
+|-------------------+------------------------------------------------------------------------------------------|
+| *Generator*       | Takes a *D-dimensional noise vector* and transforms it into a candidate (fake) image.   |
+| *Discriminator*   | Compares candidate images against real training images and predicts real vs. fake.      |
+
+- This is the *adversarial dynamic*: the generator improves by learning to
+  fool the discriminator; the discriminator improves by learning to catch
+  fakes. Training pushes both networks to improve together.
+- Strength: produces sharp, high-quality images.
+- Weakness: training is *unstable* and prone to *mode collapse* — the
+  generator settles on producing only a narrow range of outputs instead of
+  the full diversity of the training data (e.g. it only ever generates one
+  type of face). Various mitigation techniques exist for this.
+
+See [[file:notes/02-diagrams.org::*Figure 2 — GAN architecture][Figure 2 in notes/02-diagrams.org]] for the redrawn architecture diagram.
+
+*Exam angle*: explain the adversarial training loop in your own words;
+define and explain the consequence of mode collapse; this is a classic
+"describe how X works" / "explain a problem with X" pairing.
+
+* Hybrid models (HL only, lines 60–75)
+
+Combine more than one generative approach to overcome a single model's
+limitations — better quality, more control over attributes, more flexibility.
+
+- *Variational autoencoders (VAEs)*
+  - Learn to represent images in a *latent space*: a compressed,
+    organized encoding where /similar images sit close together/.
+  - Generating/modifying images = moving around in or sampling from that
+    latent space.
+  - Best when: flexibility, experimentation, artistic exploration matter.
+
+- *Flow-based models*
+  - Learn an *exact, reversible mapping* between random noise and a
+    realistic image (no information loss either direction).
+  - Because it's reversible, you can trace exactly how a given image was
+    formed from its noise origin.
+  - Best when: precision, reproducibility, transparency of the generation
+    process matter.
+
+- A hybrid model mixes VAEs, flow-based models, GANs and/or diffusion models
+  to get more *reliable, consistent, high-quality* output than any one
+  approach alone.
+
+*HL note from the booklet*: HL students need deep knowledge of diffusion
+models, GANs and hybrid models, but only a *broad* understanding of VAEs
+and flow-based models individually (know what they're for and their one key
+mechanism — latent space vs. reversible mapping — not deep internals).
+
+* Evaluating generative AI models
+
+Visionary Studios' evaluation criteria (good source of "evaluate/discuss"
+exam prompts):
+
+1. *Output quality* — resolution, photorealism, stylistic coherence with
+   project goals.
+2. *Computational efficiency* — can existing infrastructure train/deploy
+   the model without unacceptable delay or resource cost?
+3. *Training stability* — some models destabilize easily (repetitive/
+   suboptimal output); more stable alternatives may cost more time/compute.
+4. *Flexibility and scalability* — adaptable across use cases (ads, concept
+   art, branded assets) and scalable to future demand?
+5. *Consistency* — needed for brand identity/artistic coherence:
+   - *Character consistency*: same character/motif must look uniform
+     across many images; *embedding-based approaches* help with this.
+   - *Style adherence*: conditional/text-to-image models must keep
+     generated output aligned to the prompt's intended style.
+
+* Ethical and legal considerations
+
+1. *Dataset curation* — training data must be vetted to exclude
+   copyrighted material and satisfy IP law.
+2. *Bias and fairness* — datasets must be checked for biases that would
+   cause exclusionary or inaccurate representation in outputs.
+3. *Transparency and AI disclosure* — Visionary Studios needs clear policy
+   on disclosing AI-generated content to clients/audiences to preserve trust.
+
+* Challenges faced (as framed by the booklet)
+
+*SL + HL:*
+- Managing the iterative denoising process in diffusion models and its
+  computational cost for photorealistic images.
+- Navigating ethical issues of large training datasets — IP and bias
+  mitigation specifically.
+
+*HL only:*
+- Balancing generator vs. discriminator performance in GANs to get realistic
+  images (i.e. avoiding instability/mode collapse in practice).
+- Evaluating how a hybrid model could balance the strengths/weaknesses of
+  VAEs, GANs, flow-based models and diffusion models.
+
+These four bullets are effectively the examiners' hint list for likely
+essay/short-answer themes — see [[file:notes/03-exam-prep.org][notes/03-exam-prep.org]].
+
+* Further study material
+
+- [[file:notes/01-glossary.org][notes/01-glossary.org]] — every term from the booklet's terminology list, defined.
+- [[file:notes/02-diagrams.org][notes/02-diagrams.org]] — redrawn versions of Figure 1 (diffusion denoising) and
+  Figure 2 (GAN architecture) as Mermaid diagrams, plus a model-comparison table.
+- [[file:notes/03-exam-prep.org][notes/03-exam-prep.org]] — likely question angles, command terms, and a
+  self-test checklist.

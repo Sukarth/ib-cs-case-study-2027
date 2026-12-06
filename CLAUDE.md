@@ -14,7 +14,11 @@ must not be lifted.
 
 ## Structure
 
-- `notes/` — derived study material: summary, glossary, diagrams, exam prep.
+- `README.org` — the repo's front page *is* the section-by-section case
+  study summary (tagged SL/HL), not just an index. Keep it that way: when a
+  case-study section changes, edit it here, not in a separate summary file.
+- `notes/` — supporting study material that isn't the summary itself:
+  `01-glossary.org`, `02-diagrams.org`, `03-exam-prep.org`.
 - `.agent-shell/transcripts/` — full history of Claude Code sessions run in
   this repo, kept under version control so it's available across machines.
 
