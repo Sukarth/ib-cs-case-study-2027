@@ -40,14 +40,17 @@ must not be lifted.
   - Whole file: `[[file:relative/path.org][description]]`.
   - Specific heading: `[[file:relative/path.org::*Exact Heading Text][description]]`
     (heading text must match the target verbatim).
-- Every term the booklet italicizes at first mention is defined in
-  `notes/01-glossary.org`, one heading per term (so it's a safe link target —
-  plain `<<anchor>>` targets inside a table risk showing up as literal text
-  on GitHub's org renderer, headings don't). Link each such term at its
-  first natural mention elsewhere in the material to its glossary heading,
-  e.g. `*[[file:notes/01-glossary.org::*Mode collapse][mode collapse]]*`.
-  When a new case-study term is introduced into the material, check whether
-  the booklet italicizes it; if so, add a glossary entry and link it.
+- Every term the booklet italicizes at first mention — plus 3 appendix-only
+  extras — is defined in `notes/01-glossary.org`, one heading per term (so
+  it's a safe link target — plain `<<anchor>>` targets inside a table risk
+  showing up as literal text on GitHub's org renderer, headings don't).
+  **Any file in this repo** that mentions a term with a glossary entry must
+  link its *first* occurrence *within that file* to the glossary heading,
+  e.g. `*[[file:notes/01-glossary.org::*Mode collapse][mode collapse]]*`
+  (path is relative to the linking file, so files inside `notes/` drop the
+  `notes/` prefix). Don't link every repeat within the same file — only the
+  first. When a new case-study term is introduced anywhere in the material,
+  check whether it already has a glossary entry (or needs one) and link it.
 
 ## Audience / math level
 

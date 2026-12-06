@@ -26,7 +26,7 @@ digital media. They compare
 
 * Image generation techniques
 
-** Text-to-image generation
+** [[file:notes/01-glossary.org::*Text-to-image generation][Text-to-image generation]]
 
 - Generates an image from a text prompt (e.g. DALL·E, Stable Diffusion).
 - Lets a user translate a written description into a visual output.
@@ -55,7 +55,7 @@ image-to-image).
 
 * Diffusion models (SL + HL)
 
-- Generate images via an *iterative denoising process*.
+- Generate images via an *iterative [[file:notes/01-glossary.org::*Denoising][denoising]] process*.
 - Start from *[[file:notes/01-glossary.org::*Noise injection][noise injection]]*: random noise as the starting point.
 - A *neural denoiser* — typically a *[[file:notes/01-glossary.org::*Convolutional neural network (CNN)][CNN]]* — repeatedly refines
   the noisy image over many steps until it becomes a coherent output (see
@@ -146,7 +146,9 @@ exam prompts):
    art, branded assets) and scalable to future demand?
 5. *Consistency* — needed for brand identity/artistic coherence:
    - *[[file:notes/01-glossary.org::*Character consistency][Character consistency]]*: same character/motif must look
-     uniform across many images; *embedding-based approaches* help with this.
+     uniform across many images;
+     *[[file:notes/01-glossary.org::*Embedding-based approach][embedding-based approaches]]*
+     help with this.
    - *Style adherence*: conditional/text-to-image models must keep
      generated output aligned to the prompt's intended style.
 
