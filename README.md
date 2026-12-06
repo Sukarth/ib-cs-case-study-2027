@@ -36,7 +36,7 @@ digital media. They compare
 
 Generates images constrained by a specific input, so the output matches a
 predefined objective or style. Inputs can be:
-- **Class labels** → _class-conditional models_ generate a specific category
+- **Class labels** → class-conditional models generate a specific category
   of image (e.g. "a dog", "a landscape").
 - **Sketches / [segmentation maps](notes/01-glossary.md#segmentation-map)** →
   [image-to-image translation](notes/01-glossary.md#image-to-image-translation)
@@ -71,7 +71,7 @@ image-to-image).
   formal model of gradually adding noise (training) and gradually removing it
   (generation).
 
-**Exam angle**: explain _why_ diffusion models need many sequential steps, and
+**Exam angle**: explain why diffusion models need many sequential steps, and
 what that costs computationally; explain the role of the training dataset in
 determining output content.
 
@@ -107,7 +107,7 @@ limitations — better quality, more control over attributes, more flexibility.
 
 - [Variational autoencoders (VAEs)](notes/01-glossary.md#variational-autoencoder-vae)
   - Learn to represent images in a [latent space](notes/01-glossary.md#latent-space): a compressed,
-    organized encoding where _similar images sit close together_.
+    organized encoding where similar images sit close together.
   - Generating/modifying images = moving around in or sampling from that
     latent space.
   - Best when: flexibility, experimentation, artistic exploration matter.
