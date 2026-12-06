@@ -7,7 +7,7 @@ images via an iterative noise-injection-then-denoising process.
 
 - Start from a canvas of pure random [noise](glossary.md#noise-injection) —
   same size as the image you want to end up with.
-- A neural denoiser (a CNN) looks at the noisy canvas and predicts "what part
+- A neural denoiser (a [CNN](convolutional-neural-networks.md)) looks at the noisy canvas and predicts "what part
   of this is noise", then removes a bit of it.
 - Repeat that prediction-and-removal step many times; a coherent image
   gradually emerges.
@@ -46,6 +46,7 @@ flowchart LR
 
 ## See also
 
+- [Convolutional neural networks (CNN)](convolutional-neural-networks.md) — the denoiser itself
 - [Noise injection](glossary.md#noise-injection)
 - [Denoising diffusion probabilistic model (DDPM)](glossary.md#denoising-diffusion-probabilistic-model-ddpm)
 - [Figure 1 in diagrams.md](diagrams.md#figure-1--diffusion-model-denoising-process) — the booklet's own version of this diagram

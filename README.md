@@ -57,7 +57,7 @@ image-to-image).
 
 - Generate images via an iterative [denoising](notes/glossary.md#denoising-appendix-only) process.
 - Start from [noise injection](notes/glossary.md#noise-injection): random noise as the starting point.
-- A neural denoiser — typically a [CNN](notes/glossary.md#convolutional-neural-network-cnn) — repeatedly refines
+- A neural denoiser — typically a [CNN](notes/glossary.md#convolutional-neural-network-cnn) [📄](notes/convolutional-neural-networks.md) — repeatedly refines
   the noisy image over many steps until it becomes a coherent output (see
   [Figure 1 in notes/diagrams.md](notes/diagrams.md#figure-1--diffusion-model-denoising-process)).
 - What the model produces is determined by its training data: a model
@@ -197,3 +197,6 @@ essay/short-answer themes — see [notes/exam-prep.md](notes/exam-prep.md).
 - [notes/ethics-and-training.md](notes/ethics-and-training.md) — distinguishes dataset
   curation, bias mitigation and training stability (linked via 📄 at its
   mention above).
+- [notes/convolutional-neural-networks.md](notes/convolutional-neural-networks.md) — one-page
+  explanation of CNNs with a sliding-filter example, and why they're the
+  usual choice of denoiser (linked via 📄 at its mention above).
