@@ -40,8 +40,8 @@ image-to-image).
 - Generate images via an *iterative denoising process*.
 - Start from *noise injection*: random noise as the starting point.
 - A *neural denoiser* — typically a *CNN* — repeatedly refines the noisy
-  image over many steps until it becomes a coherent output (see Figure 1 in
-  =03-diagrams.org=).
+  image over many steps until it becomes a coherent output (see
+  [[file:03-diagrams.org::*Figure 1 — Diffusion model denoising process][Figure 1 in 03-diagrams.org]]).
 - What the model produces is determined by its *training data*: a model
   trained on animals reveals cats/dogs; trained on cities, it reveals urban
   scenes.
@@ -75,7 +75,7 @@ Two neural networks trained *against each other*:
   the full diversity of the training data (e.g. it only ever generates one
   type of face). Various mitigation techniques exist for this.
 
-See =03-diagrams.org= for the redrawn Figure 2 architecture diagram.
+See [[file:03-diagrams.org::*Figure 2 — GAN architecture][Figure 2 in 03-diagrams.org]] for the redrawn architecture diagram.
 
 *Exam angle*: explain the adversarial training loop in your own words;
 define and explain the consequence of mode collapse; this is a classic
@@ -153,4 +153,4 @@ exam prompts):
   VAEs, GANs, flow-based models and diffusion models.
 
 These four bullets are effectively the examiners' hint list for likely
-essay/short-answer themes — see =04-exam-prep.org=.
+essay/short-answer themes — see [[file:04-exam-prep.org][04-exam-prep.org]].

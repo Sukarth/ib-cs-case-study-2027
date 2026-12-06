@@ -13,15 +13,15 @@
 * Command-term patterns to expect
 
 - *Define/Identify* — e.g. "Define /mode collapse/." → pull straight from
-  =02-glossary.org=.
+  [[file:02-glossary.org][02-glossary.org]].
 - *Describe/Outline* — e.g. "Describe the iterative process used by
   diffusion models to generate an image." → walk noise injection → repeated
   denoising → coherent output, referencing the CNN denoiser.
 - *Explain* — e.g. "Explain why GAN training can be unstable." → the
   adversarial dynamic + mode collapse causal chain.
 - *Compare/Distinguish* — e.g. "Distinguish between conditional and
-  unconditional image generation." → use the table/diagram in
-  =03-diagrams.org=.
+  unconditional image generation." → use
+  [[file:03-diagrams.org::*Conditional vs. unconditional generation (quick reference)][the diagram in 03-diagrams.org]].
 - *Discuss/Evaluate* — e.g. "Discuss the ethical implications of Visionary
   Studios using a large, scraped training dataset." → dataset curation + bias
   + transparency, each with a consequence, not just a list.

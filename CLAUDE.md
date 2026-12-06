@@ -25,6 +25,11 @@ Source PDF: https://faq.computersciencewiki.org/images/uploads/d_4_comsc_css_260
   diagrams over long prose paragraphs. A paragraph, if used at all to
   connect ideas, should be 1-2 short sentences; otherwise break it into a
   list.
+- Any reference to another file, or a specific section/figure within one,
+  must be a real org-mode link, not plain text:
+  - Whole file: `[[file:relative/path.org][description]]`.
+  - Specific heading: `[[file:relative/path.org::*Exact Heading Text][description]]`
+    (heading text must match the target verbatim).
 
 ## Audience / math level
 

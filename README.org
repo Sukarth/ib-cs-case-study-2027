@@ -8,12 +8,12 @@ Source document: [[https://faq.computersciencewiki.org/images/uploads/d_4_comsc_
 
 * Contents
 
-- =source/case-study-2027-diffuse-vision.pdf= — the official case study booklet (unmodified).
-- =notes/01-summary.org= — section-by-section summary, tagged SL/HL.
-- =notes/02-glossary.org= — every term from the booklet's terminology list, defined.
-- =notes/03-diagrams.org= — redrawn versions of Figure 1 (diffusion denoising) and
+- [[file:source/case-study-2027-diffuse-vision.pdf][source/case-study-2027-diffuse-vision.pdf]] — the official case study booklet (unmodified).
+- [[file:notes/01-summary.org][notes/01-summary.org]] — section-by-section summary, tagged SL/HL.
+- [[file:notes/02-glossary.org][notes/02-glossary.org]] — every term from the booklet's terminology list, defined.
+- [[file:notes/03-diagrams.org][notes/03-diagrams.org]] — redrawn versions of Figure 1 (diffusion denoising) and
   Figure 2 (GAN architecture) as Mermaid diagrams, plus a model-comparison table.
-- =notes/04-exam-prep.org= — likely question angles, command terms, and a
+- [[file:notes/04-exam-prep.org][notes/04-exam-prep.org]] — likely question angles, command terms, and a
   self-test checklist.
 
 * Level notes
