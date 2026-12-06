@@ -46,6 +46,8 @@ flowchart LR
 
 ## See also
 
+- [Conditioning image generation](conditioning-image-generation.md) — the
+  general concept this is one worked example of
 - [Image-to-image translation](glossary.md#image-to-image-translation)
 - [Conditional](glossary.md#conditional) image generation
 - [Full glossary](glossary.md)

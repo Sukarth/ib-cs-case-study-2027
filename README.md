@@ -15,7 +15,7 @@ digital media. They compare
 [GANs](notes/glossary.md#generative-adversarial-network-gan)
 (HL) and [hybrid models](notes/glossary.md#hybrid-model)
 (HL), each offering unique capabilities in
-[image generation](notes/glossary.md#image-generation).
+[image generation](notes/glossary.md#image-generation) [📄](notes/conditioning-image-generation.md).
 
 ## Level notes
 
@@ -190,3 +190,7 @@ essay/short-answer themes — see [notes/exam-prep.md](notes/exam-prep.md).
 - [notes/diffusion-models.md](notes/diffusion-models.md) — one-page deep dive on diffusion
   models, DDPM, denoising and noise injection, with a worked noise→image example
   (linked via 📄 at its mention above).
+- [notes/conditioning-image-generation.md](notes/conditioning-image-generation.md) — one-page
+  comparison of unconditional, text-to-image, class-conditional and
+  image-to-image generation, plus character consistency (linked via 📄 at
+  its mention above).
