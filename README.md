@@ -12,7 +12,7 @@ Scenario company: Visionary Studios, a creative design company evaluating
 generative AI to produce images for advertising campaigns, concept art and
 digital media. They compare
 [diffusion models](notes/glossary.md#diffusion-model) [📄](notes/diffusion-models.md),
-[GANs](notes/glossary.md#generative-adversarial-network-gan)
+[GANs](notes/glossary.md#generative-adversarial-network-gan) [📄](notes/gan-mechanics.md)
 (HL) and [hybrid models](notes/glossary.md#hybrid-model)
 (HL), each offering unique capabilities in
 [image generation](notes/glossary.md#image-generation) [📄](notes/conditioning-image-generation.md).
@@ -202,3 +202,5 @@ essay/short-answer themes — see [notes/exam-prep.md](notes/exam-prep.md).
   usual choice of denoiser (linked via 📄 at its mention above).
 - [notes/latent-space.md](notes/latent-space.md) — one-page explanation of latent space
   with a toy 2D face-cluster example (linked via 📄 at its mention above).
+- [notes/gan-mechanics.md](notes/gan-mechanics.md) — generator/discriminator mechanics
+  and a worked mode-collapse example (linked via 📄 at its mention above).

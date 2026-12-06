@@ -39,4 +39,6 @@ clean the dataset is.
 
 - [Diffusion models](diffusion-models.md) — a concrete example of an
   architecture's training-stability/compute-cost trade-off
+- [GAN mechanics](gan-mechanics.md) — mode collapse is training instability
+  made concrete
 - [Full glossary](glossary.md)
