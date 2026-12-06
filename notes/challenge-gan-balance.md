@@ -40,4 +40,5 @@ flowchart LR
 ## See also
 
 - [GAN mechanics](gan-mechanics.md)
+- [Challenge: diffusion models' computational cost](challenge-diffusion-cost.md) — a comparison point: a different architecture, a different trade-off
 - [Full glossary](glossary.md)

@@ -181,7 +181,15 @@ page (tables, inline citation links, and that nothing silently broke),
 before starting the next page.
 
 **Progress:**
-- [ ] `challenge-diffusion-cost.md` — not yet revised
+- [x] `challenge-diffusion-cost.md` — revised, pushed. Added: concrete DDPM
+      step count (T=1000), measured energy cost, official Stability AI
+      per-image pricing (full vs. distilled, showing a real price gap),
+      DDIM's 10–50× speedup figure, and Consistency Models (2023) as a
+      single-step approach — each tied inline to its source, plus a
+      mark-allocated essay scaffold. New sources: Consistency Models paper,
+      Stability AI's official pricing page (noted as subject to change —
+      re-verify before relying on it later). Cross-linked with
+      `challenge-gan-balance.md` both ways.
 - [ ] `challenge-dataset-ethics.md` — not yet reviewed
 - [ ] `challenge-gan-balance.md` — not yet reviewed
 - [ ] `challenge-hybrid-tradeoffs.md` — not yet reviewed
