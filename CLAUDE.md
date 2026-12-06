@@ -103,41 +103,32 @@ must not be lifted.
   "## Evaluating generative AI models", *and* Dataset curation/Bias
   mitigation, discussed under "## Ethical and legal considerations"), put a
   marker in each relevant section heading — one page, multiple legitimate
-  entry points.
-  Also add the new deep-dive file to the "Further study material" list in
-  `README.md`.
+  entry points. There is no separate "Further study material" index
+  (removed 2026-12-06 — every deep-dive/core-reference file is reachable
+  from a contextual 📄 or inline link in the main text instead); don't
+  re-add one. If a new file has no natural section to attach a marker to,
+  find the closest relevant spot in the running text rather than listing
+  it separately.
 
-## Planned: concept deep-dive pages
+## Concept deep-dive pages
 
-`notes/segmentation-maps.md` is the template for one-page concept deep dives.
-Structure: `# Title` + glossary-entry link → `## What it looks like` →
-`## Example` (an original illustrative SVG under `notes/images/`, rendered
-with `rsvg-convert` and visually checked before committing — skip the image
-for process/ethics pages where a table says more than a forced illustration
-would) → `## How it's used` → `## Why it matters for Visionary Studios` →
-`## See also`. Pages are grouped by *mechanism*, not 1:1 with glossary
-headings — a solo page per heading produces several two-sentence pages (e.g.
-a lone "D-dimensional noise vector" page isn't worth a click).
+All seven planned deep dives exist: `segmentation-maps.md`,
+`diffusion-models.md`, `conditioning-image-generation.md`,
+`ethics-and-training.md`, `convolutional-neural-networks.md`,
+`latent-space.md`, `gan-mechanics.md`, `hybrid-models.md`. Template for any
+future one (reuse it, don't invent a new shape): `# Title` + glossary-entry
+link → `## What it looks like` → `## Example` (an original illustrative SVG
+under `notes/images/`, rendered with `rsvg-convert` and visually checked
+before committing — skip the image for process/ethics pages where a table
+says more than a forced illustration would) → `## How it's used` →
+`## Why it matters for Visionary Studios` → `## See also`.
 
-Planned pages, in build order (4 batches; after each batch, add the 📄
-first-mention links and the "Further study material" entries in `README.md`,
-then push and verify the live rendered page before starting the next batch):
-
-| Batch | File | Covers | Level | Image? |
-|---|---|---|---|---|
-| 1 | `diffusion-models.md` | Diffusion model, DDPM, Denoising, Noise injection | SL+HL | Yes — toy image noised then denoised across ~6 frames |
-| 2 | `conditioning-image-generation.md` | Image generation (Conditional/Unconditional), Text-to-image generation, Image-to-image translation, Embedding-based approach, Character consistency | SL+HL | No — table + mermaid branch diagram; cross-link with `segmentation-maps.md` as its concrete worked example |
-| 3 | `ethics-and-training.md` | Bias mitigation, Dataset curation, Training stability | SL+HL | No — table only, each term too thin alone for an image to earn its keep |
-| 3 | `convolutional-neural-networks.md` | Convolutional neural network (CNN) | SL+HL | Yes — pixel grid with a filter window sliding across it, qualitative only (no kernel/matrix math) |
-| 4 | `latent-space.md` | Latent space | HL only | Yes — toy 2D scatter of face icons clustered by two informal traits, vector-only math |
-| 4 | `gan-mechanics.md` | GAN, Generator, Discriminator, Adversarial dynamic, Mode collapse, D-dimensional noise vector | HL only | Yes — "diverse" vs. "repetitive/collapsed" toy-shape outputs panel for mode collapse; link the existing GAN-loop mermaid in `diagrams.md` rather than redrawing it |
-| 4 | `hybrid-models.md` | Hybrid model, Flow-based model, Variational autoencoder (VAE) | HL only | No new image — comparison table; link `latent-space.md`'s image rather than redraw |
-
-Batch 4's order matters: `latent-space.md` first, since `gan-mechanics.md`
-and `hybrid-models.md` both link to it. Not given a page: D-dimensional
-noise vector (folds into `gan-mechanics.md`), Denoising/DDPM (folds into
-`diffusion-models.md` — same mechanism as the diffusion loop, not a separate
-page repeating the same arrows).
+Group new pages by *mechanism*, not 1:1 with glossary headings — a solo page
+per heading produces several two-sentence pages (e.g. a lone
+"D-dimensional noise vector" page isn't worth a click; it folds into
+`gan-mechanics.md` instead). Cross-link sibling pages both ways (e.g.
+`segmentation-maps.md` ↔ `conditioning-image-generation.md`) rather than
+duplicating an explanation across two files.
 
 ## Audience / math level
 

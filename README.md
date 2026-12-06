@@ -23,6 +23,8 @@ digital media. They compare
 - HL: all sections, with GANs, VAEs, flow-based models and hybrid models
   as the deep-focus topics (VAEs/flow-based only need broad understanding).
 - Unless marked (HL only) below, a section is examinable at both SL and HL.
+- Terms are linked to their definition at first mention; see the
+  [full glossary](notes/glossary.md) for the complete list.
 
 ## Image generation techniques [📄](notes/conditioning-image-generation.md)
 
@@ -122,7 +124,8 @@ limitations — better quality, more control over attributes, more flexibility.
 
 - A hybrid model mixes VAEs, flow-based models, GANs and/or diffusion models
   to get more reliable, consistent, high-quality output than any one
-  approach alone.
+  approach alone. See [the model comparison table in diagrams.md](notes/diagrams.md#model-comparison-revision-table)
+  for all five side by side.
 
 HL note from the booklet: HL students need deep knowledge of diffusion
 models, GANs and hybrid models, but only a broad understanding of VAEs
@@ -176,34 +179,3 @@ HL only:
 
 These four bullets are effectively the examiners' hint list for likely
 essay/short-answer themes — see [notes/exam-prep.md](notes/exam-prep.md).
-
-## Further study material
-
-- [notes/glossary.md](notes/glossary.md) — short definitions for every term the booklet
-  italicizes on first mention (plus 3 appendix-only terms), linked inline above.
-- [notes/diagrams.md](notes/diagrams.md) — redrawn versions of Figure 1 (diffusion denoising) and
-  Figure 2 (GAN architecture) as Mermaid diagrams, plus a model-comparison table.
-- [notes/exam-prep.md](notes/exam-prep.md) — likely question angles, command terms, and a
-  self-test checklist.
-- [notes/segmentation-maps.md](notes/segmentation-maps.md) — one-page deep dive on
-  segmentation maps (linked via 📄 at its mention above).
-- [notes/diffusion-models.md](notes/diffusion-models.md) — one-page deep dive on diffusion
-  models, DDPM, denoising and noise injection, with a worked noise→image example
-  (linked via 📄 at its mention above).
-- [notes/conditioning-image-generation.md](notes/conditioning-image-generation.md) — one-page
-  comparison of unconditional, text-to-image, class-conditional and
-  image-to-image generation, plus character consistency (linked via 📄 at
-  its mentions above).
-- [notes/ethics-and-training.md](notes/ethics-and-training.md) — distinguishes dataset
-  curation, bias mitigation and training stability (linked via 📄 at its
-  mentions above).
-- [notes/convolutional-neural-networks.md](notes/convolutional-neural-networks.md) — one-page
-  explanation of CNNs with a sliding-filter example, and why they're the
-  usual choice of denoiser (linked via 📄 at its mention above).
-- [notes/latent-space.md](notes/latent-space.md) — one-page explanation of latent space
-  with a toy 2D face-cluster example (linked via 📄 at its mention above).
-- [notes/gan-mechanics.md](notes/gan-mechanics.md) — generator/discriminator mechanics
-  and a worked mode-collapse example (linked via 📄 at its mention above).
-- [notes/hybrid-models.md](notes/hybrid-models.md) — compares GAN, diffusion, VAE and
-  flow-based strengths/weaknesses and why hybrids combine them (linked via
-  📄 at its mention above).
