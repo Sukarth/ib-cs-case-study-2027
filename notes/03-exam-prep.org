@@ -8,50 +8,50 @@
   object-oriented thinking, abstraction, etc.) /to this scenario/, plus
   direct recall of the terms/processes the booklet itself defines.
 - SL questions stay out of
-  *[[file:01-glossary.org::*Generative adversarial network (GAN)][GANs]]* and
-  *[[file:01-glossary.org::*Hybrid model][hybrid models]]* entirely (booklet
+  [[file:01-glossary.org][GANs]] and
+  [[file:01-glossary.org][hybrid models]] entirely (booklet
   says so explicitly). HL can be asked about anything in the booklet.
 
 * Command-term patterns to expect
 
-- *Define/Identify* — e.g. "Define /[[file:01-glossary.org::*Mode collapse][mode collapse]]/."
+- *Define/Identify* — e.g. "Define /[[file:01-glossary.org][mode collapse]]/."
   → pull the definition straight from [[file:01-glossary.org][01-glossary.org]].
 - *Describe/Outline* — e.g. "Describe the iterative process used by
-  [[file:01-glossary.org::*Diffusion model][diffusion models]] to generate an
-  image." → walk [[file:01-glossary.org::*Noise injection][noise injection]]
-  → repeated [[file:01-glossary.org::*Denoising][denoising]] → coherent
-  output, referencing the [[file:01-glossary.org::*Convolutional neural network (CNN)][CNN]] denoiser.
+  [[file:01-glossary.org][diffusion models]] to generate an
+  image." → walk [[file:01-glossary.org][noise injection]]
+  → repeated [[file:01-glossary.org][denoising]] → coherent
+  output, referencing the [[file:01-glossary.org][CNN]] denoiser.
 - *Explain* — e.g. "Explain why GAN training can be unstable." → the
-  [[file:01-glossary.org::*Adversarial dynamic][adversarial dynamic]] + mode
+  [[file:01-glossary.org][adversarial dynamic]] + mode
   collapse causal chain.
 - *Compare/Distinguish* — e.g. "Distinguish between
-  [[file:01-glossary.org::*Conditional][conditional]] and
-  [[file:01-glossary.org::*Unconditional][unconditional]] image generation." →
-  use [[file:02-diagrams.org::*Conditional vs. unconditional generation (quick reference)][the diagram in 02-diagrams.org]].
+  [[file:01-glossary.org][conditional]] and
+  [[file:01-glossary.org][unconditional]] image generation." →
+  use [[file:02-diagrams.org][the diagram in 02-diagrams.org]].
 - *Discuss/Evaluate* — e.g. "Discuss the ethical implications of Visionary
   Studios using a large, scraped training dataset." →
-  [[file:01-glossary.org::*Dataset curation][dataset curation]] + bias +
+  [[file:01-glossary.org][dataset curation]] + bias +
   transparency, each with a consequence, not just a list.
 - *Suggest/Recommend* — e.g. "Visionary Studios needs consistent recurring
   characters across a campaign — suggest which model/technique is most
   appropriate and justify it." →
-  [[file:01-glossary.org::*Character consistency][character consistency]] →
-  [[file:01-glossary.org::*Embedding-based approach][embedding-based approaches]];
+  [[file:01-glossary.org][character consistency]] →
+  [[file:01-glossary.org][embedding-based approaches]];
   possibly a hybrid model for extra control.
 
 * High-yield cause→effect chains to have ready
 
 1. Diffusion = many sequential denoising steps → high compute cost →
    trade-off against output photorealism.
-2. GAN = [[file:01-glossary.org::*Generator][generator]] vs
-   [[file:01-glossary.org::*Discriminator][discriminator]] adversarial
+2. GAN = [[file:01-glossary.org][generator]] vs
+   [[file:01-glossary.org][discriminator]] adversarial
    training → unstable training → possible mode collapse → mitigation
    techniques needed.
 3. Training dataset content → determines what a diffusion/GAN model can ever
    generate (garbage/narrow data in → narrow or biased output).
 4. Large/scraped datasets → IP risk (copyrighted material) + bias risk →
    need for dataset curation and
-   [[file:01-glossary.org::*Bias mitigation][bias mitigation]].
+   [[file:01-glossary.org][bias mitigation]].
 5. Business need for brand consistency → character consistency (embeddings)
    + style adherence (conditional/text-to-image control).
 
@@ -62,8 +62,8 @@
 - [ ] Can you give one business reason to pick a diffusion model over a GAN,
       and vice versa?
 - [ ] Can you give one business reason to pick a
-      [[file:01-glossary.org::*Variational autoencoder (VAE)][VAE]] over a
-      [[file:01-glossary.org::*Flow-based model][flow-based model]], and
+      [[file:01-glossary.org][VAE]] over a
+      [[file:01-glossary.org][flow-based model]], and
       vice versa? (HL)
 - [ ] Can you explain mode collapse using the word "diversity"?
 - [ ] Can you name all three ethical/legal considerations and give a concrete

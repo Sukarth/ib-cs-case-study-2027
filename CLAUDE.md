@@ -35,22 +35,39 @@ must not be lifted.
   diagrams over long prose paragraphs. A paragraph, if used at all to
   connect ideas, should be 1-2 short sentences; otherwise break it into a
   list.
-- Any reference to another file, or a specific section/figure within one,
-  must be a real org-mode link, not plain text:
-  - Whole file: `[[file:relative/path.org][description]]`.
-  - Specific heading: `[[file:relative/path.org::*Exact Heading Text][description]]`
-    (heading text must match the target verbatim).
+- Any reference to another file, or a specific term/figure within one, must
+  be a real org-mode link, not plain text — but **only in this exact form:
+  `[[file:relative/path.org][description]]` (whole file, no heading/search
+  target)**. Two things that look reasonable both silently break on
+  GitHub's org renderer (verified empirically by fetching the rendered page
+  and diffing against the source — plain-text extraction/visual inspection
+  isn't enough to catch this):
+  - `[[file:path.org::*Heading][desc]]` (a heading-search target) often
+    fails to render as a link at all — sometimes it silently drops to plain
+    text, and inside a table it can make the *whole table* fall back to
+    raw unrendered text instead of HTML.
+  - `*[[file:path][desc]]*` (bold asterisk directly touching the brackets,
+    no other text inside the bold) frequently drops the link and leaves
+    only bold text. Bold is fine if it wraps a *phrase containing* a link
+    (`*some words [[file:path][desc]] more words*`) — only the bare
+    `*[[...]]* ` case is broken.
+  - Net effect: never use `::*Heading`, and never let `*`/`[[` or `]]`/`*`
+    touch directly. If in doubt, link to the whole file with no bold.
+  - After adding or changing links, verify on the actual GitHub-rendered
+    page (`curl` the `blob/main/...` URL, check for `<a href` around the
+    term), not just by reading the `.org` source.
 - Every term the booklet italicizes at first mention — plus 3 appendix-only
-  extras — is defined in `notes/01-glossary.org`, one heading per term (so
-  it's a safe link target — plain `<<anchor>>` targets inside a table risk
-  showing up as literal text on GitHub's org renderer, headings don't).
+  extras — is defined in `notes/01-glossary.org`, one heading per term (kept
+  as headings, not table rows, since a per-term definition needs to be
+  individually addressable even though GitHub currently only lets us link
+  to the whole file).
   **Any file in this repo** that mentions a term with a glossary entry must
-  link its *first* occurrence *within that file* to the glossary heading,
-  e.g. `*[[file:notes/01-glossary.org::*Mode collapse][mode collapse]]*`
-  (path is relative to the linking file, so files inside `notes/` drop the
-  `notes/` prefix). Don't link every repeat within the same file — only the
-  first. When a new case-study term is introduced anywhere in the material,
-  check whether it already has a glossary entry (or needs one) and link it.
+  link its *first* occurrence *within that file* to
+  `[[file:notes/01-glossary.org][term]]` (path relative to the linking
+  file; files inside `notes/` drop the `notes/` prefix). Don't link every
+  repeat within the same file — only the first. When a new case-study term
+  is introduced anywhere in the material, check whether it already has a
+  glossary entry (or needs one) and link it.
 
 ## Audience / math level
 
