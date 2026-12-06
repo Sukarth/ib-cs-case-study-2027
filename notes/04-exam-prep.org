@@ -1,0 +1,58 @@
+#+TITLE: Exam prep
+
+* How the case study is used
+
+- Paper 1 (both SL and HL) draws its scenario-based questions from this
+  booklet — you're allowed to bring an unmarked copy into the exam.
+- Questions apply *general CS syllabus concepts* (networks, databases,
+  object-oriented thinking, abstraction, etc.) /to this scenario/, plus
+  direct recall of the terms/processes the booklet itself defines.
+- SL questions stay out of GANs and hybrid models entirely (booklet says so
+  explicitly). HL can be asked about anything in the booklet.
+
+* Command-term patterns to expect
+
+- *Define/Identify* — e.g. "Define /mode collapse/." → pull straight from
+  =02-glossary.org=.
+- *Describe/Outline* — e.g. "Describe the iterative process used by
+  diffusion models to generate an image." → walk noise injection → repeated
+  denoising → coherent output, referencing the CNN denoiser.
+- *Explain* — e.g. "Explain why GAN training can be unstable." → the
+  adversarial dynamic + mode collapse causal chain.
+- *Compare/Distinguish* — e.g. "Distinguish between conditional and
+  unconditional image generation." → use the table/diagram in
+  =03-diagrams.org=.
+- *Discuss/Evaluate* — e.g. "Discuss the ethical implications of Visionary
+  Studios using a large, scraped training dataset." → dataset curation + bias
+  + transparency, each with a consequence, not just a list.
+- *Suggest/Recommend* — e.g. "Visionary Studios needs consistent recurring
+  characters across a campaign — suggest which model/technique is most
+  appropriate and justify it." → character consistency → embedding-based
+  approaches; possibly a hybrid model for extra control.
+
+* High-yield cause→effect chains to have ready
+
+1. Diffusion = many sequential denoising steps → high compute cost →
+   trade-off against output photorealism.
+2. GAN = generator vs discriminator adversarial training → unstable training
+   → possible mode collapse → mitigation techniques needed.
+3. Training dataset content → determines what a diffusion/GAN model can ever
+   generate (garbage/narrow data in → narrow or biased output).
+4. Large/scraped datasets → IP risk (copyrighted material) + bias risk →
+   need for dataset curation and bias mitigation.
+5. Business need for brand consistency → character consistency (embeddings)
+   + style adherence (conditional/text-to-image control).
+
+* Self-test checklist
+
+- [ ] Can you explain noise injection and denoising without notes?
+- [ ] Can you draw the GAN diagram from memory and label every arrow?
+- [ ] Can you give one business reason to pick a diffusion model over a GAN,
+      and vice versa?
+- [ ] Can you give one business reason to pick a VAE over a flow-based model,
+      and vice versa? (HL)
+- [ ] Can you explain mode collapse using the word "diversity"?
+- [ ] Can you name all three ethical/legal considerations and give a concrete
+      consequence for each?
+- [ ] Can you explain, in your own words, why a hybrid model exists at all?
+      (HL)
