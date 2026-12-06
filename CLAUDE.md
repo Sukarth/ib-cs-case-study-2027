@@ -18,7 +18,10 @@ must not be lifted.
   study summary (tagged SL/HL), not just an index. Keep it that way: when a
   case-study section changes, edit it here, not in a separate summary file.
 - `notes/` — supporting study material that isn't the summary itself:
-  `01-glossary.md`, `02-diagrams.md`, `03-exam-prep.md`.
+  `01-glossary.md`, `02-diagrams.md`, `03-exam-prep.md`, plus numbered
+  one-page deep dives on individual concepts (e.g. `04-segmentation-maps.md`)
+  added as requested — these go beyond the glossary's one-line definition
+  with a fuller explanation, still kept to about one page.
 - `.agent-shell/transcripts/` — full history of Claude Code sessions run in
   this repo, kept under version control so it's available across machines.
 
@@ -74,6 +77,13 @@ must not be lifted.
   case-study term is introduced anywhere in the material, check whether it
   already has a glossary entry (or needs one), add it if not, then look up
   its real anchor (via the method above) before linking — don't guess it.
+- A term that has its own one-page deep dive (see Structure above) gets a
+  small 📄 link immediately after its normal glossary link at the term's
+  first mention, e.g.
+  `[segmentation maps](notes/01-glossary.md#segmentation-map) [📄](notes/04-segmentation-maps.md)`
+  — the glossary link stays the primary one; 📄 is a secondary "read more"
+  pointer. Also add the new deep-dive file to the "Further study material"
+  list in `README.md`.
 
 ## Audience / math level
 

@@ -38,7 +38,7 @@ Generates images constrained by a specific input, so the output matches a
 predefined objective or style. Inputs can be:
 - Class labels → class-conditional models generate a specific category
   of image (e.g. "a dog", "a landscape").
-- Sketches / [segmentation maps](notes/01-glossary.md#segmentation-map) →
+- Sketches / [segmentation maps](notes/01-glossary.md#segmentation-map) [📄](notes/04-segmentation-maps.md) →
   [image-to-image translation](notes/01-glossary.md#image-to-image-translation)
   turns one image type into another (sketch → realistic render, black-and-white → colour).
 
@@ -185,3 +185,5 @@ essay/short-answer themes — see [notes/03-exam-prep.md](notes/03-exam-prep.md)
   Figure 2 (GAN architecture) as Mermaid diagrams, plus a model-comparison table.
 - [notes/03-exam-prep.md](notes/03-exam-prep.md) — likely question angles, command terms, and a
   self-test checklist.
+- [notes/04-segmentation-maps.md](notes/04-segmentation-maps.md) — one-page deep dive on
+  segmentation maps (linked via 📄 at its mention above).
