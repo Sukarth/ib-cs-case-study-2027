@@ -82,6 +82,15 @@ add its marker, commit, push, and verify the live rendered page (links,
 and that each external citation URL actually resolves) before starting the
 next.
 
+**Progress:**
+- [x] `challenge-diffusion-cost.md` — done, pushed. Sources: Ho/Jain/Abbeel
+      2020 (DDPM paper), Song/Meng/Ermon 2020 (DDIM paper), MIT Technology
+      Review 2025 (measured energy cost) — all fetched and verified live
+      before citing.
+- [ ] `challenge-dataset-ethics.md`
+- [ ] `challenge-gan-balance.md`
+- [ ] `challenge-hybrid-tradeoffs.md`
+
 ## Structure
 
 - `README.md` — the repo's front page *is* the section-by-section case

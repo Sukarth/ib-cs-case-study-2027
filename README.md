@@ -168,6 +168,7 @@ exam prompts):
 SL + HL:
 - Managing the iterative denoising process in diffusion models and its
   computational cost for photorealistic images.
+  [📄](notes/challenge-diffusion-cost.md)
 - Navigating ethical issues of large training datasets — IP and
   [bias mitigation](notes/glossary.md#bias-mitigation) specifically.
 
