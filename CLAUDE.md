@@ -12,6 +12,14 @@ sentences verbatim. Named terms, model names (DALL·E, DDPM, etc.) and the
 booklet's own vocabulary are fine to reuse — it's the prose expression that
 must not be lifted.
 
+## Exam format
+
+Paper 1 includes a longer essay question covering one or more of the four
+"Challenges faced" bullets (see `README.md`'s "Challenges faced" section and
+`notes/exam-prep.md`) — 6 marks at SL, 12 marks at HL. This is why those
+four bullets matter more than a typical bullet list: they're the explicit
+essay-question source, not just a recap.
+
 ## Structure
 
 - `README.md` — the repo's front page *is* the section-by-section case
