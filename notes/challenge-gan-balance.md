@@ -8,11 +8,46 @@ balancing act, not the architecture itself.
 
 ## Why this is a genuine trade-off
 
-| Imbalance | What happens | Consequence |
+### The mechanism: why training two competing networks at once is unstable
+
+- Generator and discriminator optimize *opposing* objectives at the same
+  time, not in turns with a stable target.
+- Discriminator too strong, too early → it rejects everything the
+  generator produces, giving the generator no useful signal to learn from.
+- Generator "wins" too easily → it settles on whichever output reliably
+  fools the current discriminator and stops exploring further ([mode
+  collapse](glossary.md#mode-collapse)).
+
+### Quantifying/measuring the problem
+
+| Tool | What it measures | Source |
 |---|---|---|
-| Discriminator too strong, too early | Generator gets no useful signal to improve from | Generator stalls |
-| Generator "wins" too easily | Generator exploits one weakness instead of exploring broadly | [Mode collapse](glossary.md#mode-collapse) — low output diversity |
-| Well balanced | Both networks improve together | Sharp, realistic, diverse output |
+| Fréchet Inception Distance (FID) | How closely the *distribution* of generated images matches real data — mode collapse shows up as poor FID even when individual images look sharp, because diversity is part of what FID checks | Heusel, Ramsauer, Unterthiner, Nessler & Hochreiter (2017) |
+
+### Named stabilization techniques, their mechanism, and their trade-off
+
+| Technique | Mechanism | Trade-off | Source |
+|---|---|---|---|
+| Wasserstein loss (WGAN) | Replaces the standard GAN loss with a distance measure (Wasserstein/Earth-mover distance) that gives smoother training gradients | Reports improved stability and no observed mode collapse, but needs its own careful implementation | Arjovsky, Chintala & Bottou (2017) |
+| Spectral normalization | Constrains the discriminator's weight matrices so its Lipschitz constant stays bounded — directly limiting how "sharp"/overpowered its gradients can get | Low extra compute cost, but is one piece of the puzzle, not a complete fix alone | Miyato, Kataoka, Koyama & Yoshida (2018) |
+| Two Time-Scale Update Rule (TTUR) | Uses a different learning rate for the generator than the discriminator, so neither out-paces the other | Simple to apply, but now two learning rates need tuning instead of one | Heusel et al. (2017) |
+
+### Comparison to an alternative architecture
+
+| Factor | GAN | Diffusion model (for comparison) |
+|---|---|---|
+| Generation speed | Single forward pass | Many sequential steps (see [diffusion cost challenge](challenge-diffusion-cost.md)) |
+| Training stability | Can be unstable without the techniques above | Generally more stable, at a higher compute cost |
+| Main failure mode | Mode collapse | Expensive, slow generation |
+
+### Business consequence for Visionary Studios
+
+- Unstable training wastes compute budget if a run needs restarting or
+  re-tuning — a direct cost, not just an inconvenience.
+- Mode collapse directly threatens the business case: a client commissioning
+  concept art wants a *range* of ideas, not repeats.
+- A quantitative check (e.g. FID) during evaluation, not just eyeballing
+  outputs, catches mode collapse before it reaches a client.
 
 ```mermaid
 flowchart LR
@@ -20,21 +55,24 @@ flowchart LR
     D -->|catches fakes, improves| G
     D -->|too strong too early| Stall["Generator stalls"]
     G -->|wins too easily| MC["Mode collapse"]
+    MC -->|detected by| FID["Poor FID score"]
 ```
 
 ## How to structure an essay answer
 
 | Step | What's expected (HL, 12 marks) |
 |---|---|
-| Define | Adversarial dynamic, mode collapse |
-| Explain the mechanism | Why instability specifically arises from training two competing networks at once |
-| Discuss | A named mitigation technique (e.g. Wasserstein loss) and what trade-off it introduces |
-| Evaluate | A recommendation for Visionary Studios, weighing diverse creative output against training time/engineering complexity |
+| Define (~2 marks) | Adversarial dynamic, mode collapse |
+| Explain the mechanism (~4 marks) | Why instability specifically arises from training two competing networks at once |
+| Discuss with evidence (~4 marks) | A named mitigation technique (e.g. Wasserstein loss, spectral normalization) and what trade-off it introduces; optionally, how FID gives a quantitative way to detect the problem |
+| Evaluate/recommend (~2 marks) | A recommendation for Visionary Studios, weighing diverse creative output against training time/engineering complexity |
 
 ## Credible sources
 
 - **[Generative Adversarial Networks](https://arxiv.org/abs/1406.2661)** — Goodfellow et al. (2014): the original paper defining the generator/discriminator setup this challenge is about.
-- **[Wasserstein GAN](https://arxiv.org/abs/1701.07875)** — Arjovsky, Chintala & Bottou (2017): a widely cited fix that improves training stability and reports no observed mode collapse — a concrete example of "balancing" in practice.
+- **[Wasserstein GAN](https://arxiv.org/abs/1701.07875)** — Arjovsky, Chintala & Bottou (2017): a widely cited fix that improves training stability and reports no observed mode collapse.
+- **[Spectral Normalization for Generative Adversarial Networks](https://arxiv.org/abs/1802.05957)** — Miyato, Kataoka, Koyama & Yoshida (2018): a specific, low-cost technique that bounds the discriminator's Lipschitz constant to stabilize training.
+- **[GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium](https://arxiv.org/abs/1706.08500)** — Heusel, Ramsauer, Unterthiner, Nessler & Hochreiter (2017): introduces the FID metric and the TTUR balancing technique.
 - **[Stabilizing Generative Adversarial Networks: A Survey](https://arxiv.org/abs/1910.00927)** — Wiatrak, Albrecht & Nystrom (2019): surveys the range of techniques developed specifically to address this balance problem.
 
 ## See also

@@ -200,7 +200,14 @@ before starting the next page.
       the underlying question remains unresolved, not safe either way).
       New sources: Reuters/Yahoo Finance (US case), the LAION-5B paper
       itself. README.md's marker was already correct — no change needed.
-- [ ] `challenge-gan-balance.md` — not yet reviewed
+- [x] `challenge-gan-balance.md` — revised, pushed. Added: two named,
+      mechanism-explained stabilization techniques (spectral normalization,
+      TTUR) alongside the existing Wasserstein loss entry, the FID metric
+      as a quantitative way to detect mode collapse, and a direct GAN vs.
+      diffusion-model comparison table. New sources: Miyato et al. 2018
+      (spectral normalization), Heusel et al. 2017 (TTUR + FID) — all
+      fetched and verified live before citing. README.md's marker was
+      already correct — no change needed.
 - [ ] `challenge-hybrid-tradeoffs.md` — not yet reviewed
 
 ## Structure
