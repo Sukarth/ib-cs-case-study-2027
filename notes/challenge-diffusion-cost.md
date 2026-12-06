@@ -88,4 +88,5 @@ flowchart LR
 - [Diffusion models](diffusion-models.md)
 - [GAN mechanics](gan-mechanics.md)
 - [Challenge: balancing GAN training](challenge-gan-balance.md)
+- [Challenge: hybrid model trade-offs](challenge-hybrid-tradeoffs.md) — latent diffusion (a hybrid) directly addresses this cost
 - [Full glossary](glossary.md)

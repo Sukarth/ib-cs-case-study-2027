@@ -208,7 +208,20 @@ before starting the next page.
       (spectral normalization), Heusel et al. 2017 (TTUR + FID) — all
       fetched and verified live before citing. README.md's marker was
       already correct — no change needed.
-- [ ] `challenge-hybrid-tradeoffs.md` — not yet reviewed
+- [x] `challenge-hybrid-tradeoffs.md` — revised, pushed. Added: the exact,
+      paper-quoted speedup/quality figures for latent diffusion (≥2.7×
+      faster, ≥1.6× better FID vs. pixel-space diffusion) and a named
+      mechanism table for both cited hybrids (VAE+diffusion, VAE+GAN).
+      Note: an initial secondary-source-only version of the 2.7×/1.6×
+      figures wasn't used until the exact sentence was located and quoted
+      from the paper's own full text (`arxiv.org/html/2112.10752`) — the
+      abstract alone didn't contain it, so secondary consensus alone
+      wasn't treated as sufficient, matching how the Nature citation was
+      dropped earlier rather than accepted on secondary confirmation only.
+      Cross-linked with `challenge-diffusion-cost.md` both ways. README's
+      marker was already correct — no change needed.
+
+Depth pass complete for all four challenge pages.
 
 ## Structure
 
