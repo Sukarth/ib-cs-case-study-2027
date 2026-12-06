@@ -22,10 +22,10 @@ flowchart LR
 ```
 
 Key points:
-- Each "denoise" arrow = one pass of the **neural denoiser** (a
+- Each "denoise" arrow = one pass of the neural denoiser (a
   [CNN](01-glossary.md#convolutional-neural-network-cnn)).
 - The denoiser is trained to predict and remove a bit more noise each step.
-- **Content** is set by the training dataset, not the starting noise (the
+- Content is set by the training dataset, not the starting noise (the
   noise is just a random seed).
 
 ## Figure 2 — GAN architecture
@@ -44,7 +44,7 @@ flowchart LR
 Reading it:
 - Generator only ever sees noise.
 - Discriminator sees both real and fake images and must tell them apart.
-- Dotted lines = prediction error flowing back to improve **both** networks —
+- Dotted lines = prediction error flowing back to improve both networks —
   that feedback loop is the
   "[adversarial dynamic](01-glossary.md#adversarial-dynamic)".
 

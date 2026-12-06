@@ -4,7 +4,7 @@
 
 - Paper 1 (both SL and HL) draws its scenario-based questions from this
   booklet — you're allowed to bring an unmarked copy into the exam.
-- Questions apply **general CS syllabus concepts** (networks, databases,
+- Questions apply general CS syllabus concepts (networks, databases,
   object-oriented thinking, abstraction, etc.) _to this scenario_, plus
   direct recall of the terms/processes the booklet itself defines.
 - SL questions stay out of
@@ -14,25 +14,25 @@
 
 ## Command-term patterns to expect
 
-- **Define/Identify** — e.g. "Define _[mode collapse](01-glossary.md#mode-collapse)_."
+- Define/Identify — e.g. "Define _[mode collapse](01-glossary.md#mode-collapse)_."
   → pull the definition straight from [01-glossary.md](01-glossary.md).
-- **Describe/Outline** — e.g. "Describe the iterative process used by
+- Describe/Outline — e.g. "Describe the iterative process used by
   [diffusion models](01-glossary.md#diffusion-model) to generate an
   image." → walk [noise injection](01-glossary.md#noise-injection)
   → repeated [denoising](01-glossary.md#denoising-appendix-only) → coherent
   output, referencing the [CNN](01-glossary.md#convolutional-neural-network-cnn) denoiser.
-- **Explain** — e.g. "Explain why GAN training can be unstable." → the
+- Explain — e.g. "Explain why GAN training can be unstable." → the
   [adversarial dynamic](01-glossary.md#adversarial-dynamic) + mode
   collapse causal chain.
-- **Compare/Distinguish** — e.g. "Distinguish between
+- Compare/Distinguish — e.g. "Distinguish between
   [conditional](01-glossary.md#conditional) and
   [unconditional](01-glossary.md#unconditional) image generation." →
   use [the diagram in 02-diagrams.md](02-diagrams.md#conditional-vs-unconditional-generation-quick-reference).
-- **Discuss/Evaluate** — e.g. "Discuss the ethical implications of Visionary
+- Discuss/Evaluate — e.g. "Discuss the ethical implications of Visionary
   Studios using a large, scraped training dataset." →
   [dataset curation](01-glossary.md#dataset-curation) + bias +
   transparency, each with a consequence, not just a list.
-- **Suggest/Recommend** — e.g. "Visionary Studios needs consistent recurring
+- Suggest/Recommend — e.g. "Visionary Studios needs consistent recurring
   characters across a campaign — suggest which model/technique is most
   appropriate and justify it." →
   [character consistency](01-glossary.md#character-consistency) →

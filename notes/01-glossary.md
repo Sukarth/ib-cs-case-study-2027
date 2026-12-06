@@ -3,7 +3,7 @@
 Short definitions for every term the booklet introduces in _italics_ at
 first mention in its body text (its signal for "this is examinable
 vocabulary"), plus three appendix-only terms also worth knowing, marked
-**(appendix only)**. Paper 1 "define" / "identify" questions draw directly
+(appendix only). Paper 1 "define" / "identify" questions draw directly
 from this list. Other files link to this glossary by filename at a
 term's first mention; browse by heading once here.
 

@@ -31,8 +31,15 @@ must not be lifted.
   text, verified by fetching the actual rendered page. Markdown's GitHub
   renderer is the actively-maintained, first-class path, so everything was
   converted (2026-12-06). Use `#`/`##`/`###` headings, fenced ` ```lang `
-  code blocks, pipe tables, **bold**, *italics* (or `_italics_`), and
-  `[description](path)` links.
+  code blocks, pipe tables, and `[description](path)` links.
+- **Bold means exactly one thing: a linked glossary/figure term.** Don't use
+  bold (or italics) for general "important phrase" emphasis, section labels,
+  or skimmability — that crept in while writing and was stripped out
+  (2026-12-06) because it's arbitrary, not tied to anything in the booklet,
+  and visually indistinguishable from an actual glossary link. If a phrase
+  isn't a linked term, leave it as plain text. The three `_(appendix only)_`
+  italic markers in `notes/01-glossary.md` are a deliberate exception (they
+  mark a real distinction, not emphasis) — don't remove those.
 - Keep SL vs. HL scope markers accurate throughout: GANs and hybrid models
   (VAEs, flow-based models) are HL only; everything else is SL + HL.
 - Commit messages in this repo should not include Claude co-authorship
