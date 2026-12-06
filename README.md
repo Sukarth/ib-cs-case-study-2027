@@ -106,7 +106,7 @@ Combine more than one generative approach to overcome a single model's
 limitations — better quality, more control over attributes, more flexibility.
 
 - [Variational autoencoders (VAEs)](notes/glossary.md#variational-autoencoder-vae)
-  - Learn to represent images in a [latent space](notes/glossary.md#latent-space): a compressed,
+  - Learn to represent images in a [latent space](notes/glossary.md#latent-space) [📄](notes/latent-space.md): a compressed,
     organized encoding where similar images sit close together.
   - Generating/modifying images = moving around in or sampling from that
     latent space.
@@ -200,3 +200,5 @@ essay/short-answer themes — see [notes/exam-prep.md](notes/exam-prep.md).
 - [notes/convolutional-neural-networks.md](notes/convolutional-neural-networks.md) — one-page
   explanation of CNNs with a sliding-filter example, and why they're the
   usual choice of denoiser (linked via 📄 at its mention above).
+- [notes/latent-space.md](notes/latent-space.md) — one-page explanation of latent space
+  with a toy 2D face-cluster example (linked via 📄 at its mention above).

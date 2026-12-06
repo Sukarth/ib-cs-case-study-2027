@@ -1,0 +1,102 @@
+<svg viewBox="0 0 410 302" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A toy 2D map of simple face icons, arranged so similar-looking faces sit near each other: smile intensity increasing left to right, age-looking increasing bottom to top">
+<rect x="0" y="0" width="410" height="302" fill="#fcfcfb"/>
+<text x="70" y="24" font-family="system-ui, sans-serif" font-size="15" fill="#0b0b0b">A toy latent space: nearby points look similar</text>
+<g>
+<circle cx="70" cy="242" r="26" fill="#f3d9ae" stroke="#c3c2b7" stroke-width="1"/>
+<circle cx="61" cy="236" r="2.6" fill="#0b0b0b"/>
+<circle cx="79" cy="236" r="2.6" fill="#0b0b0b"/>
+<path d="M 60,252 Q 70,244.0 80,252" stroke="#8a4a2f" stroke-width="2" fill="none"/>
+</g>
+<g>
+<circle cx="160" cy="242" r="26" fill="#f3d9ae" stroke="#c3c2b7" stroke-width="1"/>
+<circle cx="151" cy="236" r="2.6" fill="#0b0b0b"/>
+<circle cx="169" cy="236" r="2.6" fill="#0b0b0b"/>
+<path d="M 150,252 Q 160,250.0 170,252" stroke="#8a4a2f" stroke-width="2" fill="none"/>
+</g>
+<g>
+<circle cx="250" cy="242" r="26" fill="#f3d9ae" stroke="#c3c2b7" stroke-width="1"/>
+<circle cx="241" cy="236" r="2.6" fill="#0b0b0b"/>
+<circle cx="259" cy="236" r="2.6" fill="#0b0b0b"/>
+<path d="M 240,252 Q 250,256.0 260,252" stroke="#8a4a2f" stroke-width="2" fill="none"/>
+</g>
+<g>
+<circle cx="340" cy="242" r="26" fill="#f3d9ae" stroke="#c3c2b7" stroke-width="1"/>
+<circle cx="331" cy="236" r="2.6" fill="#0b0b0b"/>
+<circle cx="349" cy="236" r="2.6" fill="#0b0b0b"/>
+<path d="M 330,252 Q 340,262.0 350,252" stroke="#8a4a2f" stroke-width="2" fill="none"/>
+</g>
+<g>
+<circle cx="70" cy="152" r="26" fill="#f3d9ae" stroke="#c3c2b7" stroke-width="1"/>
+<circle cx="61" cy="146" r="2.6" fill="#0b0b0b"/>
+<circle cx="79" cy="146" r="2.6" fill="#0b0b0b"/>
+<path d="M 56,138 q 5,-3 10,0" stroke="#8a7f6a" stroke-width="1.3" fill="none"/>
+<path d="M 74,138 q 5,-3 10,0" stroke="#8a7f6a" stroke-width="1.3" fill="none"/>
+<path d="M 60,162 Q 70,154.0 80,162" stroke="#8a4a2f" stroke-width="2" fill="none"/>
+</g>
+<g>
+<circle cx="160" cy="152" r="26" fill="#f3d9ae" stroke="#c3c2b7" stroke-width="1"/>
+<circle cx="151" cy="146" r="2.6" fill="#0b0b0b"/>
+<circle cx="169" cy="146" r="2.6" fill="#0b0b0b"/>
+<path d="M 146,138 q 5,-3 10,0" stroke="#8a7f6a" stroke-width="1.3" fill="none"/>
+<path d="M 164,138 q 5,-3 10,0" stroke="#8a7f6a" stroke-width="1.3" fill="none"/>
+<path d="M 150,162 Q 160,160.0 170,162" stroke="#8a4a2f" stroke-width="2" fill="none"/>
+</g>
+<g>
+<circle cx="250" cy="152" r="26" fill="#f3d9ae" stroke="#c3c2b7" stroke-width="1"/>
+<circle cx="241" cy="146" r="2.6" fill="#0b0b0b"/>
+<circle cx="259" cy="146" r="2.6" fill="#0b0b0b"/>
+<path d="M 236,138 q 5,-3 10,0" stroke="#8a7f6a" stroke-width="1.3" fill="none"/>
+<path d="M 254,138 q 5,-3 10,0" stroke="#8a7f6a" stroke-width="1.3" fill="none"/>
+<path d="M 240,162 Q 250,166.0 260,162" stroke="#8a4a2f" stroke-width="2" fill="none"/>
+</g>
+<g>
+<circle cx="340" cy="152" r="26" fill="#f3d9ae" stroke="#c3c2b7" stroke-width="1"/>
+<circle cx="331" cy="146" r="2.6" fill="#0b0b0b"/>
+<circle cx="349" cy="146" r="2.6" fill="#0b0b0b"/>
+<path d="M 326,138 q 5,-3 10,0" stroke="#8a7f6a" stroke-width="1.3" fill="none"/>
+<path d="M 344,138 q 5,-3 10,0" stroke="#8a7f6a" stroke-width="1.3" fill="none"/>
+<path d="M 330,162 Q 340,172.0 350,162" stroke="#8a4a2f" stroke-width="2" fill="none"/>
+</g>
+<g>
+<circle cx="70" cy="62" r="26" fill="#f3d9ae" stroke="#c3c2b7" stroke-width="1"/>
+<circle cx="61" cy="56" r="2.6" fill="#0b0b0b"/>
+<circle cx="79" cy="56" r="2.6" fill="#0b0b0b"/>
+<path d="M 56,48 q 5,-3 10,0" stroke="#8a7f6a" stroke-width="1.3" fill="none"/>
+<path d="M 74,48 q 5,-3 10,0" stroke="#8a7f6a" stroke-width="1.3" fill="none"/>
+<path d="M 55,78 q 15,6 30,0" stroke="#8a7f6a" stroke-width="1" fill="none"/>
+<path d="M 60,72 Q 70,64.0 80,72" stroke="#8a4a2f" stroke-width="2" fill="none"/>
+</g>
+<g>
+<circle cx="160" cy="62" r="26" fill="#f3d9ae" stroke="#c3c2b7" stroke-width="1"/>
+<circle cx="151" cy="56" r="2.6" fill="#0b0b0b"/>
+<circle cx="169" cy="56" r="2.6" fill="#0b0b0b"/>
+<path d="M 146,48 q 5,-3 10,0" stroke="#8a7f6a" stroke-width="1.3" fill="none"/>
+<path d="M 164,48 q 5,-3 10,0" stroke="#8a7f6a" stroke-width="1.3" fill="none"/>
+<path d="M 145,78 q 15,6 30,0" stroke="#8a7f6a" stroke-width="1" fill="none"/>
+<path d="M 150,72 Q 160,70.0 170,72" stroke="#8a4a2f" stroke-width="2" fill="none"/>
+</g>
+<g>
+<circle cx="250" cy="62" r="26" fill="#f3d9ae" stroke="#c3c2b7" stroke-width="1"/>
+<circle cx="241" cy="56" r="2.6" fill="#0b0b0b"/>
+<circle cx="259" cy="56" r="2.6" fill="#0b0b0b"/>
+<path d="M 236,48 q 5,-3 10,0" stroke="#8a7f6a" stroke-width="1.3" fill="none"/>
+<path d="M 254,48 q 5,-3 10,0" stroke="#8a7f6a" stroke-width="1.3" fill="none"/>
+<path d="M 235,78 q 15,6 30,0" stroke="#8a7f6a" stroke-width="1" fill="none"/>
+<path d="M 240,72 Q 250,76.0 260,72" stroke="#8a4a2f" stroke-width="2" fill="none"/>
+</g>
+<g>
+<circle cx="340" cy="62" r="26" fill="#f3d9ae" stroke="#c3c2b7" stroke-width="1"/>
+<circle cx="331" cy="56" r="2.6" fill="#0b0b0b"/>
+<circle cx="349" cy="56" r="2.6" fill="#0b0b0b"/>
+<path d="M 326,48 q 5,-3 10,0" stroke="#8a7f6a" stroke-width="1.3" fill="none"/>
+<path d="M 344,48 q 5,-3 10,0" stroke="#8a7f6a" stroke-width="1.3" fill="none"/>
+<path d="M 325,78 q 15,6 30,0" stroke="#8a7f6a" stroke-width="1" fill="none"/>
+<path d="M 330,72 Q 340,82.0 350,72" stroke="#8a4a2f" stroke-width="2" fill="none"/>
+</g>
+<line x1="70" y1="266" x2="340" y2="266" stroke="#52514e" stroke-width="1.5"/>
+<polygon points="340,262 348,266 340,270" fill="#52514e"/>
+<text x="70" y="286" font-family="system-ui, sans-serif" font-size="12" fill="#52514e">more smiling →</text>
+<line x1="46" y1="242" x2="46" y2="62" stroke="#52514e" stroke-width="1.5"/>
+<polygon points="42,70 46,62 50,70" fill="#52514e"/>
+<text x="28" y="152.0" font-family="system-ui, sans-serif" font-size="12" fill="#52514e" transform="rotate(-90 28 152.0)" text-anchor="middle">older-looking ↑</text>
+</svg>
