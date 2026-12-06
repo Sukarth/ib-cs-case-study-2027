@@ -14,6 +14,14 @@ labelled/divided by category, used to condition image generation.
 - Can be drawn by hand (concept layout) or produced automatically from an
   existing photo (automatic scene labelling).
 
+## Example
+
+![A flat-colour segmentation map of a toy street scene (blue sky, red building, gray road, green tree) next to a stylized generated image that fills in the same layout with texture and detail](images/segmentation-map-example.svg)
+
+The map on the left only assigns a category to each region — it carries no
+texture or lighting. The model's job is to turn that into the image on the
+right: same layout, now filled in with plausible detail.
+
 ## How it's used
 
 | Role | Explanation |
