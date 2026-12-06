@@ -20,6 +20,64 @@ Paper 1 includes a longer essay question covering one or more of the four
 four bullets matter more than a typical bullet list: they're the explicit
 essay-question source, not just a recap.
 
+## Planned: challenge essay pages
+
+Each of the four "Challenges faced" bullets gets its own page, since each is
+individually a 6/12-mark essay target — not just a one-line recap. These are
+a **new, different page type** from the concept deep dives (see "Concept
+deep-dive pages" below): a concept page explains *what something is*; a
+challenge page explains *why it's hard and how to argue about it in an
+essay*, and — new requirement — backs its claims with citations to real,
+verified external sources. There's real conceptual overlap with existing
+concept pages (e.g. the diffusion-cost challenge overlaps
+`diffusion-models.md`); challenge pages should **link to that page for
+background rather than re-explain the mechanism**, and focus on the
+trade-off/argument framing instead.
+
+**Pages to build** (filenames not yet created):
+
+| File | Covers (booklet bullet) | Level/marks | Background page to link, not duplicate |
+|---|---|---|---|
+| `challenge-diffusion-cost.md` | Managing the iterative denoising process and its computational cost for photorealistic images | SL+HL, 6/12 marks | `diffusion-models.md` |
+| `challenge-dataset-ethics.md` | Navigating ethical issues of large training datasets — IP and bias mitigation | SL+HL, 6/12 marks | `ethics-and-training.md` |
+| `challenge-gan-balance.md` | Balancing generator vs. discriminator performance in GANs (avoiding mode collapse in practice) | HL only, 12 marks | `gan-mechanics.md` |
+| `challenge-hybrid-tradeoffs.md` | Evaluating how a hybrid model could balance VAE/GAN/flow-based/diffusion strengths and weaknesses | HL only, 12 marks | `hybrid-models.md` |
+
+**Template for each page:**
+
+1. `# Challenge: <short title>` + a one-line, paraphrased restatement of the
+   booklet's framing, with the level/marks noted (e.g. "SL+HL — 6 marks SL
+   / 12 marks HL").
+2. `## Why this is a genuine trade-off` — the underlying tension in plain
+   language (not a re-explanation of the mechanism — link to the relevant
+   concept page for that).
+3. `## How to structure an essay answer` — a short scaffold mapped to
+   command terms (e.g. define → explain the mechanism → discuss the
+   trade-off → evaluate/conclude), noting what distinguishes a 6-mark SL
+   answer from a 12-mark HL answer (HL expects more breadth/depth —
+   typically comparing more than one architecture, not just describing one).
+4. `## Credible sources` — 2-4 real, externally verified citations backing
+   the page's factual claims (format: `- **[Title](URL)** — Author/Org,
+   Year: one-line note on what it supports`). **Never fabricate a citation
+   or guess a URL.** Find candidates with WebSearch, confirm each is
+   actually reachable with WebFetch before including it, and prefer
+   foundational papers (arXiv etc.), official research-org publications, or
+   established technical journalism over random blogs. These exist to (a)
+   ground this revision material's claims in real sources and (b)
+   optionally give students a real named example/study they could mention
+   in an essay for extra credibility — not because IB requires citations in
+   the exam itself (it doesn't).
+5. `## See also` — the linked background concept page(s) and `glossary.md`.
+
+**Wiring:** each page gets a 📄 marker at its specific bullet in
+`README.md`'s "Challenges faced" section (not the section heading — the
+four bullets are the four distinct topics here, unlike the single-topic
+sections elsewhere) and, if relevant, from `notes/exam-prep.md`. Same
+per-page discipline as the concept-page rollout: build one page at a time,
+add its marker, commit, push, and verify the live rendered page (links,
+and that each external citation URL actually resolves) before starting the
+next.
+
 ## Structure
 
 - `README.md` — the repo's front page *is* the section-by-section case
