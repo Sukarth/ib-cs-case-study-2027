@@ -176,6 +176,7 @@ SL + HL:
 HL only:
 - Balancing generator vs. discriminator performance in GANs to get realistic
   images (i.e. avoiding instability/mode collapse in practice).
+  [📄](notes/challenge-gan-balance.md)
 - Evaluating how a hybrid model could balance the strengths/weaknesses of
   VAEs, GANs, flow-based models and diffusion models.
 

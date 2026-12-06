@@ -97,7 +97,10 @@ next.
       readable — don't cite a source that can't be positively verified,
       swap in an equally credible alternative instead (here: the arXiv
       paper).
-- [ ] `challenge-gan-balance.md`
+- [x] `challenge-gan-balance.md` — done, pushed. Sources: Goodfellow et al.
+      2014 (original GAN paper), Arjovsky/Chintala/Bottou 2017 (Wasserstein
+      GAN), Wiatrak/Albrecht/Nystrom 2019 (stabilization survey) — all
+      fetched and verified live before citing.
 - [ ] `challenge-hybrid-tradeoffs.md`
 
 ## Structure
