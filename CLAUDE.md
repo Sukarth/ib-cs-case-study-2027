@@ -190,7 +190,16 @@ before starting the next page.
       Stability AI's official pricing page (noted as subject to change —
       re-verify before relying on it later). Cross-linked with
       `challenge-gan-balance.md` both ways.
-- [ ] `challenge-dataset-ethics.md` — not yet reviewed
+- [x] `challenge-dataset-ethics.md` — revised, pushed. Added: LAION-5B's
+      exact scale (5.85 billion pairs), Getty's US case alleging 12M+
+      images (separate from the UK case already cited), the Stanford
+      Internet Observatory's exact CSAM-link counts (3,226 suspected /
+      1,008 validated), the Girrbach study's exact sample size (2,293,295
+      images), and specific detail on what the UK court actually decided
+      (narrow territoriality ruling, model weights ruled not "copies" —
+      the underlying question remains unresolved, not safe either way).
+      New sources: Reuters/Yahoo Finance (US case), the LAION-5B paper
+      itself. README.md's marker was already correct — no change needed.
 - [ ] `challenge-gan-balance.md` — not yet reviewed
 - [ ] `challenge-hybrid-tradeoffs.md` — not yet reviewed
 
