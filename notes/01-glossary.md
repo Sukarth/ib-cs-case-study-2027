@@ -1,142 +1,142 @@
-#+TITLE: Glossary
+# Glossary
 
-Short definitions for every term the booklet introduces in /italics/ at
+Short definitions for every term the booklet introduces in _italics_ at
 first mention in its body text (its signal for "this is examinable
 vocabulary"), plus three appendix-only terms also worth knowing, marked
-*(appendix only)*. Paper 1 "define" / "identify" questions draw directly
-from this list. Each heading is a stable link target — other files link
-to a specific entry with =[[file:01-glossary.org::*Term][...]]=.
+**(appendix only)**. Paper 1 "define" / "identify" questions draw directly
+from this list. Other files link to this glossary by filename at a
+term's first mention; browse by heading once here.
 
-* Standard level and higher level
+## Standard level and higher level
 
-** Bias mitigation
+### Bias mitigation
 
 Techniques to detect and reduce skewed/unfair patterns in training data so
 generated outputs don't produce exclusionary or inaccurate representations.
 
-** Character consistency
+### Character consistency
 
 The ability of a model to generate a recurring character or motif with a
 uniform appearance across multiple separate images.
 
-** Convolutional neural network (CNN)
+### Convolutional neural network (CNN)
 
 A neural network architecture (using convolutional filters over spatial
 data) commonly used as the neural denoiser inside diffusion models.
 
-** Dataset curation
+### Dataset curation
 
 The process of selecting/vetting training data, e.g. to exclude copyrighted
 material and satisfy IP law.
 
-** Denoising /(appendix only)/
+### Denoising _(appendix only)_
 
 The step-by-step removal of noise from an image, gradually revealing
 coherent structure.
 
-** Denoising diffusion probabilistic model (DDPM)
+### Denoising diffusion probabilistic model (DDPM)
 
 The formal model underlying modern diffusion models; it formalizes
 gradually adding noise (training) and gradually removing it (generation).
 
-** Diffusion model
+### Diffusion model
 
 A generative model that creates images via an iterative
 noise-injection-then-denoising process.
 
-** Embedding-based approach /(appendix only)/
+### Embedding-based approach _(appendix only)_
 
 A technique that represents entities (e.g. a character) as vectors so the
 same identity can be reproduced consistently across generations.
 
-** Image generation
+### Image generation
 
-*** Conditional
+#### Conditional
 
 Image generation constrained by a specific input (class label, sketch,
 segmentation map) so output matches a predefined objective/style.
 
-*** Unconditional
+#### Unconditional
 
 Image generation with no predefined input; output is sampled purely from
 patterns learned in training.
 
-** Image-to-image translation
+### Image-to-image translation
 
 A conditional generation technique that transforms one image type into
 another (e.g. sketch → realistic render, greyscale → colour).
 
-** Noise injection
+### Noise injection
 
 Introducing random noise as the starting point for image generation in a
 diffusion model.
 
-** Segmentation map
+### Segmentation map
 
 An input image where regions are labelled/divided by category, used to
 condition image generation.
 
-** Text-to-image generation /(appendix only)/
+### Text-to-image generation _(appendix only)_
 
 Generating an image directly from a textual prompt (e.g. DALL·E, Stable
 Diffusion).
 
-** Training stability
+### Training stability
 
 How reliably a model converges during training without producing
 repetitive/suboptimal outputs; a factor traded off against training time/
 compute.
 
-* Higher level only
+## Higher level only
 
-** Adversarial dynamic
+### Adversarial dynamic
 
 The competitive training relationship in a GAN: the generator tries to fool
 the discriminator while the discriminator tries to catch fakes, and both
 improve together.
 
-** D-dimensional noise vector
+### D-dimensional noise vector
 
 The random vector of D numbers fed into a GAN's generator network, which it
 transforms into a candidate image.
 
-** Generative adversarial network (GAN)
+### Generative adversarial network (GAN)
 
 A generative architecture made of two competing networks — a generator and
 a discriminator — trained together.
 
-*** Discriminator
+#### Discriminator
 
 The GAN sub-network that compares candidate (fake) images to real training
 images and predicts which is real.
 
-*** Generator
+#### Generator
 
 The GAN sub-network that transforms a noise vector into a candidate (fake)
 image.
 
-** Hybrid model
+### Hybrid model
 
 A generative system combining more than one generative AI approach (e.g.
 VAE + GAN, or diffusion + flow-based) to overcome the limits of any single
 approach.
 
-*** Flow-based model
+#### Flow-based model
 
 A generative model that learns an exact, reversible mapping between random
 noise and a realistic image, enabling precise, traceable generation.
 
-*** Variational autoencoder (VAE)
+#### Variational autoencoder (VAE)
 
 A generative model that learns to represent images in a latent space,
 enabling flexible modification/generation by exploring that space.
 
-** Latent space
+### Latent space
 
 A compressed, organized representation of data learned by a model (e.g. a
 VAE), where similar images are placed close together.
 
-** Mode collapse
+### Mode collapse
 
 A GAN training failure where the generator produces only a limited range of
 outputs instead of the full diversity of the training dataset.
