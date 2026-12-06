@@ -10,8 +10,12 @@ link only; notes below paraphrase it, they don't quote it):
 
 Scenario company: *Visionary Studios*, a creative design company evaluating
 generative AI to produce images for advertising campaigns, concept art and
-digital media. They compare *diffusion models*, *GANs* (HL) and
-*hybrid models* (HL).
+digital media. They compare
+*[[file:notes/01-glossary.org::*Diffusion model][diffusion models]]*,
+*[[file:notes/01-glossary.org::*Generative adversarial network (GAN)][GANs]]*
+(HL) and *[[file:notes/01-glossary.org::*Hybrid model][hybrid models]]*
+(HL), each offering unique capabilities in
+*[[file:notes/01-glossary.org::*Image generation][image generation]]*.
 
 * Level notes
 
@@ -28,16 +32,17 @@ digital media. They compare *diffusion models*, *GANs* (HL) and
 - Lets a user translate a written description into a visual output.
 - Good for: concept art, advertising — anything needing a specific theme/style.
 
-** Conditional image generation
+** [[file:notes/01-glossary.org::*Conditional][Conditional]] image generation
 
 Generates images constrained by a specific input, so the output matches a
 predefined objective or style. Inputs can be:
 - *Class labels* → /class-conditional models/ generate a specific category
   of image (e.g. "a dog", "a landscape").
-- *Sketches / segmentation maps* → *image-to-image translation* turns one
-  image type into another (sketch → realistic render, black-and-white → colour).
+- *Sketches / [[file:notes/01-glossary.org::*Segmentation map][segmentation maps]]* →
+  *[[file:notes/01-glossary.org::*Image-to-image translation][image-to-image translation]]*
+  turns one image type into another (sketch → realistic render, black-and-white → colour).
 
-** Unconditional image generation
+** [[file:notes/01-glossary.org::*Unconditional][Unconditional]] image generation
 
 - No predefined input at all — the model generates purely from patterns
   learned during training, i.e. it samples from what it learned, unguided.
@@ -51,9 +56,9 @@ image-to-image).
 * Diffusion models (SL + HL)
 
 - Generate images via an *iterative denoising process*.
-- Start from *noise injection*: random noise as the starting point.
-- A *neural denoiser* — typically a *CNN* — repeatedly refines the noisy
-  image over many steps until it becomes a coherent output (see
+- Start from *[[file:notes/01-glossary.org::*Noise injection][noise injection]]*: random noise as the starting point.
+- A *neural denoiser* — typically a *[[file:notes/01-glossary.org::*Convolutional neural network (CNN)][CNN]]* — repeatedly refines
+  the noisy image over many steps until it becomes a coherent output (see
   [[file:notes/02-diagrams.org::*Figure 1 — Diffusion model denoising process][Figure 1 in notes/02-diagrams.org]]).
 - What the model produces is determined by its *training data*: a model
   trained on animals reveals cats/dogs; trained on cities, it reveals urban
@@ -62,9 +67,10 @@ image-to-image).
 - Weakness: the iterative, step-by-step nature is *computationally expensive*
   — this is the central engineering trade-off for diffusion models, and a
   named "challenge" in the case study.
-- Modern diffusion models formalize this with the *denoising diffusion
-  probabilistic model (DDPM)*: a formal model of gradually adding noise
-  (training) and gradually removing it (generation).
+- Modern diffusion models formalize this with the
+  *[[file:notes/01-glossary.org::*Denoising diffusion probabilistic model (DDPM)][denoising
+  diffusion probabilistic model (DDPM)]]*: a formal model of gradually adding
+  noise (training) and gradually removing it (generation).
 
 *Exam angle*: explain /why/ diffusion models need many sequential steps, and
 what that costs computationally; explain the role of the training dataset in
@@ -74,19 +80,20 @@ determining output content.
 
 Two neural networks trained *against each other*:
 
-| Network           | Role                                                                                    |
-|-------------------+------------------------------------------------------------------------------------------|
-| *Generator*       | Takes a *D-dimensional noise vector* and transforms it into a candidate (fake) image.   |
-| *Discriminator*   | Compares candidate images against real training images and predicts real vs. fake.      |
+| Network                                                             | Role                                                                                                           |
+|----------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------|
+| *[[file:notes/01-glossary.org::*Generator][Generator]]*             | Takes a *[[file:notes/01-glossary.org::*D-dimensional noise vector][D-dimensional noise vector]]* and transforms it into a candidate (fake) image. |
+| *[[file:notes/01-glossary.org::*Discriminator][Discriminator]]*     | Compares candidate images against real training images and predicts real vs. fake.                            |
 
-- This is the *adversarial dynamic*: the generator improves by learning to
-  fool the discriminator; the discriminator improves by learning to catch
-  fakes. Training pushes both networks to improve together.
+- This is the *[[file:notes/01-glossary.org::*Adversarial dynamic][adversarial dynamic]]*: the generator improves by
+  learning to fool the discriminator; the discriminator improves by learning
+  to catch fakes. Training pushes both networks to improve together.
 - Strength: produces sharp, high-quality images.
-- Weakness: training is *unstable* and prone to *mode collapse* — the
-  generator settles on producing only a narrow range of outputs instead of
-  the full diversity of the training data (e.g. it only ever generates one
-  type of face). Various mitigation techniques exist for this.
+- Weakness: training is *unstable* and prone to
+  *[[file:notes/01-glossary.org::*Mode collapse][mode collapse]]* — the generator
+  settles on producing only a narrow range of outputs instead of the full
+  diversity of the training data (e.g. it only ever generates one type of
+  face). Various mitigation techniques exist for this.
 
 See [[file:notes/02-diagrams.org::*Figure 2 — GAN architecture][Figure 2 in notes/02-diagrams.org]] for the redrawn architecture diagram.
 
@@ -99,14 +106,14 @@ define and explain the consequence of mode collapse; this is a classic
 Combine more than one generative approach to overcome a single model's
 limitations — better quality, more control over attributes, more flexibility.
 
-- *Variational autoencoders (VAEs)*
-  - Learn to represent images in a *latent space*: a compressed,
+- *[[file:notes/01-glossary.org::*Variational autoencoder (VAE)][Variational autoencoders (VAEs)]]*
+  - Learn to represent images in a *[[file:notes/01-glossary.org::*Latent space][latent space]]*: a compressed,
     organized encoding where /similar images sit close together/.
   - Generating/modifying images = moving around in or sampling from that
     latent space.
   - Best when: flexibility, experimentation, artistic exploration matter.
 
-- *Flow-based models*
+- *[[file:notes/01-glossary.org::*Flow-based model][Flow-based models]]*
   - Learn an *exact, reversible mapping* between random noise and a
     realistic image (no information loss either direction).
   - Because it's reversible, you can trace exactly how a given image was
@@ -132,19 +139,20 @@ exam prompts):
    project goals.
 2. *Computational efficiency* — can existing infrastructure train/deploy
    the model without unacceptable delay or resource cost?
-3. *Training stability* — some models destabilize easily (repetitive/
-   suboptimal output); more stable alternatives may cost more time/compute.
+3. *[[file:notes/01-glossary.org::*Training stability][Training stability]]* — some models destabilize easily
+   (repetitive/suboptimal output); more stable alternatives may cost more
+   time/compute.
 4. *Flexibility and scalability* — adaptable across use cases (ads, concept
    art, branded assets) and scalable to future demand?
 5. *Consistency* — needed for brand identity/artistic coherence:
-   - *Character consistency*: same character/motif must look uniform
-     across many images; *embedding-based approaches* help with this.
+   - *[[file:notes/01-glossary.org::*Character consistency][Character consistency]]*: same character/motif must look
+     uniform across many images; *embedding-based approaches* help with this.
    - *Style adherence*: conditional/text-to-image models must keep
      generated output aligned to the prompt's intended style.
 
 * Ethical and legal considerations
 
-1. *Dataset curation* — training data must be vetted to exclude
+1. *[[file:notes/01-glossary.org::*Dataset curation][Dataset curation]]* — training data must be vetted to exclude
    copyrighted material and satisfy IP law.
 2. *Bias and fairness* — datasets must be checked for biases that would
    cause exclusionary or inaccurate representation in outputs.
@@ -156,8 +164,8 @@ exam prompts):
 *SL + HL:*
 - Managing the iterative denoising process in diffusion models and its
   computational cost for photorealistic images.
-- Navigating ethical issues of large training datasets — IP and bias
-  mitigation specifically.
+- Navigating ethical issues of large training datasets — IP and
+  *[[file:notes/01-glossary.org::*Bias mitigation][bias mitigation]]* specifically.
 
 *HL only:*
 - Balancing generator vs. discriminator performance in GANs to get realistic
@@ -170,7 +178,8 @@ essay/short-answer themes — see [[file:notes/03-exam-prep.org][notes/03-exam-p
 
 * Further study material
 
-- [[file:notes/01-glossary.org][notes/01-glossary.org]] — every term from the booklet's terminology list, defined.
+- [[file:notes/01-glossary.org][notes/01-glossary.org]] — short definitions for every term the booklet
+  italicizes on first mention (plus 3 appendix-only terms), linked inline above.
 - [[file:notes/02-diagrams.org][notes/02-diagrams.org]] — redrawn versions of Figure 1 (diffusion denoising) and
   Figure 2 (GAN architecture) as Mermaid diagrams, plus a model-comparison table.
 - [[file:notes/03-exam-prep.org][notes/03-exam-prep.org]] — likely question angles, command terms, and a

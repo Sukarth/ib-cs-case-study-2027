@@ -40,6 +40,14 @@ must not be lifted.
   - Whole file: `[[file:relative/path.org][description]]`.
   - Specific heading: `[[file:relative/path.org::*Exact Heading Text][description]]`
     (heading text must match the target verbatim).
+- Every term the booklet italicizes at first mention is defined in
+  `notes/01-glossary.org`, one heading per term (so it's a safe link target —
+  plain `<<anchor>>` targets inside a table risk showing up as literal text
+  on GitHub's org renderer, headings don't). Link each such term at its
+  first natural mention elsewhere in the material to its glossary heading,
+  e.g. `*[[file:notes/01-glossary.org::*Mode collapse][mode collapse]]*`.
+  When a new case-study term is introduced into the material, check whether
+  the booklet italicizes it; if so, add a glossary entry and link it.
 
 ## Audience / math level
 
