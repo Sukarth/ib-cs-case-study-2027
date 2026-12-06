@@ -8,7 +8,7 @@ Source document (copyrighted IBO material — not redistributed in this repo,
 link only; notes below paraphrase it, they don't quote it):
 <https://faq.computersciencewiki.org/images/uploads/d_4_comsc_css_2606_1_e.pdf>
 
-Scenario company: **Visionary Studios**, a creative design company evaluating
+Scenario company: Visionary Studios, a creative design company evaluating
 generative AI to produce images for advertising campaigns, concept art and
 digital media. They compare
 [diffusion models](notes/01-glossary.md#diffusion-model),
@@ -19,10 +19,10 @@ digital media. They compare
 
 ## Level notes
 
-- **SL**: everything except GANs and hybrid models.
-- **HL**: all sections, with GANs, VAEs, flow-based models and hybrid models
+- SL: everything except GANs and hybrid models.
+- HL: all sections, with GANs, VAEs, flow-based models and hybrid models
   as the deep-focus topics (VAEs/flow-based only need broad understanding).
-- Unless marked **(HL only)** below, a section is examinable at both SL and HL.
+- Unless marked (HL only) below, a section is examinable at both SL and HL.
 
 ## Image generation techniques
 
@@ -36,9 +36,9 @@ digital media. They compare
 
 Generates images constrained by a specific input, so the output matches a
 predefined objective or style. Inputs can be:
-- **Class labels** → class-conditional models generate a specific category
+- Class labels → class-conditional models generate a specific category
   of image (e.g. "a dog", "a landscape").
-- **Sketches / [segmentation maps](notes/01-glossary.md#segmentation-map)** →
+- Sketches / [segmentation maps](notes/01-glossary.md#segmentation-map) →
   [image-to-image translation](notes/01-glossary.md#image-to-image-translation)
   turns one image type into another (sketch → realistic render, black-and-white → colour).
 
@@ -47,37 +47,37 @@ predefined objective or style. Inputs can be:
 - No predefined input at all — the model generates purely from patterns
   learned during training, i.e. it samples from what it learned, unguided.
 - Useful for: exploratory/abstract creativity, novel unexpected visuals, and
-  generating **synthetic training datasets** for other AI models.
+  generating synthetic training datasets for other AI models.
 
-**Exam angle**: be ready to classify a described scenario as conditional vs
+Exam angle: be ready to classify a described scenario as conditional vs
 unconditional, and pick the right conditional sub-type (class label vs
 image-to-image).
 
 ## Diffusion models (SL + HL)
 
-- Generate images via an **iterative [denoising](notes/01-glossary.md#denoising-appendix-only) process**.
+- Generate images via an iterative [denoising](notes/01-glossary.md#denoising-appendix-only) process.
 - Start from [noise injection](notes/01-glossary.md#noise-injection): random noise as the starting point.
-- A **neural denoiser** — typically a [CNN](notes/01-glossary.md#convolutional-neural-network-cnn) — repeatedly refines
+- A neural denoiser — typically a [CNN](notes/01-glossary.md#convolutional-neural-network-cnn) — repeatedly refines
   the noisy image over many steps until it becomes a coherent output (see
   [Figure 1 in notes/02-diagrams.md](notes/02-diagrams.md#figure-1--diffusion-model-denoising-process)).
-- What the model produces is determined by its **training data**: a model
+- What the model produces is determined by its training data: a model
   trained on animals reveals cats/dogs; trained on cities, it reveals urban
   scenes.
 - Strength: photorealistic output quality.
-- Weakness: the iterative, step-by-step nature is **computationally expensive**
+- Weakness: the iterative, step-by-step nature is computationally expensive
   — this is the central engineering trade-off for diffusion models, and a
   named "challenge" in the case study.
 - Modern diffusion models formalize this with the [denoising diffusion probabilistic model (DDPM)](notes/01-glossary.md#denoising-diffusion-probabilistic-model-ddpm): a
   formal model of gradually adding noise (training) and gradually removing it
   (generation).
 
-**Exam angle**: explain why diffusion models need many sequential steps, and
+Exam angle: explain why diffusion models need many sequential steps, and
 what that costs computationally; explain the role of the training dataset in
 determining output content.
 
 ## Generative adversarial networks — GANs (HL only, lines 48–59)
 
-Two neural networks trained **against each other**:
+Two neural networks trained against each other:
 
 | Network                                                             | Role                                                                                                           |
 |----------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
@@ -88,7 +88,7 @@ Two neural networks trained **against each other**:
   learning to fool the discriminator; the discriminator improves by learning
   to catch fakes. Training pushes both networks to improve together.
 - Strength: produces sharp, high-quality images.
-- Weakness: training is **unstable** and prone to
+- Weakness: training is unstable and prone to
   [mode collapse](notes/01-glossary.md#mode-collapse) — the generator
   settles on producing only a narrow range of outputs instead of the full
   diversity of the training data (e.g. it only ever generates one type of
@@ -96,7 +96,7 @@ Two neural networks trained **against each other**:
 
 See [Figure 2 in notes/02-diagrams.md](notes/02-diagrams.md#figure-2--gan-architecture) for the redrawn architecture diagram.
 
-**Exam angle**: explain the adversarial training loop in your own words;
+Exam angle: explain the adversarial training loop in your own words;
 define and explain the consequence of mode collapse; this is a classic
 "describe how X works" / "explain a problem with X" pairing.
 
@@ -113,7 +113,7 @@ limitations — better quality, more control over attributes, more flexibility.
   - Best when: flexibility, experimentation, artistic exploration matter.
 
 - [Flow-based models](notes/01-glossary.md#flow-based-model)
-  - Learn an **exact, reversible mapping** between random noise and a
+  - Learn an exact, reversible mapping between random noise and a
     realistic image (no information loss either direction).
   - Because it's reversible, you can trace exactly how a given image was
     formed from its noise origin.
@@ -121,11 +121,11 @@ limitations — better quality, more control over attributes, more flexibility.
     process matter.
 
 - A hybrid model mixes VAEs, flow-based models, GANs and/or diffusion models
-  to get more **reliable, consistent, high-quality** output than any one
+  to get more reliable, consistent, high-quality output than any one
   approach alone.
 
-**HL note from the booklet**: HL students need deep knowledge of diffusion
-models, GANs and hybrid models, but only a **broad** understanding of VAEs
+HL note from the booklet: HL students need deep knowledge of diffusion
+models, GANs and hybrid models, but only a broad understanding of VAEs
 and flow-based models individually (know what they're for and their one key
 mechanism — latent space vs. reversible mapping — not deep internals).
 
@@ -134,41 +134,41 @@ mechanism — latent space vs. reversible mapping — not deep internals).
 Visionary Studios' evaluation criteria (good source of "evaluate/discuss"
 exam prompts):
 
-1. **Output quality** — resolution, photorealism, stylistic coherence with
+1. Output quality — resolution, photorealism, stylistic coherence with
    project goals.
-2. **Computational efficiency** — can existing infrastructure train/deploy
+2. Computational efficiency — can existing infrastructure train/deploy
    the model without unacceptable delay or resource cost?
 3. [Training stability](notes/01-glossary.md#training-stability) — some models destabilize easily
    (repetitive/suboptimal output); more stable alternatives may cost more
    time/compute.
-4. **Flexibility and scalability** — adaptable across use cases (ads, concept
+4. Flexibility and scalability — adaptable across use cases (ads, concept
    art, branded assets) and scalable to future demand?
-5. **Consistency** — needed for brand identity/artistic coherence:
+5. Consistency — needed for brand identity/artistic coherence:
    - [Character consistency](notes/01-glossary.md#character-consistency): same character/motif must look
      uniform across many images;
      [embedding-based approaches](notes/01-glossary.md#embedding-based-approach-appendix-only)
      help with this.
-   - **Style adherence**: conditional/text-to-image models must keep
+   - Style adherence: conditional/text-to-image models must keep
      generated output aligned to the prompt's intended style.
 
 ## Ethical and legal considerations
 
 1. [Dataset curation](notes/01-glossary.md#dataset-curation) — training data must be vetted to exclude
    copyrighted material and satisfy IP law.
-2. **Bias and fairness** — datasets must be checked for biases that would
+2. Bias and fairness — datasets must be checked for biases that would
    cause exclusionary or inaccurate representation in outputs.
-3. **Transparency and AI disclosure** — Visionary Studios needs clear policy
+3. Transparency and AI disclosure — Visionary Studios needs clear policy
    on disclosing AI-generated content to clients/audiences to preserve trust.
 
 ## Challenges faced (as framed by the booklet)
 
-**SL + HL:**
+SL + HL:
 - Managing the iterative denoising process in diffusion models and its
   computational cost for photorealistic images.
 - Navigating ethical issues of large training datasets — IP and
   [bias mitigation](notes/01-glossary.md#bias-mitigation) specifically.
 
-**HL only:**
+HL only:
 - Balancing generator vs. discriminator performance in GANs to get realistic
   images (i.e. avoiding instability/mode collapse in practice).
 - Evaluating how a hybrid model could balance the strengths/weaknesses of
