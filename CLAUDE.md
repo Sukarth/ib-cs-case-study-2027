@@ -42,21 +42,31 @@ must not be lifted.
   connect ideas, should be 1-2 short sentences; otherwise break it into a
   list.
 - Any reference to another file, or a specific term/figure within one, must
-  be a real Markdown link, not plain text: `[description](relative/path.md)`
-  (whole file — current links don't target a specific heading anchor,
-  though GitHub does support `path.md#heading-slug` fragments natively if
-  that precision is ever wanted; it just hasn't been verified end-to-end in
-  this repo yet, so don't assume a hand-computed slug is correct without
-  checking the actual rendered page first).
+  be a real Markdown link, not plain text, and must point at the **exact
+  heading**, not just the file: `[description](relative/path.md#heading-slug)`.
+  GitHub does compute heading anchors reliably (unlike org's `::*Heading`,
+  which is why this repo left org-mode), but **never hand-compute the
+  slug** — the naive "lowercase, spaces→hyphens" guess is wrong as soon as
+  punctuation is involved (e.g. an em dash collapses to a *double* hyphen:
+  "Figure 1 — X" → `figure-1--x`, not `figure-1-x`). Instead fetch the
+  actual rendered page and read off the ground truth: GitHub embeds a JSON
+  array of every heading on the page as
+  `{"level":N,"text":"...","anchor":"...","htmlText":"..."}` — e.g.
+  `curl -sL https://github.com/<org>/<repo>/blob/main/<path>.md -o /tmp/x.html`
+  then `grep -oE '\{"level":[0-9]+,"text":"[^"]*","anchor":"[^"]*","htmlText":"[^"]*"\}' /tmp/x.html`
+  (the raw response is `\u`-escaped; decode with
+  `data.encode().decode('unicode_escape')` first if grepping for non-ASCII
+  text). Use the `anchor` field verbatim as the `#fragment`.
 - Every term the booklet italicizes at first mention — plus 3 appendix-only
   extras — is defined in `notes/01-glossary.md`, one heading per term.
   **Any file in this repo** that mentions a term with a glossary entry must
-  link its *first* occurrence *within that file* to
-  `[term](notes/01-glossary.md)` (path relative to the linking file; files
-  inside `notes/` drop the `notes/` prefix). Don't link every repeat within
-  the same file — only the first. When a new case-study term is introduced
-  anywhere in the material, check whether it already has a glossary entry
-  (or needs one) and link it.
+  link its *first* occurrence *within that file* to that term's heading,
+  e.g. `[mode collapse](notes/01-glossary.md#mode-collapse)` (path relative
+  to the linking file; files inside `notes/` drop the `notes/` prefix).
+  Don't link every repeat within the same file — only the first. When a new
+  case-study term is introduced anywhere in the material, check whether it
+  already has a glossary entry (or needs one), add it if not, then look up
+  its real anchor (via the method above) before linking — don't guess it.
 
 ## Audience / math level
 
