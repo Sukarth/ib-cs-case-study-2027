@@ -85,8 +85,44 @@ must not be lifted.
   first mention, e.g.
   `[segmentation maps](notes/glossary.md#segmentation-map) [📄](notes/segmentation-maps.md)`
   — the glossary link stays the primary one; 📄 is a secondary "read more"
-  pointer. Also add the new deep-dive file to the "Further study material"
-  list in `README.md`.
+  pointer. When a page covers several glossary terms together (e.g.
+  `diffusion-models.md` covers Diffusion model, DDPM, Denoising and Noise
+  injection), add only **one** 📄 marker for that page, at the primary/title
+  term's first mention — don't repeat it after every covered sub-term, that
+  just clutters the text for no benefit. Also add the new deep-dive file to
+  the "Further study material" list in `README.md`.
+
+## Planned: concept deep-dive pages
+
+`notes/segmentation-maps.md` is the template for one-page concept deep dives.
+Structure: `# Title` + glossary-entry link → `## What it looks like` →
+`## Example` (an original illustrative SVG under `notes/images/`, rendered
+with `rsvg-convert` and visually checked before committing — skip the image
+for process/ethics pages where a table says more than a forced illustration
+would) → `## How it's used` → `## Why it matters for Visionary Studios` →
+`## See also`. Pages are grouped by *mechanism*, not 1:1 with glossary
+headings — a solo page per heading produces several two-sentence pages (e.g.
+a lone "D-dimensional noise vector" page isn't worth a click).
+
+Planned pages, in build order (4 batches; after each batch, add the 📄
+first-mention links and the "Further study material" entries in `README.md`,
+then push and verify the live rendered page before starting the next batch):
+
+| Batch | File | Covers | Level | Image? |
+|---|---|---|---|---|
+| 1 | `diffusion-models.md` | Diffusion model, DDPM, Denoising, Noise injection | SL+HL | Yes — toy image noised then denoised across ~6 frames |
+| 2 | `conditioning-image-generation.md` | Image generation (Conditional/Unconditional), Text-to-image generation, Image-to-image translation, Embedding-based approach, Character consistency | SL+HL | No — table + mermaid branch diagram; cross-link with `segmentation-maps.md` as its concrete worked example |
+| 3 | `ethics-and-training.md` | Bias mitigation, Dataset curation, Training stability | SL+HL | No — table only, each term too thin alone for an image to earn its keep |
+| 3 | `convolutional-neural-networks.md` | Convolutional neural network (CNN) | SL+HL | Yes — pixel grid with a filter window sliding across it, qualitative only (no kernel/matrix math) |
+| 4 | `latent-space.md` | Latent space | HL only | Yes — toy 2D scatter of face icons clustered by two informal traits, vector-only math |
+| 4 | `gan-mechanics.md` | GAN, Generator, Discriminator, Adversarial dynamic, Mode collapse, D-dimensional noise vector | HL only | Yes — "diverse" vs. "repetitive/collapsed" toy-shape outputs panel for mode collapse; link the existing GAN-loop mermaid in `diagrams.md` rather than redrawing it |
+| 4 | `hybrid-models.md` | Hybrid model, Flow-based model, Variational autoencoder (VAE) | HL only | No new image — comparison table; link `latent-space.md`'s image rather than redraw |
+
+Batch 4's order matters: `latent-space.md` first, since `gan-mechanics.md`
+and `hybrid-models.md` both link to it. Not given a page: D-dimensional
+noise vector (folds into `gan-mechanics.md`), Denoising/DDPM (folds into
+`diffusion-models.md` — same mechanism as the diffusion loop, not a separate
+page repeating the same arrows).
 
 ## Audience / math level
 

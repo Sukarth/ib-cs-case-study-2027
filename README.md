@@ -11,7 +11,7 @@ link only; notes below paraphrase it, they don't quote it):
 Scenario company: Visionary Studios, a creative design company evaluating
 generative AI to produce images for advertising campaigns, concept art and
 digital media. They compare
-[diffusion models](notes/glossary.md#diffusion-model),
+[diffusion models](notes/glossary.md#diffusion-model) [📄](notes/diffusion-models.md),
 [GANs](notes/glossary.md#generative-adversarial-network-gan)
 (HL) and [hybrid models](notes/glossary.md#hybrid-model)
 (HL), each offering unique capabilities in
@@ -187,3 +187,6 @@ essay/short-answer themes — see [notes/exam-prep.md](notes/exam-prep.md).
   self-test checklist.
 - [notes/segmentation-maps.md](notes/segmentation-maps.md) — one-page deep dive on
   segmentation maps (linked via 📄 at its mention above).
+- [notes/diffusion-models.md](notes/diffusion-models.md) — one-page deep dive on diffusion
+  models, DDPM, denoising and noise injection, with a worked noise→image example
+  (linked via 📄 at its mention above).
