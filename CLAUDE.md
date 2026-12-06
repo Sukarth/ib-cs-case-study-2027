@@ -3,11 +3,11 @@
 This repo produces revision/summary material for the IB Computer Science
 case study *"Generative AI for image creation—a diffuse vision"*
 (exam code 5527-4420), used for HL/SL Paper 1 in May and November 2027.
-Source PDF: https://faq.computersciencewiki.org/images/uploads/d_4_comsc_css_2606_1_e.pdf
+Source PDF (copyrighted IBO material — do not add it to this repo, link only):
+https://faq.computersciencewiki.org/images/uploads/d_4_comsc_css_2606_1_e.pdf
 
 ## Structure
 
-- `source/` — the official case study PDF, unmodified.
 - `notes/` — derived study material: summary, glossary, diagrams, exam prep.
 - `.agent-shell/transcripts/` — full history of Claude Code sessions run in
   this repo, kept under version control so it's available across machines.

@@ -4,11 +4,11 @@ Study material for the IB Computer Science case study "Generative AI for
 image creation—a diffuse vision" (exam code 5527–4420), used for HL/SL
 Paper 1 in May and November 2027.
 
-Source document: [[https://faq.computersciencewiki.org/images/uploads/d_4_comsc_css_2606_1_e.pdf]]
+Source document (copyrighted IBO material — not redistributed in this repo,
+link only): [[https://faq.computersciencewiki.org/images/uploads/d_4_comsc_css_2606_1_e.pdf]]
 
 * Contents
 
-- [[file:source/case-study-2027-diffuse-vision.pdf][source/case-study-2027-diffuse-vision.pdf]] — the official case study booklet (unmodified).
 - [[file:notes/01-summary.org][notes/01-summary.org]] — section-by-section summary, tagged SL/HL.
 - [[file:notes/02-glossary.org][notes/02-glossary.org]] — every term from the booklet's terminology list, defined.
 - [[file:notes/03-diagrams.org][notes/03-diagrams.org]] — redrawn versions of Figure 1 (diffusion denoising) and
