@@ -200,6 +200,17 @@ before starting the next page.
       the underlying question remains unresolved, not safe either way).
       New sources: Reuters/Yahoo Finance (US case), the LAION-5B paper
       itself. README.md's marker was already correct — no change needed.
+      **Later pruned** (2026-12-06): the booklet's own framing names only
+      IP and bias mitigation as the focus, so the harmful/illegal-content
+      material (Stanford Internet Observatory's CSAM finding, the PBS
+      citation) was removed as off-focus for this specific challenge page
+      — it was a real and well-sourced finding, just not one of the two
+      named focus areas here. The LAION-5B scale citation was kept (it
+      still supports "manual review is impractical at this scale" for IP
+      and bias), just reframed away from the harmful-content angle. If a
+      future page specifically needs a dataset-curation/harmful-content
+      angle, `ethics-and-training.md` (which covers dataset curation as
+      its own topic) is the more fitting home, not this challenge page.
 - [x] `challenge-gan-balance.md` — revised, pushed. Added: two named,
       mechanism-explained stabilization techniques (spectral normalization,
       TTUR) alongside the existing Wasserstein loss entry, the FID metric
