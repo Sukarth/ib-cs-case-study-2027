@@ -43,18 +43,22 @@ trade-off/argument framing instead.
 | `challenge-gan-balance.md` | Balancing generator vs. discriminator performance in GANs (avoiding mode collapse in practice) | HL only, 12 marks | `gan-mechanics.md` |
 | `challenge-hybrid-tradeoffs.md` | Evaluating how a hybrid model could balance VAE/GAN/flow-based/diffusion strengths and weaknesses | HL only, 12 marks | `hybrid-models.md` |
 
-**Template for each page:**
+**Template for each page** (title, subtitles where needed, then content as
+lists/tables/diagrams — not paragraphs; this applies throughout, not just to
+the sources section):
 
 1. `# Challenge: <short title>` + a one-line, paraphrased restatement of the
    booklet's framing, with the level/marks noted (e.g. "SL+HL — 6 marks SL
    / 12 marks HL").
-2. `## Why this is a genuine trade-off` — the underlying tension in plain
-   language (not a re-explanation of the mechanism — link to the relevant
-   concept page for that).
-3. `## How to structure an essay answer` — a short scaffold mapped to
-   command terms (e.g. define → explain the mechanism → discuss the
-   trade-off → evaluate/conclude), noting what distinguishes a 6-mark SL
-   answer from a 12-mark HL answer (HL expects more breadth/depth —
+2. `## Why this is a genuine trade-off` — a bullet list of the underlying
+   tension (not a paragraph, not a re-explanation of the mechanism — link
+   to the relevant concept page for that). Use a small table if it's
+   naturally a "benefit vs. cost" comparison, or a mermaid diagram if it's
+   naturally a cause→effect chain.
+3. `## How to structure an essay answer` — a table or ordered list mapped to
+   command terms (define → explain the mechanism → discuss the trade-off →
+   evaluate/conclude), with a column/row distinguishing what a 6-mark SL
+   answer needs vs. a 12-mark HL answer (HL expects more breadth/depth —
    typically comparing more than one architecture, not just describing one).
 4. `## Credible sources` — 2-4 real, externally verified citations backing
    the page's factual claims (format: `- **[Title](URL)** — Author/Org,
