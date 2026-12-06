@@ -18,10 +18,13 @@ must not be lifted.
   study summary (tagged SL/HL), not just an index. Keep it that way: when a
   case-study section changes, edit it here, not in a separate summary file.
 - `notes/` — supporting study material that isn't the summary itself:
-  `01-glossary.md`, `02-diagrams.md`, `03-exam-prep.md`, plus numbered
-  one-page deep dives on individual concepts (e.g. `04-segmentation-maps.md`)
+  `glossary.md`, `diagrams.md`, `exam-prep.md`, plus topic-named
+  one-page deep dives on individual concepts (e.g. `segmentation-maps.md`)
   added as requested — these go beyond the glossary's one-line definition
-  with a fuller explanation, still kept to about one page.
+  with a fuller explanation, still kept to about one page. No numbering
+  prefixes on any file in this directory (removed 2026-12-06): a fixed
+  trio plus an open-ended, order-less set of deep dives doesn't benefit
+  from sequence numbers — name files by what they contain.
 - `.agent-shell/transcripts/` — full history of Claude Code sessions run in
   this repo, kept under version control so it's available across machines.
 
@@ -41,7 +44,7 @@ must not be lifted.
   (2026-12-06) because it's arbitrary, not tied to anything in the booklet,
   and visually indistinguishable from an actual glossary link. If a phrase
   isn't a linked term, leave it as plain text. The three `_(appendix only)_`
-  italic markers in `notes/01-glossary.md` are a deliberate exception (they
+  italic markers in `notes/glossary.md` are a deliberate exception (they
   mark a real distinction, not emphasis) — don't remove those.
 - Keep SL vs. HL scope markers accurate throughout: GANs and hybrid models
   (VAEs, flow-based models) are HL only; everything else is SL + HL.
@@ -68,10 +71,10 @@ must not be lifted.
   `data.encode().decode('unicode_escape')` first if grepping for non-ASCII
   text). Use the `anchor` field verbatim as the `#fragment`.
 - Every term the booklet italicizes at first mention — plus 3 appendix-only
-  extras — is defined in `notes/01-glossary.md`, one heading per term.
+  extras — is defined in `notes/glossary.md`, one heading per term.
   **Any file in this repo** that mentions a term with a glossary entry must
   link its *first* occurrence *within that file* to that term's heading,
-  e.g. `[mode collapse](notes/01-glossary.md#mode-collapse)` (path relative
+  e.g. `[mode collapse](notes/glossary.md#mode-collapse)` (path relative
   to the linking file; files inside `notes/` drop the `notes/` prefix).
   Don't link every repeat within the same file — only the first. When a new
   case-study term is introduced anywhere in the material, check whether it
@@ -80,7 +83,7 @@ must not be lifted.
 - A term that has its own one-page deep dive (see Structure above) gets a
   small 📄 link immediately after its normal glossary link at the term's
   first mention, e.g.
-  `[segmentation maps](notes/01-glossary.md#segmentation-map) [📄](notes/04-segmentation-maps.md)`
+  `[segmentation maps](notes/glossary.md#segmentation-map) [📄](notes/segmentation-maps.md)`
   — the glossary link stays the primary one; 📄 is a secondary "read more"
   pointer. Also add the new deep-dive file to the "Further study material"
   list in `README.md`.

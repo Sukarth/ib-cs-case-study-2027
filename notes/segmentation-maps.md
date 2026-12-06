@@ -1,6 +1,6 @@
 # Segmentation maps
 
-[Glossary entry](01-glossary.md#segmentation-map): an input image where regions are
+[Glossary entry](glossary.md#segmentation-map): an input image where regions are
 labelled/divided by category, used to condition image generation.
 
 ## What it looks like
@@ -20,7 +20,7 @@ labelled/divided by category, used to condition image generation.
 |---|---|
 | Conditioning input | The map tells the model what goes where, not what it should look like in detail. |
 | Model's job | Fill in realistic texture, lighting and detail inside each labelled region. |
-| Technique family | A form of [image-to-image translation](01-glossary.md#image-to-image-translation), under [conditional](01-glossary.md#conditional) image generation. |
+| Technique family | A form of [image-to-image translation](glossary.md#image-to-image-translation), under [conditional](glossary.md#conditional) image generation. |
 
 ```mermaid
 flowchart LR
@@ -38,6 +38,6 @@ flowchart LR
 
 ## See also
 
-- [Image-to-image translation](01-glossary.md#image-to-image-translation)
-- [Conditional](01-glossary.md#conditional) image generation
-- [Full glossary](01-glossary.md)
+- [Image-to-image translation](glossary.md#image-to-image-translation)
+- [Conditional](glossary.md#conditional) image generation
+- [Full glossary](glossary.md)

@@ -23,7 +23,7 @@ flowchart LR
 
 Key points:
 - Each "denoise" arrow = one pass of the neural denoiser (a
-  [CNN](01-glossary.md#convolutional-neural-network-cnn)).
+  [CNN](glossary.md#convolutional-neural-network-cnn)).
 - The denoiser is trained to predict and remove a bit more noise each step.
 - Content is set by the training dataset, not the starting noise (the
   noise is just a random seed).
@@ -46,17 +46,17 @@ Reading it:
 - Discriminator sees both real and fake images and must tell them apart.
 - Dotted lines = prediction error flowing back to improve both networks —
   that feedback loop is the
-  "[adversarial dynamic](01-glossary.md#adversarial-dynamic)".
+  "[adversarial dynamic](glossary.md#adversarial-dynamic)".
 
 ## Model comparison (revision table)
 
 | Model                                                                       | Input                                                  | Core mechanism                                         | Strength                                          | Weakness / risk                                            | Level            |
 |--------------------------------------------------------------------------------|-------------------------------------------------------------|------------------------------------------------------------|-------------------------------------------------------|------------------------------------------------------------------|---------------------|
-| [Diffusion model](01-glossary.md#diffusion-model)               | Random noise (+ optional prompt)                       | Iterative denoising via CNN                             | Photorealistic quality                            | Computationally expensive (many steps)                     | SL+HL             |
-| [GAN](01-glossary.md#generative-adversarial-network-gan)      | [D-dimensional noise vector](01-glossary.md#d-dimensional-noise-vector) | Generator vs. discriminator, trained adversarially      | Sharp, high-quality images, fast single-pass generation | Unstable training; [mode collapse](01-glossary.md#mode-collapse) | HL                |
-| [VAE](01-glossary.md#variational-autoencoder-vae)             | Data encoded into [latent space](01-glossary.md#latent-space) | Encode → latent space → decode                          | Flexible, good for creative exploration           | Outputs can be blurrier than GAN/diffusion                  | HL (broad only)   |
-| [Flow-based model](01-glossary.md#flow-based-model)            | Random noise                                           | Exact, reversible noise ↔ image mapping                 | Precise, reproducible, traceable                  | Architectural constraints limit flexibility vs. other approaches | HL (broad only)   |
-| [Hybrid model](01-glossary.md#hybrid-model)                     | Varies                                                 | Combines ≥2 of the above                                | Best of combined strengths; more reliable/consistent | More complex to build and train                            | HL                |
+| [Diffusion model](glossary.md#diffusion-model)               | Random noise (+ optional prompt)                       | Iterative denoising via CNN                             | Photorealistic quality                            | Computationally expensive (many steps)                     | SL+HL             |
+| [GAN](glossary.md#generative-adversarial-network-gan)      | [D-dimensional noise vector](glossary.md#d-dimensional-noise-vector) | Generator vs. discriminator, trained adversarially      | Sharp, high-quality images, fast single-pass generation | Unstable training; [mode collapse](glossary.md#mode-collapse) | HL                |
+| [VAE](glossary.md#variational-autoencoder-vae)             | Data encoded into [latent space](glossary.md#latent-space) | Encode → latent space → decode                          | Flexible, good for creative exploration           | Outputs can be blurrier than GAN/diffusion                  | HL (broad only)   |
+| [Flow-based model](glossary.md#flow-based-model)            | Random noise                                           | Exact, reversible noise ↔ image mapping                 | Precise, reproducible, traceable                  | Architectural constraints limit flexibility vs. other approaches | HL (broad only)   |
+| [Hybrid model](glossary.md#hybrid-model)                     | Varies                                                 | Combines ≥2 of the above                                | Best of combined strengths; more reliable/consistent | More complex to build and train                            | HL                |
 
 ## Conditional vs. unconditional generation (quick reference)
 
