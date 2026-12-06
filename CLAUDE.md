@@ -107,8 +107,84 @@ next.
       comparing GAN/VAE/diffusion/hybrid approaches) — all fetched and
       verified live before citing.
 
-All four challenge essay pages are now built, linked, and verified. Plan
-complete.
+All four challenge essay pages were built, linked, and verified against this
+template — but see "Planned: challenge essay page depth pass" below: the
+template above turned out to be too thin for a real 12-mark answer and is
+being revised.
+
+## Planned: challenge essay page depth pass
+
+**Why:** user reviewed `challenge-diffusion-cost.md` and found it too thin
+for a 12-mark HL question — a 3-4 row table plus a separate end-of-page
+source list isn't enough material to actually answer a 12-mark essay from,
+and the sources weren't tied to the specific claims they backed. 12 marks
+needs real breadth: several distinct, evidenced points, not one table.
+
+**What changes, for every challenge page (supersedes the original template's
+steps 2 and 4 above; steps 1/3/5 are unchanged):**
+
+- `## Why this is a genuine trade-off` expands into **several sub-sections**
+  (use `###` subtitles), not one table. For each challenge, aim for
+  something like: (a) the mechanism driving the problem — link to the
+  concept page, don't re-explain, but *do* give the concrete numbers that
+  make it real (step counts, measured costs, dataset sizes, specific
+  findings); (b) named mitigation approaches that exist and what *they*
+  cost/trade away; (c) how this challenge compares against at least one
+  alternative architecture; (d) the business/stakeholder consequence for
+  Visionary Studios specifically. Each still uses lists/tables/diagrams,
+  not paragraphs — "detailed" means more rows and more sub-sections, not
+  longer sentences.
+- **Citations move inline, next to the specific claim they support** —
+  `(Author, Year)` right in the table cell or bullet — in addition to the
+  `## Credible sources` list at the end, which stays as the full
+  bibliography. A source dumped at the bottom with no link to which claim
+  it backs doesn't actually demonstrate the claim is grounded.
+- `## How to structure an essay answer` gets a rough mark allocation per
+  step (e.g. "define: ~2 marks, explain mechanism: ~4 marks, discuss
+  trade-off with evidence: ~4 marks, evaluate/recommend: ~2 marks" scaled
+  for 12 vs 6), not just a one-line description of what's expected — a
+  student needs to know *how much* to write per step, not just *what kind*
+  of thing to write.
+- More source research per page is expected — 3 sources total was fine when
+  they were just a reading list; now that specific numbers/findings get
+  cited inline, a page may end up citing 4-6 sources, or the same source
+  cited at more than one point. Same sourcing discipline as before: find
+  with WebSearch, confirm reachable with WebFetch, never fabricate or guess
+  a figure/URL.
+
+**Research leads already identified for `challenge-diffusion-cost.md`**
+(re-verify before using, none of these are confirmed yet):
+- Original DDPM step count (~1000) vs. DDIM's reduced count (~20-50) vs.
+  near-single-step distillation approaches (e.g. progressive distillation,
+  consistency models, or a modern turbo/distilled model's technical report)
+  — gives a concrete "here's how much the problem has actually been
+  reduced, and by what method" narrative.
+- A cloud/commercial inference cost-per-image figure (e.g. published API
+  pricing or an infra cost report), to make the business angle concrete
+  rather than asserted.
+- The already-verified MIT Technology Review energy figures — keep, but
+  attach them to the specific point they support instead of listing them
+  separately.
+
+**Other three pages:** not yet individually reviewed, but they were built to
+the same original (now-superseded) template, so assume they need the same
+depth pass unless a review says otherwise. Re-check each against the new
+structure above rather than assuming a lighter touch is fine.
+
+**Order:** `challenge-diffusion-cost.md` first (the one actually reviewed),
+then `challenge-dataset-ethics.md`, `challenge-gan-balance.md`,
+`challenge-hybrid-tradeoffs.md` in that order (same order they were
+originally built, for continuity). Same per-page discipline as every other
+rollout in this repo: one page at a time, update `README.md` if a new
+source/point changes what's linked, commit, push, verify the live rendered
+page (tables, inline citation links, and that nothing silently broke),
+before starting the next page.
+
+**Progress:**
+- [ ] `challenge-diffusion-cost.md` — not yet revised
+- [ ] `challenge-dataset-ethics.md` — not yet reviewed
+- [ ] `challenge-gan-balance.md` — not yet reviewed
+- [ ] `challenge-hybrid-tradeoffs.md` — not yet reviewed
 
 ## Structure
 
