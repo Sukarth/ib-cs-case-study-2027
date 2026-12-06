@@ -13,7 +13,7 @@ This page is about the argument, not the definitions.
 
 - Large generative models are trained on datasets built by scraping the
   open web at enormous scale — e.g. LAION-5B contains **5.85 billion**
-  image-text pairs (Schuhmann et al., 2022).
+  image-text pairs ([Schuhmann et al., 2022](#src-laion5b)).
 - At that scale, manual review of every item is impractical, so whatever
   risk exists in the source material — copyrighted work, biased
   representation — is inherited wholesale unless filtered.
@@ -24,14 +24,14 @@ This page is about the argument, not the definitions.
 
 | Risk | Scale/evidence | Source |
 |---|---|---|
-| Intellectual property | Getty Images alleges Stability AI used **more than 12 million** of its copyrighted photos without permission | Reuters, via Yahoo Finance (2023) |
-| Bias | A 2025 study generated and analysed **2,293,295 images** (3,217 prompts × 200 variations, across 5 major models) and found systematic gender stereotyping beyond just occupations | Girrbach, Alaniz, Smith & Akata (2025) |
+| Intellectual property | Getty Images alleges Stability AI used **more than 12 million** of its copyrighted photos without permission | [Reuters, via Yahoo Finance (2023)](#src-reuters-getty) |
+| Bias | A 2025 study generated and analysed **2,293,295 images** (3,217 prompts × 200 variations, across 5 major models) and found systematic gender stereotyping beyond just occupations | [Girrbach, Alaniz, Smith & Akata (2025)](#src-girrbach) |
 
 ### What the law says so far — not settled, not safe to assume either way
 
 | Finding | Detail |
 |---|---|
-| UK High Court, *Getty Images v Stability AI* (Nov 2025) | Getty's primary copyright claim **failed** — but only because the training took place outside the UK (a territoriality technicality), so the court explicitly did **not** rule on whether training itself infringes copyright as a matter of law |
+| [UK High Court, *Getty Images v Stability AI* (Nov 2025)](#src-mayerbrown) | Getty's primary copyright claim **failed** — but only because the training took place outside the UK (a territoriality technicality), so the court explicitly did **not** rule on whether training itself infringes copyright as a matter of law |
 | Same case | The court found AI model weights are **not "copies"** under copyright law — described as "statistically trained parameters", not stored visual data |
 | Same case | Getty's trademark claim **partially succeeded**, over watermark reproduction in outputs from earlier model versions |
 
@@ -66,10 +66,10 @@ flowchart LR
 
 ## Credible sources
 
-- **[Getty Images v Stability AI: What the High Court's Decision Means](https://www.mayerbrown.com/en/insights/publications/2025/11/getty-images-v-stability-ai-what-the-high-courts-decision-means-for-rights-holders-and-ai-developers)** — Mayer Brown (Nov 2025): legal analysis of the UK ruling — the central copyright question remains unresolved.
-- **["Getty Images lawsuit says Stability AI misused photos to train AI"](https://finance.yahoo.com/news/getty-images-lawsuit-says-stability-171912441.html)** — Reuters, via Yahoo Finance (Feb 2023): the separate US case, alleging 12+ million copyrighted images used without permission.
-- **[A Large Scale Analysis of Gender Biases in Text-to-Image Generative Models](https://arxiv.org/abs/2503.23398)** — Girrbach, Alaniz, Smith & Akata (2025): 2,293,295 generated images analysed across five major models, finding systematic gender stereotyping.
-- **[LAION-5B: An open large-scale dataset for training next generation image-text models](https://arxiv.org/abs/2210.08402)** — Schuhmann et al. (2022): the dataset's own paper, confirming its 5.85-billion-pair scale — the scale that makes manual curation impractical.
+- <a id="src-mayerbrown"></a>**[Getty Images v Stability AI: What the High Court's Decision Means](https://www.mayerbrown.com/en/insights/publications/2025/11/getty-images-v-stability-ai-what-the-high-courts-decision-means-for-rights-holders-and-ai-developers)** — Mayer Brown (Nov 2025): legal analysis of the UK ruling — the central copyright question remains unresolved.
+- <a id="src-reuters-getty"></a>**["Getty Images lawsuit says Stability AI misused photos to train AI"](https://finance.yahoo.com/news/getty-images-lawsuit-says-stability-171912441.html)** — Reuters, via Yahoo Finance (Feb 2023): the separate US case, alleging 12+ million copyrighted images used without permission.
+- <a id="src-girrbach"></a>**[A Large Scale Analysis of Gender Biases in Text-to-Image Generative Models](https://arxiv.org/abs/2503.23398)** — Girrbach, Alaniz, Smith & Akata (2025): 2,293,295 generated images analysed across five major models, finding systematic gender stereotyping.
+- <a id="src-laion5b"></a>**[LAION-5B: An open large-scale dataset for training next generation image-text models](https://arxiv.org/abs/2210.08402)** — Schuhmann et al. (2022): the dataset's own paper, confirming its 5.85-billion-pair scale — the scale that makes manual curation impractical.
 
 ## See also
 

@@ -22,15 +22,15 @@ balancing act, not the architecture itself.
 
 | Tool | What it measures | Source |
 |---|---|---|
-| Fréchet Inception Distance (FID) | How closely the *distribution* of generated images matches real data — mode collapse shows up as poor FID even when individual images look sharp, because diversity is part of what FID checks | Heusel, Ramsauer, Unterthiner, Nessler & Hochreiter (2017) |
+| Fréchet Inception Distance (FID) | How closely the *distribution* of generated images matches real data — mode collapse shows up as poor FID even when individual images look sharp, because diversity is part of what FID checks | [Heusel, Ramsauer, Unterthiner, Nessler & Hochreiter (2017)](#src-ttur) |
 
 ### Named stabilization techniques, their mechanism, and their trade-off
 
 | Technique | Mechanism | Trade-off | Source |
 |---|---|---|---|
-| Wasserstein loss (WGAN) | Replaces the standard GAN loss with a distance measure (Wasserstein/Earth-mover distance) that gives smoother training gradients | Reports improved stability and no observed mode collapse, but needs its own careful implementation | Arjovsky, Chintala & Bottou (2017) |
-| Spectral normalization | Constrains the discriminator's weight matrices so its Lipschitz constant stays bounded — directly limiting how "sharp"/overpowered its gradients can get | Low extra compute cost, but is one piece of the puzzle, not a complete fix alone | Miyato, Kataoka, Koyama & Yoshida (2018) |
-| Two Time-Scale Update Rule (TTUR) | Uses a different learning rate for the generator than the discriminator, so neither out-paces the other | Simple to apply, but now two learning rates need tuning instead of one | Heusel et al. (2017) |
+| Wasserstein loss (WGAN) | Replaces the standard GAN loss with a distance measure (Wasserstein/Earth-mover distance) that gives smoother training gradients | Reports improved stability and no observed mode collapse, but needs its own careful implementation | [Arjovsky, Chintala & Bottou (2017)](#src-wgan) |
+| Spectral normalization | Constrains the discriminator's weight matrices so its Lipschitz constant stays bounded — directly limiting how "sharp"/overpowered its gradients can get | Low extra compute cost, but is one piece of the puzzle, not a complete fix alone | [Miyato, Kataoka, Koyama & Yoshida (2018)](#src-spectral-norm) |
+| Two Time-Scale Update Rule (TTUR) | Uses a different learning rate for the generator than the discriminator, so neither out-paces the other | Simple to apply, but now two learning rates need tuning instead of one | [Heusel et al. (2017)](#src-ttur) |
 
 ### Comparison to an alternative architecture
 
@@ -69,11 +69,11 @@ flowchart LR
 
 ## Credible sources
 
-- **[Generative Adversarial Networks](https://arxiv.org/abs/1406.2661)** — Goodfellow et al. (2014): the original paper defining the generator/discriminator setup this challenge is about.
-- **[Wasserstein GAN](https://arxiv.org/abs/1701.07875)** — Arjovsky, Chintala & Bottou (2017): a widely cited fix that improves training stability and reports no observed mode collapse.
-- **[Spectral Normalization for Generative Adversarial Networks](https://arxiv.org/abs/1802.05957)** — Miyato, Kataoka, Koyama & Yoshida (2018): a specific, low-cost technique that bounds the discriminator's Lipschitz constant to stabilize training.
-- **[GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium](https://arxiv.org/abs/1706.08500)** — Heusel, Ramsauer, Unterthiner, Nessler & Hochreiter (2017): introduces the FID metric and the TTUR balancing technique.
-- **[Stabilizing Generative Adversarial Networks: A Survey](https://arxiv.org/abs/1910.00927)** — Wiatrak, Albrecht & Nystrom (2019): surveys the range of techniques developed specifically to address this balance problem.
+- <a id="src-goodfellow"></a>**[Generative Adversarial Networks](https://arxiv.org/abs/1406.2661)** — Goodfellow et al. (2014): the original paper defining the generator/discriminator setup this challenge is about.
+- <a id="src-wgan"></a>**[Wasserstein GAN](https://arxiv.org/abs/1701.07875)** — Arjovsky, Chintala & Bottou (2017): a widely cited fix that improves training stability and reports no observed mode collapse.
+- <a id="src-spectral-norm"></a>**[Spectral Normalization for Generative Adversarial Networks](https://arxiv.org/abs/1802.05957)** — Miyato, Kataoka, Koyama & Yoshida (2018): a specific, low-cost technique that bounds the discriminator's Lipschitz constant to stabilize training.
+- <a id="src-ttur"></a>**[GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium](https://arxiv.org/abs/1706.08500)** — Heusel, Ramsauer, Unterthiner, Nessler & Hochreiter (2017): introduces the FID metric and the TTUR balancing technique.
+- <a id="src-wiatrak"></a>**[Stabilizing Generative Adversarial Networks: A Survey](https://arxiv.org/abs/1910.00927)** — Wiatrak, Albrecht & Nystrom (2019): surveys the range of techniques developed specifically to address this balance problem.
 
 ## See also
 

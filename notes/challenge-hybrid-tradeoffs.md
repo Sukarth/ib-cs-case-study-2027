@@ -27,15 +27,15 @@ combining is worth it, not how each component works alone.
 | Output quality (FID, lower is better) | Baseline | **Improved by at least 1.6×** |
 | Real-world outcome | — | This exact hybrid is the architecture behind Stable Diffusion |
 
-(Rombach, Blattmann, Lorenz, Esser & Ommer, 2021 — figures quoted directly
-from the paper.)
+([Rombach, Blattmann, Lorenz, Esser & Ommer, 2021](#src-rombach) — figures
+quoted directly from the paper.)
 
 ### Named hybrid combinations and their mechanism
 
 | Combination | Mechanism | Source |
 |---|---|---|
-| VAE + diffusion (latent diffusion) | The diffusion denoising process runs inside a compressed latent space learned by an autoencoder, instead of on raw pixels | Rombach et al. (2021) |
-| VAE + GAN | The GAN discriminator's learned features replace pixel-by-pixel comparison as the VAE's training signal, giving sharper output than a plain VAE | Larsen, Sønderby, Larochelle & Winther (2015) |
+| VAE + diffusion (latent diffusion) | The diffusion denoising process runs inside a compressed latent space learned by an autoencoder, instead of on raw pixels | [Rombach et al. (2021)](#src-rombach) |
+| VAE + GAN | The GAN discriminator's learned features replace pixel-by-pixel comparison as the VAE's training signal, giving sharper output than a plain VAE | [Larsen, Sønderby, Larochelle & Winther (2015)](#src-larsen) |
 
 ### What's still a cost
 
@@ -73,9 +73,9 @@ flowchart LR
 
 ## Credible sources
 
-- **[High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752)** — Rombach, Blattmann, Lorenz, Esser & Ommer (2021): the paper behind Stable Diffusion; reports at least 2.7× faster generation and at least 1.6× better FID versus pixel-space diffusion.
-- **[Autoencoding beyond pixels using a learned similarity metric](https://arxiv.org/abs/1512.09300)** — Larsen, Sønderby, Larochelle & Winther (2015): an early, influential VAE + GAN hybrid, using the GAN's discriminator to give the VAE a sharper training signal.
-- **[Generative AI in Depth: A Survey of Recent Advances, Model Variants, and Real-World Applications](https://arxiv.org/abs/2510.21887)** — Yazdani et al. (2025): a broad, recent survey directly comparing GANs, VAEs, diffusion models and their combined/hybrid approaches.
+- <a id="src-rombach"></a>**[High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752)** — Rombach, Blattmann, Lorenz, Esser & Ommer (2021): the paper behind Stable Diffusion; reports at least 2.7× faster generation and at least 1.6× better FID versus pixel-space diffusion.
+- <a id="src-larsen"></a>**[Autoencoding beyond pixels using a learned similarity metric](https://arxiv.org/abs/1512.09300)** — Larsen, Sønderby, Larochelle & Winther (2015): an early, influential VAE + GAN hybrid, using the GAN's discriminator to give the VAE a sharper training signal.
+- <a id="src-yazdani"></a>**[Generative AI in Depth: A Survey of Recent Advances, Model Variants, and Real-World Applications](https://arxiv.org/abs/2510.21887)** — Yazdani et al. (2025): a broad, recent survey directly comparing GANs, VAEs, diffusion models and their combined/hybrid approaches.
 
 ## See also
 
