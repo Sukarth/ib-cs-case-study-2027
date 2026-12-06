@@ -179,6 +179,7 @@ HL only:
   [📄](notes/challenge-gan-balance.md)
 - Evaluating how a hybrid model could balance the strengths/weaknesses of
   VAEs, GANs, flow-based models and diffusion models.
+  [📄](notes/challenge-hybrid-tradeoffs.md)
 
 These four bullets are effectively the examiners' hint list for likely
 essay/short-answer themes — see [notes/exam-prep.md](notes/exam-prep.md).

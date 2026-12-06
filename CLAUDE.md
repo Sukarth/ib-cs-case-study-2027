@@ -101,7 +101,14 @@ next.
       2014 (original GAN paper), Arjovsky/Chintala/Bottou 2017 (Wasserstein
       GAN), Wiatrak/Albrecht/Nystrom 2019 (stabilization survey) — all
       fetched and verified live before citing.
-- [ ] `challenge-hybrid-tradeoffs.md`
+- [x] `challenge-hybrid-tradeoffs.md` — done, pushed. Sources: Rombach et
+      al. 2021 (Latent Diffusion/Stable Diffusion — a real VAE+diffusion
+      hybrid), Larsen et al. 2015 (VAE-GAN), Yazdani et al. 2025 (survey
+      comparing GAN/VAE/diffusion/hybrid approaches) — all fetched and
+      verified live before citing.
+
+All four challenge essay pages are now built, linked, and verified. Plan
+complete.
 
 ## Structure
 
