@@ -15,7 +15,7 @@ This page is about the trade-off, not the mechanism.
   [CNN](convolutional-neural-networks.md) denoiser) — not a cheap operation
   repeated for free.
 - The original DDPM formulation used **T = 1000** denoising steps per image
-  (Ho, Jain & Abbeel, 2020).
+  ([Ho, Jain & Abbeel, 2020](#src-ddpm)).
 - More steps generally means a cleaner, more coherent result — the quality
   gain is real, not just a design choice that could be dropped for free.
 
@@ -23,10 +23,10 @@ This page is about the trade-off, not the mechanism.
 
 | Metric | Figure | Source |
 |---|---|---|
-| Steps in the original DDPM | 1000 | Ho, Jain & Abbeel (2020) |
-| Measured energy for one 1024×1024 image (Stable Diffusion 3 Medium) | ≈2,282 joules (0.63 Wh) | O'Donnell & Crownhart, *MIT Technology Review* (2025) |
-| Commercial price per image, full-quality model (SD 3.5 Large) | $0.065 | Stability AI official pricing (accessed Dec 2026) |
-| Commercial price per image, distilled/fewer-step variant (SD 3.5 Large Turbo) | $0.04 | Stability AI official pricing (accessed Dec 2026) |
+| Steps in the original DDPM | 1000 | [Ho, Jain & Abbeel (2020)](#src-ddpm) |
+| Measured energy for one 1024×1024 image (Stable Diffusion 3 Medium) | ≈2,282 joules (0.63 Wh) | [O'Donnell & Crownhart, *MIT Technology Review* (2025)](#src-mit-energy) |
+| Commercial price per image, full-quality model (SD 3.5 Large) | $0.065 | [Stability AI official pricing](#src-stability-pricing) (accessed Dec 2026) |
+| Commercial price per image, distilled/fewer-step variant (SD 3.5 Large Turbo) | $0.04 | [Stability AI official pricing](#src-stability-pricing) (accessed Dec 2026) |
 
 The price gap between the full model and its distilled "Turbo" variant is
 itself evidence of the trade-off: fewer steps measurably costs less to run.
@@ -35,8 +35,8 @@ itself evidence of the trade-off: fewer steps measurably costs less to run.
 
 | Approach | What it does | Gain | What it trades away |
 |---|---|---|---|
-| DDIM (Song, Meng & Ermon, 2020) | Reformulates sampling as a non-Markovian process that can skip steps | 10–50× faster wall-clock time than standard DDPM sampling | A specific reformulation — not a universal fix for every diffusion variant |
-| Consistency models (Song, Dhariwal, Chen & Sutskever, 2023) | Trains a model to map noise to image directly, by distilling the multi-step process | Can generate in a single step | Output quality trade-off vs. the full multi-step process; multistep sampling is still offered to recover quality |
+| DDIM ([Song, Meng & Ermon, 2020](#src-ddim)) | Reformulates sampling as a non-Markovian process that can skip steps | 10–50× faster wall-clock time than standard DDPM sampling | A specific reformulation — not a universal fix for every diffusion variant |
+| Consistency models ([Song, Dhariwal, Chen & Sutskever, 2023](#src-consistency)) | Trains a model to map noise to image directly, by distilling the multi-step process | Can generate in a single step | Output quality trade-off vs. the full multi-step process; multistep sampling is still offered to recover quality |
 | Commercial "Turbo"/distilled variants (e.g. Stability AI's SD 3.5 Large Turbo) | Applies distillation techniques like the above in a shipped product | Noticeably cheaper per image ($0.04 vs. $0.065) | Generally positioned as lower output fidelity than the full model |
 
 ### Comparison to an alternative architecture
@@ -77,11 +77,11 @@ flowchart LR
 
 ## Credible sources
 
-- **[Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239)** — Ho, Jain & Abbeel (2020): the foundational paper; used T = 1000 denoising steps.
-- **[Denoising Diffusion Implicit Models](https://arxiv.org/abs/2010.02502)** — Song, Meng & Ermon (2020): reports 10–50× faster sampling than standard DDPM.
-- **[Consistency Models](https://arxiv.org/abs/2303.01469)** — Song, Dhariwal, Chen & Sutskever (2023): single-step generation by distilling the multi-step process.
-- **["We did the math on AI's energy footprint"](https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/)** — O'Donnell & Crownhart, *MIT Technology Review* (2025): measured ≈2,282 joules per 1024×1024 image.
-- **[Stability AI pricing](https://docs.stability.ai/pricing)** — Stability AI official documentation (accessed Dec 2026): per-image commercial pricing, showing a real price gap between full and distilled models. Pricing pages change over time — re-verify the figures before relying on them in a future revision.
+- <a id="src-ddpm"></a>**[Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239)** — Ho, Jain & Abbeel (2020): the foundational paper; used T = 1000 denoising steps.
+- <a id="src-ddim"></a>**[Denoising Diffusion Implicit Models](https://arxiv.org/abs/2010.02502)** — Song, Meng & Ermon (2020): reports 10–50× faster sampling than standard DDPM.
+- <a id="src-consistency"></a>**[Consistency Models](https://arxiv.org/abs/2303.01469)** — Song, Dhariwal, Chen & Sutskever (2023): single-step generation by distilling the multi-step process.
+- <a id="src-mit-energy"></a>**["We did the math on AI's energy footprint"](https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/)** — O'Donnell & Crownhart, *MIT Technology Review* (2025): measured ≈2,282 joules per 1024×1024 image.
+- <a id="src-stability-pricing"></a>**[Stability AI pricing](https://docs.stability.ai/pricing)** — Stability AI official documentation (accessed Dec 2026): per-image commercial pricing, showing a real price gap between full and distilled models. Pricing pages change over time — re-verify the figures before relying on them in a future revision.
 
 ## See also
 
