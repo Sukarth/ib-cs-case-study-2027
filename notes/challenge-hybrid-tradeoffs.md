@@ -63,6 +63,16 @@ adversarial loss** to fix the same cost from the other direction:
   (Stability AI) built specifically for real-time generation — not a lab
   demo.
 
+A further step combines all three ideas at once, rather than picking just
+two: run the adversarial-distillation idea above *inside* a VAE's latent
+space, the same way latent diffusion does — i.e. VAE + diffusion + GAN
+together in a single pipeline ([Sauer, Boesel, Dockhorn, Blattmann, Esser &
+Rombach, 2024](#src-ladd)). This is the technique behind **SD3-Turbo**, a
+second named real product, and it matches state-of-the-art text-to-image
+quality in just 4 unguided steps — showing these aren't exclusive choices;
+real systems stack more than one hybrid idea together when the gain
+justifies it.
+
 ### Quantifying the gain: a real, widely used example
 
 | Metric | Pixel-space diffusion | Latent diffusion (VAE + diffusion hybrid) |
@@ -81,6 +91,7 @@ quoted directly from the paper.)
 | VAE + diffusion (latent diffusion) | The diffusion denoising process runs inside a compressed latent space learned by an autoencoder, instead of on raw pixels | [Rombach et al. (2021)](#src-rombach); independently, [Vahdat, Kreis & Kautz (2021)](#src-vahdat) applied the same idea, reaching state-of-the-art image quality (FID 2.10 on CIFAR-10) with far faster sampling |
 | VAE + GAN | The GAN discriminator's learned features replace pixel-by-pixel comparison as the VAE's training signal, giving sharper output than a plain VAE | [Larsen, Sønderby, Larochelle & Winther (2015)](#src-larsen) |
 | GAN + diffusion (adversarial distillation) | A discriminator judges a fast, few-step model's outputs against a slower, fully-trained diffusion model, distilling the slow model's quality into a model that needs far fewer steps | [Sauer, Lorenz, Blattmann & Rombach (2023)](#src-add) |
+| VAE + diffusion + GAN (all three at once) | Runs the same adversarial-distillation idea inside a VAE's latent space, stacking the latent-compression speedup on top of the distillation speedup | [Sauer, Boesel, Dockhorn, Blattmann, Esser & Rombach (2024)](#src-ladd) |
 
 ### What's still a cost
 
@@ -127,6 +138,7 @@ flowchart LR
 - <a id="src-larsen"></a>**[Autoencoding beyond pixels using a learned similarity metric](https://arxiv.org/abs/1512.09300)** — Larsen, Sønderby, Larochelle & Winther (2015): an early, influential VAE + GAN hybrid, using the GAN's discriminator to give the VAE a sharper training signal.
 - <a id="src-vahdat"></a>**[Score-based Generative Modeling in Latent Space](https://arxiv.org/abs/2106.05931)** — Vahdat, Kreis & Kautz (2021): a second, independent VAE + diffusion hybrid, reporting state-of-the-art FID on CIFAR-10 and far faster sampling than running diffusion on raw pixels.
 - <a id="src-add"></a>**[Adversarial Diffusion Distillation](https://arxiv.org/abs/2311.17042)** — Sauer, Lorenz, Blattmann & Rombach (2023): a GAN + diffusion hybrid that cuts generation from 20–50+ steps to 1–4 steps; the technique behind the deployed real-time model SDXL Turbo.
+- <a id="src-ladd"></a>**[Fast High-Resolution Image Synthesis with Latent Adversarial Diffusion Distillation](https://arxiv.org/abs/2403.12015)** — Sauer, Boesel, Dockhorn, Blattmann, Esser & Rombach (2024): combines VAE + diffusion + GAN in one pipeline; the technique behind SD3-Turbo, matching state-of-the-art text-to-image quality in 4 steps.
 - <a id="src-udl"></a>**[Understanding Deep Learning](https://udlbook.github.io/udlbook/)** — Prince (2023, MIT Press, free CC-BY-NC-ND edition): textbook covering VAEs, GANs, flow-based and diffusion models; its notes on VAEs connect diffusion models to the same latent-compression idea.
 - <a id="src-yazdani"></a>**[Generative AI in Depth: A Survey of Recent Advances, Model Variants, and Real-World Applications](https://arxiv.org/abs/2510.21887)** — Yazdani et al. (2025): a broad, recent survey directly comparing GANs, VAEs, diffusion models and their combined/hybrid approaches.
 
