@@ -272,6 +272,17 @@ rolling out to all four pages:
   from sequence numbers — name files by what they contain.
 - `.agent-shell/transcripts/` — full history of Claude Code sessions run in
   this repo, kept under version control so it's available across machines.
+  **Gotcha found 2026-12-07:** a stray `/.agent-shell/` line in
+  `.git/info/exclude` (a machine-local, untracked git setting — not
+  `.gitignore`) silently stopped *new* transcript files from being picked
+  up by `git status` at all, even though the already-committed transcript
+  files kept being tracked fine (exclude rules don't untrack files already
+  in the index, only hide new untracked ones). This went unnoticed because
+  `git status` reported a clean tree. If transcripts seem to have stopped
+  updating in the repo, check `.git/info/exclude` (and `.gitignore`) for a
+  rule matching `.agent-shell/` on every machine this repo is cloned onto —
+  the exclude file itself isn't synced by git, so this can reappear
+  per-machine.
 
 ## Conventions
 
