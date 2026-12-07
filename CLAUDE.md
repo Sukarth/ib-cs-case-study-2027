@@ -270,19 +270,22 @@ rolling out to all four pages:
   prefixes on any file in this directory (removed 2026-12-06): a fixed
   trio plus an open-ended, order-less set of deep dives doesn't benefit
   from sequence numbers — name files by what they contain.
-- `.agent-shell/transcripts/` — full history of Claude Code sessions run in
-  this repo, kept under version control so it's available across machines.
-  **Gotcha found 2026-12-07:** a stray `/.agent-shell/` line in
-  `.git/info/exclude` (a machine-local, untracked git setting — not
-  `.gitignore`) silently stopped *new* transcript files from being picked
-  up by `git status` at all, even though the already-committed transcript
-  files kept being tracked fine (exclude rules don't untrack files already
-  in the index, only hide new untracked ones). This went unnoticed because
-  `git status` reported a clean tree. If transcripts seem to have stopped
-  updating in the repo, check `.git/info/exclude` (and `.gitignore`) for a
-  rule matching `.agent-shell/` on every machine this repo is cloned onto —
-  the exclude file itself isn't synced by git, so this can reappear
-  per-machine.
+- `.agent-shell/transcripts/` — Claude Code session transcripts, written
+  locally by the agent shell tool. **No longer version-controlled
+  (reversed 2026-12-06 → 2026-12-07):** this repo briefly committed these
+  to git for cross-machine history, but that was reverted at the user's
+  request — `.agent-shell/` is now listed in the tracked `.gitignore`, and
+  the transcript files already committed were untracked (`git rm
+  --cached`) rather than deleted, so they still exist locally. Don't
+  re-add transcripts to git or remove the `.gitignore` entry without the
+  user asking again; this was a deliberate reversal, not an oversight.
+  (History note: along the way, a separate, machine-local
+  `.git/info/exclude` rule was also found silently blocking new
+  transcripts from `git status` entirely — that's moot now that
+  `.agent-shell/` is gitignored outright, but if a stray exclude rule like
+  that turns up again elsewhere, it's worth clearing since it masks files
+  from `git status` without any visible trace in the repo's tracked
+  history.)
 
 ## Conventions
 
