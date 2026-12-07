@@ -45,3 +45,4 @@ producing the same thing repeatedly.
 - [Diffusion models](diffusion-models.md) — a different architecture with a
   different training-stability profile, useful for comparison
 - [Full glossary](glossary.md)
+- [Generative Adversarial Networks](https://www.youtube.com/watch?v=OW_2zFqQ1TA) — Taylor Sparks: introductory video walking through the GAN architecture
