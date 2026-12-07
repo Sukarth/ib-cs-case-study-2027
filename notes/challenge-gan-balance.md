@@ -14,6 +14,9 @@ balancing act, not the architecture itself.
   attached — the generator/discriminator setup supplies its own training
   signal, so GANs don't need a labeled dataset the way a classifier would
   ([Radford, Metz & Chintala, 2015](#src-dcgan)).
+- The learning signal comes from the competition itself: each network's
+  feedback is derived from the contest with the other, which is why
+  extensive human annotation isn't needed ([Creswell et al., 2018](#src-creswell)).
 - That's the other half of the trade-off this page is about: the
   instability below is the price paid for *not* needing labeled data,
   not an unavoidable cost with no upside.
@@ -22,6 +25,16 @@ balancing act, not the architecture itself.
 
 - Generator and discriminator optimize *opposing* objectives at the same
   time, not in turns with a stable target.
+- GANs are built on game theory, whereas most other generative approaches
+  are plain optimization problems; that's the root of their distinctive
+  training difficulties ([Goodfellow et al., 2020](#src-goodfellow-cacm)).
+- Three recurring problems are mode collapse, vanishing gradients (the
+  generator's feedback signal fades to almost nothing) and low-quality
+  output ([Cohen & Giryes, 2022](#src-cohen-giryes)).
+- Surveys trace these training problems to three design choices: the
+  network architecture, the objective (loss) function, and the choice of
+  optimization algorithm — so fixes also come in those three kinds
+  ([Saxena & Cao, 2021](#src-saxena-cao)).
 - Discriminator too strong, too early → it rejects everything the
   generator produces, giving the generator no useful signal to learn from.
 - Generator "wins" too easily → it settles on whichever output reliably
@@ -37,6 +50,17 @@ balancing act, not the architecture itself.
 
 ### Named stabilization techniques, their mechanism, and their trade-off
 
+A useful way to organize an answer is by what the fix changes
+([Saxena & Cao, 2021](#src-saxena-cao) structure the field this way). The
+placement of each technique below is by its mechanism, so treat it as a
+study aid rather than the survey's own classification.
+
+| What the fix changes | Techniques below |
+|---|---|
+| The objective (loss) function | Wasserstein loss, WGAN-GP, feature matching |
+| The network architecture | Spectral normalization, minibatch discrimination |
+| The optimization algorithm | TTUR (different learning rates) |
+
 | Technique | Mechanism | Trade-off | Source |
 |---|---|---|---|
 | Wasserstein loss (WGAN) | Replaces the standard GAN loss with a distance measure (Wasserstein/Earth-mover distance) that gives smoother training gradients | Reports improved stability and no observed mode collapse, but needs its own careful implementation | [Arjovsky, Chintala & Bottou (2017)](#src-wgan) |
@@ -46,7 +70,22 @@ balancing act, not the architecture itself.
 | Minibatch discrimination | Lets the discriminator compare examples *within* a batch against each other, instead of judging each in isolation, so it can penalize a generator that outputs low-diversity batches | Directly targets mode collapse, but adds per-batch comparison cost to the discriminator | [Salimans, Goodfellow, Zaremba, Cheung, Radford & Chen (2016)](#src-improved-gan) |
 | Feature matching | Gives the generator a new objective: match the average activations of an intermediate discriminator layer on real vs. generated batches, instead of chasing the discriminator's final verdict directly | Prevents the generator from overfitting to the current discriminator, but is a softer, less direct signal than fooling the discriminator outright | [Salimans et al. (2016)](#src-improved-gan) |
 
+### GAN variants worth naming in an essay
+
+Useful for HL breadth: each variant changes *what* the two networks are
+trained on, but the generator-vs-discriminator balance problem stays.
+
+| Variant | What it changes | Source |
+|---|---|---|
+| Conditional GAN (cGAN) | Feeds extra data (e.g. a class label) into both the generator and the discriminator, so output can be steered | [Mirza & Osindero (2014)](#src-cgan) |
+| CycleGAN | Translates images between two styles/categories without paired examples, adding a cycle-consistency loss on top of the adversarial one | [Zhu, Park, Isola & Efros (2017)](#src-cyclegan) |
+| StyleGAN | Redesigns the generator to separate high-level attributes from fine random detail, giving scale-specific control and better quality scores | [Karras, Laine & Aila (2018)](#src-stylegan) |
+
 ### Comparison to an alternative architecture
+
+- For a side-by-side treatment of GANs, VAEs and diffusion models in one
+  place, see [Prince (2023)](#src-prince); for how GANs compare with other
+  generative models, see [Goodfellow (2016)](#src-goodfellow-tutorial).
 
 | Factor | GAN | Diffusion model (for comparison) |
 |---|---|---|
@@ -78,7 +117,7 @@ flowchart LR
 |---|---|
 | Define (~2 marks) | Adversarial dynamic, mode collapse |
 | Explain the mechanism (~4 marks) | Why instability specifically arises from training two competing networks at once |
-| Discuss with evidence (~4 marks) | A named mitigation technique (e.g. Wasserstein loss, spectral normalization) and what trade-off it introduces; optionally, how FID gives a quantitative way to detect the problem |
+| Discuss with evidence (~4 marks) | A named mitigation technique (e.g. Wasserstein loss, spectral normalization) and what trade-off it introduces; optionally, how FID gives a quantitative way to detect the problem, or naming fixes from more than one lever (loss, architecture, optimizer) for breadth |
 | Evaluate/recommend (~2 marks) | A recommendation for Visionary Studios, weighing diverse creative output against training time/engineering complexity |
 
 ## Credible sources
@@ -92,6 +131,15 @@ flowchart LR
 - <a id="src-spectral-norm"></a>**[Spectral Normalization for Generative Adversarial Networks](https://arxiv.org/abs/1802.05957)** — Miyato, Kataoka, Koyama & Yoshida (2018): a specific, low-cost technique that bounds the discriminator's Lipschitz constant to stabilize training.
 - <a id="src-ttur"></a>**[GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium](https://arxiv.org/abs/1706.08500)** — Heusel, Ramsauer, Unterthiner, Nessler & Hochreiter (2017): introduces the FID metric and the TTUR balancing technique.
 - <a id="src-wiatrak"></a>**[Stabilizing Generative Adversarial Networks: A Survey](https://arxiv.org/abs/1910.00927)** — Wiatrak, Albrecht & Nystrom (2019): surveys the range of techniques developed specifically to address this balance problem.
+- <a id="src-saxena-cao"></a>**[Generative Adversarial Networks (GANs Survey): Challenges, Solutions, and Future Directions](https://arxiv.org/abs/2005.00065)** — Saxena & Cao (2021, ACM Computing Surveys): survey organized around GAN training challenges (mode collapse, non-convergence, instability) and their solutions, grouped as re-engineered architectures, new objective functions and alternative optimization algorithms.
+- <a id="src-prince"></a>**[Understanding Deep Learning](https://udlbook.github.io/udlbook/)** — Prince (2023, MIT Press): free-to-read textbook with separate chapters on GANs, normalizing flows, VAEs and diffusion models, so the architectures can be compared in one consistent treatment.
+- <a id="src-creswell"></a>**[Generative Adversarial Networks: An Overview](https://arxiv.org/abs/1710.07035)** — Creswell, White, Dumoulin, Arulkumaran, Sengupta & Bharath (2018, IEEE Signal Processing Magazine): review that explains GANs through familiar analogies, notes they learn without extensively annotated data, and flags open challenges.
+- <a id="src-cohen-giryes"></a>**[Generative Adversarial Networks](https://arxiv.org/abs/2203.00667)** — Cohen & Giryes (2022): textbook chapter covering how GANs work and their inherent training problems (mode collapse, vanishing gradients, low-quality images), then loss- and architecture-variant fixes.
+- <a id="src-goodfellow-cacm"></a>**[Generative adversarial networks](https://doi.org/10.1145/3422622)** — Goodfellow et al. (2020, Communications of the ACM, vol. 63 no. 11, open access): overview by the original authors; stresses that GANs rest on game theory while most generative models rest on optimization.
+- <a id="src-goodfellow-tutorial"></a>**[NIPS 2016 Tutorial: Generative Adversarial Networks](https://arxiv.org/abs/1701.00160)** — Goodfellow (2016): tutorial on why generative modeling matters, how GANs work and how they compare with other generative models.
+- <a id="src-cgan"></a>**[Conditional Generative Adversarial Nets](https://arxiv.org/abs/1411.1784)** — Mirza & Osindero (2014): introduces the conditional GAN, where extra data is fed to both networks to control what is generated.
+- <a id="src-cyclegan"></a>**[Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks](https://arxiv.org/abs/1703.10593)** — Zhu, Park, Isola & Efros (2017): CycleGAN, translating images between domains without paired training examples.
+- <a id="src-stylegan"></a>**[A Style-Based Generator Architecture for Generative Adversarial Networks](https://arxiv.org/abs/1812.04948)** — Karras, Laine & Aila (2018): StyleGAN, a redesigned generator for high-resolution, controllable image synthesis.
 
 ## See also
 
