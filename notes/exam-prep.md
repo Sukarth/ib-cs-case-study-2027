@@ -39,6 +39,37 @@
   [embedding-based approaches](glossary.md#embedding-based-approach-appendix-only);
   possibly a hybrid model for extra control.
 
+## Long essay questions (6 marks SL / 12 marks HL)
+
+One of the four "Challenges faced" bullets is the usual source. Each has
+its own page with an essay scaffold, mark allocation and sources:
+
+| Challenge | Level | Page |
+|---|---|---|
+| Diffusion cost (iterative denoising vs. compute) | SL + HL | [challenge-diffusion-cost.md](challenge-diffusion-cost.md) |
+| Dataset ethics (IP and bias) | SL + HL | [challenge-dataset-ethics.md](challenge-dataset-ethics.md) |
+| GAN balance (generator vs. discriminator) | HL only | [challenge-gan-balance.md](challenge-gan-balance.md) |
+| Hybrid trade-offs (combining model strengths) | HL only | [challenge-hybrid-tradeoffs.md](challenge-hybrid-tradeoffs.md) |
+
+- Shape that scores: define → mechanism → trade-off with a concrete
+  named example or figure → a justified recommendation for Visionary
+  Studios.
+- HL answers need breadth: compare at least two architectures, don't just
+  describe one.
+- A named, real example (a paper, a case, a measured figure) is optional
+  but makes an argument more convincing; each challenge page lists some.
+- End with a decision, not a summary — "so Visionary Studios should…
+  because…".
+
+## Practice and revision aids
+
+| File | Use it for |
+|---|---|
+| [essay-evidence-cheat-sheet.md](essay-evidence-cheat-sheet.md) | Every figure and named study from the four challenge pages, with what each proves |
+| [worked-essay-answers.md](worked-essay-answers.md) | One model 6-mark or 12-mark answer per challenge, split by mark allocation |
+| [practice-questions.md](practice-questions.md) | Short and essay questions to attempt cold |
+| [practice-mark-scheme.md](practice-mark-scheme.md) | Marking points for those questions — check after attempting |
+
 ## High-yield cause→effect chains to have ready
 
 1. Diffusion = many sequential denoising steps → high compute cost →
@@ -66,6 +97,11 @@
       [flow-based model](glossary.md#flow-based-model), and
       vice versa? (HL)
 - [ ] Can you explain mode collapse using the word "diversity"?
+- [ ] Can you describe how GAN training alternates between the two
+      networks, and why that makes it fragile? (HL)
+- [ ] Can you name one technique that stabilises GAN training and the
+      trade-off it brings? (HL)
+- [ ] Can you say what a conditional GAN adds to a basic GAN? (HL)
 - [ ] Can you name all three ethical/legal considerations and give a concrete
       consequence for each?
 - [ ] Can you explain, in your own words, why a hybrid model exists at all?
