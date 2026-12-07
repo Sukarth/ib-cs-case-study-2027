@@ -21,12 +21,15 @@ deep internals.
 
 ## Why combine them at all
 
-| Model | Strength | Weakness |
-|---|---|---|
-| [GAN](gan-mechanics.md) | Sharp, high-quality images, fast generation | Unstable training, mode collapse |
-| [Diffusion model](diffusion-models.md) | Photorealistic quality, stable training | Computationally expensive (many steps) |
-| Variational autoencoder (VAE) | Flexible, good for creative exploration | Output can be blurrier alone |
-| Flow-based model | Precise, reproducible, traceable | Architectural constraints limit flexibility |
+| Criterion | [Diffusion model](diffusion-models.md) | [GAN](gan-mechanics.md) | Variational autoencoder (VAE) | Flow-based model |
+|---|---|---|---|---|
+| Output quality | Photorealistic, state-of-the-art | Sharp, high-quality | Can be blurrier alone | Precise, exact reconstructions |
+| Inference (computational) efficiency | Slow — many sequential denoising steps | Fast — single forward pass | Fast — single encode/decode pass | Fast, but the reversibility requirement constrains layer design |
+| Training stability | Stable | Unstable — risk of [mode collapse](glossary.md#mode-collapse) | Stable | Stable — no adversarial dynamic to balance |
+| Flexibility and scalability | Scales well; widely used for large, conditioned models | Harder to scale stably; conditioning possible but training risk grows with it | Good for flexible, creative exploration, but weaker alone at scale | Limited — the same reversibility requirement restricts architecture choices |
+| Consistency (of character and style) | Needs explicit conditioning (e.g. a fixed seed/reference) to stay consistent across generations | Same — needs conditioning; no inherent consistency mechanism | Naturally easier — nearby latent space points give smoothly related outputs | High — the exact mapping can be reproduced deterministically |
+| Diversity | Good — covers the training distribution without an adversarial dynamic to collapse | At risk — mode collapse can sharply reduce variety | Good, though outputs can be less sharp | Good — the exact, reversible mapping covers the whole space of possible images |
+| Reproducibility and traceability | Moderate — stochastic by default, more traceable with deterministic variants (e.g. DDIM) | Low — no mechanism to trace a specific output back to a cause | Moderate — encoding is approximate, not exact | High — reversible by construction, so generation can be traced exactly backward |
 
 No single architecture is good at everything on this table. A hybrid model
 is a deliberate trade: accept more engineering complexity in exchange for a
