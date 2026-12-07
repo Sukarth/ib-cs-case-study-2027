@@ -41,6 +41,11 @@ rather than picking just one strength.
 - Lets the studio avoid picking one architecture's weakness as a permanent
   limitation — e.g. pairing a VAE's flexible exploration with a GAN or
   diffusion model's sharper output quality.
+- This isn't just theoretical: real deployed products are built exactly
+  this way — Stable Diffusion pairs a VAE with diffusion, and SDXL Turbo
+  pairs a GAN-style component with diffusion for real-time generation. See
+  the [hybrid trade-offs challenge page](challenge-hybrid-tradeoffs.md) for
+  how the components are actually trained and run together, with sources.
 - HL students are expected to go deep on diffusion models, GANs and hybrid
   models specifically, since those are where the booklet's named
   trade-offs live.

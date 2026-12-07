@@ -24,6 +24,45 @@ combining is worth it, not how each component works alone.
   form" idea a VAE already uses — one reason this particular combination
   turns out to work so naturally ([Prince, 2023](#src-udl)).
 
+### How the components actually run together
+
+Combining two architectures isn't just "they're compatible" — in practice
+the components are trained and run in separate stages, not jointly from
+scratch:
+
+1. Train the autoencoder (VAE) first, on its own.
+2. **Freeze** it — stop updating it entirely.
+3. Train the diffusion model from scratch, entirely inside that now-fixed
+   latent space.
+4. At generation time, diffusion does all its denoising steps in latent
+   space; the frozen decoder then converts the single final result to a
+   full image in **one pass**.
+
+Freezing the autoencoder first is a deliberate choice, not an afterthought:
+training both parts at once would make them "fight" over the same signal —
+one paper explains this as avoiding "the difficulty of weighing
+reconstruction quality against learning the prior" ([Rombach et al.,
+2021](#src-rombach)). The same staged pattern (train component A, freeze
+it, train component B against the frozen result) is what makes this hybrid
+practical to train at all, not just architecturally possible.
+
+### A different real-world pairing: GAN + diffusion for speed
+
+Latent diffusion pairs a VAE with diffusion to fix diffusion's *cost*. A
+different, equally real combination pairs diffusion with a **GAN-style
+adversarial loss** to fix the same cost from the other direction:
+
+- Instead of training a diffusion model from nothing, take an existing
+  trained diffusion model as a "teacher" and train a fast new model to
+  match it, using an adversarial loss (a discriminator judging the fast
+  model's single-step outputs) alongside the diffusion signal
+  ([Sauer, Lorenz, Blattmann & Rombach, 2023](#src-add)).
+- Result: generation that needed 20–50+ diffusion steps drops to **1–4
+  steps**, while keeping close to the original model's quality.
+- This is the technique behind **SDXL Turbo**, a real deployed product
+  (Stability AI) built specifically for real-time generation — not a lab
+  demo.
+
 ### Quantifying the gain: a real, widely used example
 
 | Metric | Pixel-space diffusion | Latent diffusion (VAE + diffusion hybrid) |
@@ -41,6 +80,7 @@ quoted directly from the paper.)
 |---|---|---|
 | VAE + diffusion (latent diffusion) | The diffusion denoising process runs inside a compressed latent space learned by an autoencoder, instead of on raw pixels | [Rombach et al. (2021)](#src-rombach); independently, [Vahdat, Kreis & Kautz (2021)](#src-vahdat) applied the same idea, reaching state-of-the-art image quality (FID 2.10 on CIFAR-10) with far faster sampling |
 | VAE + GAN | The GAN discriminator's learned features replace pixel-by-pixel comparison as the VAE's training signal, giving sharper output than a plain VAE | [Larsen, Sønderby, Larochelle & Winther (2015)](#src-larsen) |
+| GAN + diffusion (adversarial distillation) | A discriminator judges a fast, few-step model's outputs against a slower, fully-trained diffusion model, distilling the slow model's quality into a model that needs far fewer steps | [Sauer, Lorenz, Blattmann & Rombach (2023)](#src-add) |
 
 ### What's still a cost
 
@@ -49,6 +89,7 @@ quoted directly from the paper.)
 | VAE + GAN | Two different training objectives to balance; more complex to tune |
 | VAE + diffusion | An extra component (the autoencoder) that must itself be trained well |
 | Flow-based + another model | Flow-based models' architectural constraints still apply inside the hybrid |
+| GAN + diffusion | Reintroduces a discriminator — and with it, some of the GAN instability risk this whole challenge is about — into a pipeline chosen specifically for diffusion's stability |
 
 ```mermaid
 flowchart LR
@@ -63,6 +104,10 @@ flowchart LR
 - Hybrids aren't just an academic idea — latent diffusion (a VAE + diffusion
   hybrid) is the basis of the most widely used creative image-generation
   tool in commercial use today.
+- A second, differently-paired hybrid (GAN + diffusion, via adversarial
+  distillation) is what makes *real-time* generation possible — relevant
+  if Visionary Studios ever wants live client previews rather than
+  batch-rendered concept art.
 - The added engineering complexity is worth it specifically when the
   combined gain is large and measurable (here: notably faster, notably
   higher quality) — not a given for every possible combination.
@@ -81,6 +126,7 @@ flowchart LR
 - <a id="src-rombach"></a>**[High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752)** — Rombach, Blattmann, Lorenz, Esser & Ommer (2021): the paper behind Stable Diffusion; reports at least 2.7× faster generation and at least 1.6× better FID versus pixel-space diffusion.
 - <a id="src-larsen"></a>**[Autoencoding beyond pixels using a learned similarity metric](https://arxiv.org/abs/1512.09300)** — Larsen, Sønderby, Larochelle & Winther (2015): an early, influential VAE + GAN hybrid, using the GAN's discriminator to give the VAE a sharper training signal.
 - <a id="src-vahdat"></a>**[Score-based Generative Modeling in Latent Space](https://arxiv.org/abs/2106.05931)** — Vahdat, Kreis & Kautz (2021): a second, independent VAE + diffusion hybrid, reporting state-of-the-art FID on CIFAR-10 and far faster sampling than running diffusion on raw pixels.
+- <a id="src-add"></a>**[Adversarial Diffusion Distillation](https://arxiv.org/abs/2311.17042)** — Sauer, Lorenz, Blattmann & Rombach (2023): a GAN + diffusion hybrid that cuts generation from 20–50+ steps to 1–4 steps; the technique behind the deployed real-time model SDXL Turbo.
 - <a id="src-udl"></a>**[Understanding Deep Learning](https://udlbook.github.io/udlbook/)** — Prince (2023, MIT Press, free CC-BY-NC-ND edition): textbook covering VAEs, GANs, flow-based and diffusion models; its notes on VAEs connect diffusion models to the same latent-compression idea.
 - <a id="src-yazdani"></a>**[Generative AI in Depth: A Survey of Recent Advances, Model Variants, and Real-World Applications](https://arxiv.org/abs/2510.21887)** — Yazdani et al. (2025): a broad, recent survey directly comparing GANs, VAEs, diffusion models and their combined/hybrid approaches.
 
