@@ -18,6 +18,11 @@ combining is worth it, not how each component works alone.
   output; flow-based models carry architectural constraints.
 - A hybrid specifically targets one model's strength to cover another's
   gap, rather than hoping a single architecture does everything well.
+- VAE + diffusion specifically isn't just a convenient pairing: a
+  diffusion model's many small denoising steps are themselves a deeper,
+  many-step version of the same "compress, then work with the compressed
+  form" idea a VAE already uses — one reason this particular combination
+  turns out to work so naturally ([Prince, 2023](#src-udl)).
 
 ### Quantifying the gain: a real, widely used example
 
@@ -34,7 +39,7 @@ quoted directly from the paper.)
 
 | Combination | Mechanism | Source |
 |---|---|---|
-| VAE + diffusion (latent diffusion) | The diffusion denoising process runs inside a compressed latent space learned by an autoencoder, instead of on raw pixels | [Rombach et al. (2021)](#src-rombach) |
+| VAE + diffusion (latent diffusion) | The diffusion denoising process runs inside a compressed latent space learned by an autoencoder, instead of on raw pixels | [Rombach et al. (2021)](#src-rombach); independently, [Vahdat, Kreis & Kautz (2021)](#src-vahdat) applied the same idea, reaching state-of-the-art image quality (FID 2.10 on CIFAR-10) with far faster sampling |
 | VAE + GAN | The GAN discriminator's learned features replace pixel-by-pixel comparison as the VAE's training signal, giving sharper output than a plain VAE | [Larsen, Sønderby, Larochelle & Winther (2015)](#src-larsen) |
 
 ### What's still a cost
@@ -75,6 +80,8 @@ flowchart LR
 
 - <a id="src-rombach"></a>**[High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752)** — Rombach, Blattmann, Lorenz, Esser & Ommer (2021): the paper behind Stable Diffusion; reports at least 2.7× faster generation and at least 1.6× better FID versus pixel-space diffusion.
 - <a id="src-larsen"></a>**[Autoencoding beyond pixels using a learned similarity metric](https://arxiv.org/abs/1512.09300)** — Larsen, Sønderby, Larochelle & Winther (2015): an early, influential VAE + GAN hybrid, using the GAN's discriminator to give the VAE a sharper training signal.
+- <a id="src-vahdat"></a>**[Score-based Generative Modeling in Latent Space](https://arxiv.org/abs/2106.05931)** — Vahdat, Kreis & Kautz (2021): a second, independent VAE + diffusion hybrid, reporting state-of-the-art FID on CIFAR-10 and far faster sampling than running diffusion on raw pixels.
+- <a id="src-udl"></a>**[Understanding Deep Learning](https://udlbook.github.io/udlbook/)** — Prince (2023, MIT Press, free CC-BY-NC-ND edition): textbook covering VAEs, GANs, flow-based and diffusion models; its notes on VAEs connect diffusion models to the same latent-compression idea.
 - <a id="src-yazdani"></a>**[Generative AI in Depth: A Survey of Recent Advances, Model Variants, and Real-World Applications](https://arxiv.org/abs/2510.21887)** — Yazdani et al. (2025): a broad, recent survey directly comparing GANs, VAEs, diffusion models and their combined/hybrid approaches.
 
 ## See also
