@@ -8,6 +8,16 @@ balancing act, not the architecture itself.
 
 ## Why this is a genuine trade-off
 
+### The compensating advantage: why accept this instability risk at all
+
+- GANs train directly on a collection of real images with no labels
+  attached — the generator/discriminator setup supplies its own training
+  signal, so GANs don't need a labeled dataset the way a classifier would
+  ([Radford, Metz & Chintala, 2015](#src-dcgan)).
+- That's the other half of the trade-off this page is about: the
+  instability below is the price paid for *not* needing labeled data,
+  not an unavoidable cost with no upside.
+
 ### The mechanism: why training two competing networks at once is unstable
 
 - Generator and discriminator optimize *opposing* objectives at the same
@@ -20,9 +30,10 @@ balancing act, not the architecture itself.
 
 ### Quantifying/measuring the problem
 
-| Tool | What it measures | Source |
-|---|---|---|
-| Fréchet Inception Distance (FID) | How closely the *distribution* of generated images matches real data — mode collapse shows up as poor FID even when individual images look sharp, because diversity is part of what FID checks | [Heusel, Ramsauer, Unterthiner, Nessler & Hochreiter (2017)](#src-ttur) |
+| Tool | What it measures | Limitation | Source |
+|---|---|---|---|
+| Inception Score (earlier metric) | How confidently and variedly a pretrained classifier labels the generated images | Correlates poorly with actual human judgment of quality, and can be fooled by crude manipulations — not a reliable way to catch mode collapse | [Barratt & Sharma (2018)](#src-inception-score) |
+| Fréchet Inception Distance (FID) | How closely the *distribution* of generated images matches real data — mode collapse shows up as poor FID even when individual images look sharp, because diversity is part of what FID checks | A real improvement on Inception Score, but still a proxy measure, not a perfect substitute for human judgment | [Heusel, Ramsauer, Unterthiner, Nessler & Hochreiter (2017)](#src-ttur) |
 
 ### Named stabilization techniques, their mechanism, and their trade-off
 
@@ -73,6 +84,8 @@ flowchart LR
 ## Credible sources
 
 - <a id="src-goodfellow"></a>**[Generative Adversarial Networks](https://arxiv.org/abs/1406.2661)** — Goodfellow et al. (2014): the original paper defining the generator/discriminator setup this challenge is about.
+- <a id="src-dcgan"></a>**[Unsupervised Representation Learning with Deep Convolutional Generative Adversarial Networks](https://arxiv.org/abs/1511.06434)** — Radford, Metz & Chintala (2015): demonstrates GANs as a strong approach to learning from image data with no labels attached.
+- <a id="src-inception-score"></a>**[A Note on the Inception Score](https://arxiv.org/abs/1801.01973)** — Barratt & Sharma (2018): shows the Inception Score "fails to provide useful guidance when comparing models," motivating the move to FID.
 - <a id="src-wgan"></a>**[Wasserstein GAN](https://arxiv.org/abs/1701.07875)** — Arjovsky, Chintala & Bottou (2017): a widely cited fix that improves training stability and reports no observed mode collapse.
 - <a id="src-wgan-gp"></a>**[Improved Training of Wasserstein GANs](https://arxiv.org/abs/1704.00028)** — Gulrajani, Ahmed, Arjovsky, Dumoulin & Courville (2017): replaces WGAN's weight clipping with a gradient penalty (WGAN-GP) for more stable convergence.
 - <a id="src-improved-gan"></a>**[Improved Techniques for Training GANs](https://arxiv.org/abs/1606.03498)** — Salimans, Goodfellow, Zaremba, Cheung, Radford & Chen (2016): introduces minibatch discrimination and feature matching as mode-collapse mitigations.
