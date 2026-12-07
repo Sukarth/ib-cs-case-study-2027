@@ -48,3 +48,4 @@ rather than picking just one strength.
 - [GAN mechanics](gan-mechanics.md)
 - [Diffusion models](diffusion-models.md)
 - [Full glossary](glossary.md)
+- [Variational Autoencoders - EXPLAINED!](https://www.youtube.com/watch?v=fcvYpzHmhvA) — CodeEmporium: introductory video on VAEs
