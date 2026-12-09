@@ -83,9 +83,11 @@ Diffusion).
 
 ### Training stability
 
-How reliably a model converges during training without producing
-repetitive/suboptimal outputs; a factor traded off against training time/
-compute.
+How reliably the training process itself converges on a good state —
+that's the defining property, independent of dataset content. Repetitive/
+suboptimal output is the symptom you'd observe when it fails, not the
+definition. Traded off against training time/compute: more stable
+alternatives may cost more of both.
 
 ## Higher level only
 
