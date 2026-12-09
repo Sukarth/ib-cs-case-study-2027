@@ -53,41 +53,22 @@ flowchart LR
     root(("Generative AI<br>for image creation"))
 
     root --> IG["Image generation techniques"]
-    IG --> IG1["Text-to-image"]
-    IG --> IG2["Conditional"]
-    IG2 --> IG2a["Class labels"]
-    IG2 --> IG2b["Sketches, segmentation maps<br>(image-to-image translation)"]
-    IG --> IG3["Unconditional"]
+    IG --> IGd["Text-to-image<br>Conditional: class labels, sketches,<br>segmentation maps (image-to-image)<br>Unconditional"]
 
     root --> DM["Diffusion models"]
-    DM --> DM1["Noise injection"]
-    DM --> DM2["Iterative denoising by a CNN"]
-    DM --> DM3["DDPM"]
-    DM --> DM4["+ photorealistic output"]
-    DM --> DM5["− many steps, high compute cost"]
+    DM --> DMd["Noise injection, then iterative<br>denoising by a CNN (DDPM)<br>+ photorealistic<br>− many steps, high compute cost"]
 
     root --> GAN["GANs"]
-    GAN --> GAN1["Generator vs. discriminator"]
-    GAN --> GAN2["Adversarial dynamic"]
-    GAN --> GAN3["+ sharp images, fast generation"]
-    GAN --> GAN4["− unstable training, mode collapse"]
+    GAN --> GANd["Generator vs. discriminator<br>(adversarial dynamic)<br>+ sharp images, fast generation<br>− unstable training, mode collapse"]
 
     root --> HY["Hybrid models"]
-    HY --> HY1["VAEs and latent space"]
-    HY --> HY2["Flow-based models<br>(reversible mapping)"]
-    HY --> HY3["Combining approaches"]
+    HY --> HYd["VAEs: latent space<br>Flow-based: reversible mapping<br>Combine to balance strengths"]
 
     root --> EV["Evaluation criteria"]
-    EV --> EV1["Output quality"]
-    EV --> EV2["Computational efficiency"]
-    EV --> EV3["Training stability"]
-    EV --> EV4["Flexibility and scalability"]
-    EV --> EV5["Consistency of characters and style"]
+    EV --> EVd["Output quality, efficiency,<br>training stability, flexibility<br>and scalability, consistency"]
 
     root --> ET["Ethics and law"]
-    ET --> ET1["Dataset curation and IP"]
-    ET --> ET2["Bias mitigation"]
-    ET --> ET3["AI disclosure"]
+    ET --> ETd["Dataset curation and IP<br>Bias mitigation<br>AI disclosure"]
 
     root --> CH["Essay challenges"]
     CH --> CH1["Diffusion cost"]
@@ -96,7 +77,7 @@ flowchart LR
     CH --> CH4["Hybrid trade-offs"]
 
     classDef hl fill:#fde2c8,stroke:#c46a1a,color:#000
-    class GAN,GAN1,GAN2,GAN3,GAN4,HY,HY1,HY2,HY3,CH3,CH4 hl
+    class GAN,GANd,HY,HYd,CH3,CH4 hl
 ```
 
 ## Topic map
