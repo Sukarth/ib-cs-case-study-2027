@@ -264,7 +264,8 @@ rolling out to all four pages:
   case-study section changes, edit it here, not in a separate summary file.
   Above the summary sits a navigation layer, added at the user's request
   (2026-12-09): "Start here" (legend + study path), "Mind map" (a mermaid
-  `flowchart LR` tree, HL nodes styled orange — deliberately *not*
+  `flowchart TB` tree — top-down so the seven topics sit side by side;
+  `LR` rendered ~1,900px tall — HL nodes styled orange — deliberately *not*
   mermaid's `mindmap` type: GitHub showed "Unable to render rich display"
   for it, while flowcharts render reliably), "Topic map" (table: summary section → level → concept pages
   → challenge page → figures) and "Revision and exam tools" (table of the

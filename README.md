@@ -49,7 +49,7 @@ How the case study's topics connect. Orange boxes are HL only; + marks a
 strength, − a weakness.
 
 ```mermaid
-flowchart LR
+flowchart TB
     root(("Generative AI<br>for image creation"))
 
     root --> IG["Image generation techniques"]
@@ -71,13 +71,10 @@ flowchart LR
     ET --> ETd["Dataset curation and IP<br>Bias mitigation<br>AI disclosure"]
 
     root --> CH["Essay challenges"]
-    CH --> CH1["Diffusion cost"]
-    CH --> CH2["Dataset ethics"]
-    CH --> CH3["GAN balance"]
-    CH --> CH4["Hybrid trade-offs"]
+    CH --> CHd["Diffusion cost<br>Dataset ethics<br>GAN balance (HL)<br>Hybrid trade-offs (HL)"]
 
     classDef hl fill:#fde2c8,stroke:#c46a1a,color:#000
-    class GAN,GANd,HY,HYd,CH3,CH4 hl
+    class GAN,GANd,HY,HYd hl
 ```
 
 ## Topic map
