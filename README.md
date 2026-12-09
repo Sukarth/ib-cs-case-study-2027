@@ -45,47 +45,58 @@ Suggested study path:
 
 ## Mind map
 
-How the case study's topics connect. Branches marked HL are HL only.
+How the case study's topics connect. Orange boxes are HL only; + marks a
+strength, − a weakness.
 
 ```mermaid
-mindmap
-  root((Generative AI for image creation))
-    Image generation techniques
-      Text-to-image
-      Conditional
-        Class labels
-        Sketches and segmentation maps
-        Image-to-image translation
-      Unconditional
-    Diffusion models
-      Noise injection
-      Iterative denoising by a CNN
-      DDPM
-      Strength - photorealism
-      Weakness - many steps, high compute cost
-    GANs - HL
-      Generator vs discriminator
-      Adversarial dynamic
-      Weakness - unstable training, mode collapse
-    Hybrid models - HL
-      VAEs and latent space
-      Flow-based models - reversible mapping
-      Combining approaches
-    Evaluation criteria
-      Output quality
-      Computational efficiency
-      Training stability
-      Flexibility and scalability
-      Consistency of characters and style
-    Ethics and law
-      Dataset curation and IP
-      Bias mitigation
-      AI disclosure
-    Essay challenges
-      Diffusion cost
-      Dataset ethics
-      GAN balance - HL
-      Hybrid trade-offs - HL
+flowchart LR
+    root(("Generative AI<br>for image creation"))
+
+    root --> IG["Image generation techniques"]
+    IG --> IG1["Text-to-image"]
+    IG --> IG2["Conditional"]
+    IG2 --> IG2a["Class labels"]
+    IG2 --> IG2b["Sketches, segmentation maps<br>(image-to-image translation)"]
+    IG --> IG3["Unconditional"]
+
+    root --> DM["Diffusion models"]
+    DM --> DM1["Noise injection"]
+    DM --> DM2["Iterative denoising by a CNN"]
+    DM --> DM3["DDPM"]
+    DM --> DM4["+ photorealistic output"]
+    DM --> DM5["− many steps, high compute cost"]
+
+    root --> GAN["GANs"]
+    GAN --> GAN1["Generator vs. discriminator"]
+    GAN --> GAN2["Adversarial dynamic"]
+    GAN --> GAN3["+ sharp images, fast generation"]
+    GAN --> GAN4["− unstable training, mode collapse"]
+
+    root --> HY["Hybrid models"]
+    HY --> HY1["VAEs and latent space"]
+    HY --> HY2["Flow-based models<br>(reversible mapping)"]
+    HY --> HY3["Combining approaches"]
+
+    root --> EV["Evaluation criteria"]
+    EV --> EV1["Output quality"]
+    EV --> EV2["Computational efficiency"]
+    EV --> EV3["Training stability"]
+    EV --> EV4["Flexibility and scalability"]
+    EV --> EV5["Consistency of characters and style"]
+
+    root --> ET["Ethics and law"]
+    ET --> ET1["Dataset curation and IP"]
+    ET --> ET2["Bias mitigation"]
+    ET --> ET3["AI disclosure"]
+
+    root --> CH["Essay challenges"]
+    CH --> CH1["Diffusion cost"]
+    CH --> CH2["Dataset ethics"]
+    CH --> CH3["GAN balance"]
+    CH --> CH4["Hybrid trade-offs"]
+
+    classDef hl fill:#fde2c8,stroke:#c46a1a,color:#000
+    class GAN,GAN1,GAN2,GAN3,GAN4,HY,HY1,HY2,HY3,CH3,CH4 hl
 ```
 
 ## Topic map

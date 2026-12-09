@@ -263,8 +263,10 @@ rolling out to all four pages:
   study summary (tagged SL/HL), not just an index. Keep it that way: when a
   case-study section changes, edit it here, not in a separate summary file.
   Above the summary sits a navigation layer, added at the user's request
-  (2026-12-09): "Start here" (legend + study path), "Mind map" (mermaid
-  `mindmap`), "Topic map" (table: summary section → level → concept pages
+  (2026-12-09): "Start here" (legend + study path), "Mind map" (a mermaid
+  `flowchart LR` tree, HL nodes styled orange — deliberately *not*
+  mermaid's `mindmap` type: GitHub showed "Unable to render rich display"
+  for it, while flowcharts render reliably), "Topic map" (table: summary section → level → concept pages
   → challenge page → figures) and "Revision and exam tools" (table of the
   glossary/diagrams/exam-prep/practice pages). When a page is added,
   renamed or removed in `notes/`, update the relevant nav table (and the
