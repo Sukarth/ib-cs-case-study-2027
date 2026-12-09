@@ -83,11 +83,12 @@ Diffusion).
 
 ### Training stability
 
-How reliably the training process itself converges on a good state —
-that's the defining property, independent of dataset content. Repetitive/
-suboptimal output is the symptom you'd observe when it fails, not the
-definition. Traded off against training time/compute: more stable
-alternatives may cost more of both.
+How reliably the training process itself converges — settling rather than
+diverging, oscillating, or collapsing (e.g. [mode collapse](#mode-collapse)
+in GANs) — independent of dataset content; that convergence behaviour is
+the defining property. Repetitive/suboptimal output is the symptom you'd
+observe when it fails, not the definition. Traded off against training
+time/compute: more stable alternatives may cost more of both.
 
 ## Higher level only
 
