@@ -262,6 +262,13 @@ rolling out to all four pages:
 - `README.md` — the repo's front page *is* the section-by-section case
   study summary (tagged SL/HL), not just an index. Keep it that way: when a
   case-study section changes, edit it here, not in a separate summary file.
+  Above the summary sits a navigation layer, added at the user's request
+  (2026-12-09): "Start here" (legend + study path), "Mind map" (mermaid
+  `mindmap`), "Topic map" (table: summary section → level → concept pages
+  → challenge page → figures) and "Revision and exam tools" (table of the
+  glossary/diagrams/exam-prep/practice pages). When a page is added,
+  renamed or removed in `notes/`, update the relevant nav table (and the
+  mind map if it adds a topic) in the same commit.
 - `notes/` — supporting study material that isn't the summary itself:
   `glossary.md`, `diagrams.md`, `exam-prep.md`, plus topic-named
   one-page deep dives on individual concepts (e.g. `segmentation-maps.md`)
@@ -362,12 +369,14 @@ rolling out to all four pages:
   "## Evaluating generative AI models", *and* Dataset curation/Bias
   mitigation, discussed under "## Ethical and legal considerations"), put a
   marker in each relevant section heading — one page, multiple legitimate
-  entry points. There is no separate "Further study material" index
-  (removed 2026-12-06 — every deep-dive/core-reference file is reachable
-  from a contextual 📄 or inline link in the main text instead); don't
-  re-add one. If a new file has no natural section to attach a marker to,
-  find the closest relevant spot in the running text rather than listing
-  it separately.
+  entry points. Contextual 📄 markers in the summary are still required
+  even though the README's navigation layer (see Structure) also lists
+  every page — the map is for orientation, the inline markers are for
+  "more on this" while reading. (The old flat "Further study material"
+  link list removed on 2026-12-06 stays gone; the 2026-12-09 nav layer
+  replaced it with a structured, per-topic map.) If a new file has no
+  natural section to attach a marker to, find the closest relevant spot in
+  the running text, and add it to the nav layer too.
 
 ## Concept deep-dive pages
 
