@@ -55,6 +55,11 @@ papers; the specimen papers are all that exists before May 2027.
 | Short parts (2 to 4 marks) | A syllabus term applied to the scenario, for example identify other kinds of malware, or outline two security strategies | Correct terminology, a point plus a short expansion, tied to the scenario |
 | Long part (12 marks) | A balanced "to what extent" judgement | Research evidence, real events or named experts, correct terminology, an argument that weighs both sides, and a conclusion that follows from that argument |
 
+- The 12-mark markscheme has four bands (1 to 3, 4 to 6, 7 to 9, 10 to 12:
+  basic, adequate, competent, proficient). The higher bands ask for research,
+  correct terminology, analysis of more than one side, and a conclusion; the
+  best responses cite real events or experts. The 6-mark version has three
+  bands (1 to 2, 3 to 4, 5 to 6) with the same qualities.
 - The teacher support material says to justify evaluations with specific
   research, not opinion. This is why the challenge pages cite real studies
   and figures.
@@ -88,13 +93,22 @@ The effort column is practical advice from this repo, not an IB rule.
 
 | If the question is about | Open |
 |---|---|
-| A machine learning type, preprocessing, neural network structure | [ML fundamentals](ml-fundamentals.md) |
-| [CNN](glossary.md#convolutional-neural-network-cnn) layers, kernel size, stride, activation, loss | [CNN architecture](cnn-architecture.md) |
-| GPU, CPU, TPU, cloud service models, where models run | [hardware and cloud](ml-hardware.md) |
-| Accuracy, precision, recall, F1, overfitting, hyperparameters | [model evaluation metrics](model-evaluation-metrics.md) |
+| Machine learning types, preprocessing, CNN layers, GPU, cloud, evaluation metrics | Not in the case study; see the syllabus statements and videos in [links](links.md) |
 | Accountability, consent, privacy, environmental impact and the rest of the ethics list | [ML ethics checklist](ml-ethics-checklist.md) |
 | How a model in the booklet works | the concept pages, in the order on the [front page](../index.md) |
 | The long evaluative part | the four challenge pages, then the [evidence cheat sheet](essay-evidence-cheat-sheet.md) |
+
+## Section A still tests Theme A
+
+- Section A (38 of 50 marks at SL, 56 of 80 at HL) is Theme A content and
+  does not use the case study at all.
+- The specimen's machine learning question asked for: naming a CNN layer,
+  why data is cleaned before training, why a GPU suits training, how to
+  evaluate a model with an F1 score, why reinforcement learning rather than
+  supervised learning suits a robot, and an ethics discussion about
+  monitoring public comments with a language model.
+- None of that is in the case study booklet. The class has covered it;
+  [links](links.md) maps each statement to the guide.
 
 ## See also
 

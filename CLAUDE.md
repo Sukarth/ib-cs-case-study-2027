@@ -316,10 +316,13 @@ rolling out to all four pages:
   `site/requirements.txt`) before pushing a change that touches links.
 - Heading ids on the site follow GitHub's slug rules, so a link that works
   on GitHub works on the site. Mermaid diagrams render on both.
-- The Theme A bridge pages (`exam-format.md`, `ml-fundamentals.md`,
-  `cnn-architecture.md`, `ml-hardware.md`, `model-evaluation-metrics.md`,
-  `ml-ethics-checklist.md`) paraphrase the IB guide's learning statements and
-  the specimen paper style. Never copy sentences from IB documents.
+- The Theme A pages (`exam-format.md`, `ml-ethics-checklist.md`,
+  `links.md`) paraphrase the IB guide's learning statements and the specimen
+  paper style. Never copy sentences from IB documents. Theme A theory pages
+  (ML types, CNN layers, hardware, metrics) were removed on 2026-12-14 because
+  the class has already covered the syllabus; `links.md` maps each statement
+  to the guide instead. Don't re-add them. `links.md` lists only URLs that
+  were opened and checked; keep that rule and mark unchecked ones.
 - Detailed change notes go in `CHANGELOG.md`; commit messages stay short.
 
 ## Conventions

@@ -25,6 +25,23 @@ dataset and what comes back out*; training stability is a separate concern
 about *whether the training process itself behaves well*, regardless of how
 clean the dataset is.
 
+## Transparency about AI-generated images
+
+Not one of the booklet's three terms, but the ethics list in the syllabus
+includes transparency, and a studio selling generated images meets it directly.
+
+- In the EU, the AI Act's transparency rules (Article 50) apply from 2 August
+  2026. Providers of systems that generate images must mark the output in a
+  machine-readable way, and anyone using a system to make deepfakes must
+  disclose it
+  ([European Commission guidelines page](https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations)).
+- Checked: that page names the obligations but does not give the technical
+  labelling method. The Commission's Code of Practice on labelling was not
+  readable by the tool used, so it is not summarised here.
+- For Visionary Studios (in an essay): a client-facing disclosure policy is a
+  cheap control that answers the transparency item on the ethics list.
+- More on the full ethics list: [ML ethics checklist](ml-ethics-checklist.md).
+
 ## Why it matters for Visionary Studios
 
 - IP and bias issues are legal/reputational risk; training instability is a
@@ -41,4 +58,5 @@ clean the dataset is.
   architecture's training-stability/compute-cost trade-off
 - [GAN mechanics](gan-mechanics.md) — mode collapse is training instability
   made concrete
+- [Challenge: dataset ethics](challenge-dataset-ethics.md): mitigation options and sources
 - [Full glossary](glossary.md)

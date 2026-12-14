@@ -57,7 +57,7 @@ study aid rather than the survey's own classification.
 
 | What the fix changes | Techniques below |
 |---|---|
-| The objective (loss) function | Wasserstein loss, WGAN-GP, feature matching |
+| The objective (loss) function | Wasserstein loss, WGAN-GP, feature matching, one-sided label smoothing |
 | The network architecture | Spectral normalization, minibatch discrimination |
 | The optimization algorithm | TTUR (different learning rates) |
 
@@ -68,6 +68,7 @@ study aid rather than the survey's own classification.
 | Spectral normalization | Constrains the discriminator's weight matrices so its Lipschitz constant stays bounded — directly limiting how "sharp"/overpowered its gradients can get | Low extra compute cost, but is one piece of the puzzle, not a complete fix alone | [Miyato, Kataoka, Koyama & Yoshida (2018)](#src-spectral-norm) |
 | Two Time-Scale Update Rule (TTUR) | Uses a different learning rate for the generator than the discriminator, so neither out-paces the other | Simple to apply, but now two learning rates need tuning instead of one | [Heusel et al. (2017)](#src-ttur) |
 | Minibatch discrimination | Lets the discriminator compare examples *within* a batch against each other, instead of judging each in isolation, so it can penalize a generator that outputs low-diversity batches | Directly targets mode collapse, but adds per-batch comparison cost to the discriminator | [Salimans, Goodfellow, Zaremba, Cheung, Radford & Chen (2016)](#src-improved-gan) |
+| One-sided label smoothing | Trains the discriminator against a softened target for real images (a value such as 0.9 instead of 1) and leaves the target for fake images at 0, so the discriminator cannot become over-confident | Cheap to apply, but it adds one more number to tune | [Salimans et al. (2016)](#src-improved-gan) |
 | Feature matching | Gives the generator a new objective: match the average activations of an intermediate discriminator layer on real vs. generated batches, instead of chasing the discriminator's final verdict directly | Prevents the generator from overfitting to the current discriminator, but is a softer, less direct signal than fooling the discriminator outright | [Salimans et al. (2016)](#src-improved-gan) |
 
 ### GAN variants worth naming in an essay
@@ -127,7 +128,7 @@ flowchart LR
 - <a id="src-inception-score"></a>**[A Note on the Inception Score](https://arxiv.org/abs/1801.01973)** — Barratt & Sharma (2018): shows the Inception Score "fails to provide useful guidance when comparing models," motivating the move to FID.
 - <a id="src-wgan"></a>**[Wasserstein GAN](https://arxiv.org/abs/1701.07875)** — Arjovsky, Chintala & Bottou (2017): a widely cited fix that improves training stability and reports no observed mode collapse.
 - <a id="src-wgan-gp"></a>**[Improved Training of Wasserstein GANs](https://arxiv.org/abs/1704.00028)** — Gulrajani, Ahmed, Arjovsky, Dumoulin & Courville (2017): replaces WGAN's weight clipping with a gradient penalty (WGAN-GP) for more stable convergence.
-- <a id="src-improved-gan"></a>**[Improved Techniques for Training GANs](https://arxiv.org/abs/1606.03498)** — Salimans, Goodfellow, Zaremba, Cheung, Radford & Chen (2016): introduces minibatch discrimination and feature matching as mode-collapse mitigations.
+- <a id="src-improved-gan"></a>**[Improved Techniques for Training GANs](https://arxiv.org/abs/1606.03498)** — Salimans, Goodfellow, Zaremba, Cheung, Radford & Chen (2016): introduces minibatch discrimination, feature matching and one-sided label smoothing (smoothing only the real-image label, not the fake one) as stabilisation techniques.
 - <a id="src-spectral-norm"></a>**[Spectral Normalization for Generative Adversarial Networks](https://arxiv.org/abs/1802.05957)** — Miyato, Kataoka, Koyama & Yoshida (2018): a specific, low-cost technique that bounds the discriminator's Lipschitz constant to stabilize training.
 - <a id="src-ttur"></a>**[GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium](https://arxiv.org/abs/1706.08500)** — Heusel, Ramsauer, Unterthiner, Nessler & Hochreiter (2017): introduces the FID metric and the TTUR balancing technique.
 - <a id="src-wiatrak"></a>**[Stabilizing Generative Adversarial Networks: A Survey](https://arxiv.org/abs/1910.00927)** — Wiatrak, Albrecht & Nystrom (2019): surveys the range of techniques developed specifically to address this balance problem.

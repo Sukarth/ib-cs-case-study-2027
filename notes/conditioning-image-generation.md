@@ -22,6 +22,16 @@ flowchart TB
     C --> IT["Another image\n(image-to-image translation)"]
 ```
 
+## Adding control to a model that already exists
+
+- ControlNet adds a condition image (edges, depth, a [segmentation map](segmentation-maps.md)
+  or a body pose) to a pretrained diffusion model. It keeps the original
+  model's weights fixed and trains a copy that is joined to it, so the base
+  model's quality is not lost
+  ([Zhang, Rao & Agrawala, 2023](https://arxiv.org/abs/2302.05543)).
+- Why this matters here: it is a real route to the exact-layout control that
+  the image-to-image row above promises.
+
 ## Keeping output on-brand
 
 Two extra tools matter once a studio is producing many related images, not

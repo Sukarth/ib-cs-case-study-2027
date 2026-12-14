@@ -74,5 +74,5 @@ Level marker: SL and HL.
   curation, bias mitigation and [training stability](glossary.md#training-stability)
 - [Challenge: dataset ethics](challenge-dataset-ethics.md)
 - [Essay evidence cheat sheet](essay-evidence-cheat-sheet.md)
-- [ML fundamentals](ml-fundamentals.md)
+- [Links](links.md): the syllabus statements this list comes from (A4.4)
 - [Glossary](glossary.md)

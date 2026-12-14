@@ -5,20 +5,31 @@ All notable changes to these notes. Format follows
 
 ## [Unreleased]
 
+### Removed
+- `notes/ml-fundamentals.md`, `notes/cnn-architecture.md`,
+  `notes/ml-hardware.md`, `notes/model-evaluation-metrics.md`: Theme A
+  theory the class has already covered and the case study booklet does not
+  use. Replaced by `notes/links.md`.
+
 ### Added
+- `notes/links.md`: Theme A syllabus statements mapped to the guide and the
+  2027 specimen questions; checked videos and reading for the case study;
+  notebook claims that were wrong or unsourced; links that were not checked.
+- `notes/diffusion-models.md`: a one-dimensional picture from the class
+  slides, why the denoiser predicts noise, latent diffusion sizes, and a
+  caveat that diffusion models can reproduce training images.
+- `notes/challenge-dataset-ethics.md`: mitigation table (latent-space
+  rebalancing, augmentation, fairness penalties, bias tests, business IP
+  controls) and the training-data extraction finding, each with a source.
+- `notes/challenge-gan-balance.md`: one-sided label smoothing.
+- `notes/ethics-and-training.md`: EU transparency rules for AI-generated
+  content. `notes/conditioning-image-generation.md`: ControlNet.
+- `notes/exam-format.md`: mark bands from the specimen markscheme, and a
+  note that Section A still tests Theme A.
 - Theme A bridge pages, covering syllabus material that short case study
-  questions borrow from Theme A:
+  questions borrow from Theme A (now only these two remain):
   - `notes/exam-format.md`: Paper 1 and Section B structure, mark patterns,
     command terms and how much to write per mark.
-  - `notes/ml-fundamentals.md`: types of machine learning, perceptron and
-    multi-layer networks, data preprocessing, model selection.
-  - `notes/cnn-architecture.md`: CNN layer sequence and the effect of layer
-    count, kernel size, stride, activation and loss function.
-  - `notes/ml-hardware.md`: CPU versus GPU, hardware for machine learning,
-    SaaS, PaaS and IaaS.
-  - `notes/model-evaluation-metrics.md`: accuracy, precision, recall, F1,
-    overfitting, underfitting, hyperparameter tuning, and how they relate to
-    the booklet's five criteria.
   - `notes/ml-ethics-checklist.md`: the syllabus ethics list applied to the
     case study.
 - `index.md`: front page listing every page in learning order (dependency
