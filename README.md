@@ -190,7 +190,10 @@ exam prompts):
    (repetitive/suboptimal output); more stable alternatives may cost more
    time/compute.
 4. Flexibility and scalability — adaptable across use cases (ads, concept
-   art, branded assets) and scalable to future demand?
+   art, branded assets), and able to handle growing demand (more volume,
+   more clients, higher resolution) without compute cost becoming
+   unaffordable — see [diffusion cost](notes/challenge-diffusion-cost.md)
+   for how that cost scales.
 5. Consistency — needed for brand identity/artistic coherence:
    - [Character consistency](notes/glossary.md#character-consistency) [📄](notes/conditioning-image-generation.md): same character/motif must look
      uniform across many images;
