@@ -35,7 +35,7 @@ itself evidence of the trade-off: fewer steps measurably costs less to run.
 
 | Approach | What it does | Gain | What it trades away |
 |---|---|---|---|
-| DDIM ([Song, Meng & Ermon, 2020](#src-ddim)) | Reformulates sampling as a non-Markovian process that can skip steps | 10–50× faster wall-clock time than standard DDPM sampling | A specific reformulation — not a universal fix for every diffusion variant |
+| DDIM ([Song, Meng & Ermon, 2020](#src-ddim)) | Reformulates sampling so each step no longer has to depend only on the one immediately before it, allowing bigger jumps that skip steps | 10–50× faster wall-clock time than standard DDPM sampling | A specific reformulation — not a universal fix for every diffusion variant |
 | Consistency models ([Song, Dhariwal, Chen & Sutskever, 2023](#src-consistency)) | Trains a model to map noise to image directly, by distilling the multi-step process | Can generate in a single step | Output quality trade-off vs. the full multi-step process; multistep sampling is still offered to recover quality |
 | Commercial "Turbo"/distilled variants (e.g. Stability AI's SD 3.5 Large Turbo) | Applies distillation techniques like the above in a shipped product | Noticeably cheaper per image ($0.04 vs. $0.065) | Generally positioned as lower output fidelity than the full model |
 
