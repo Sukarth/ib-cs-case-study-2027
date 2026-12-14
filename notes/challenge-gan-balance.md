@@ -39,7 +39,7 @@ balancing act, not the architecture itself.
   generator produces, giving the generator no useful signal to learn from.
 - Generator "wins" too easily → it settles on whichever output reliably
   fools the current discriminator and stops exploring further ([mode
-  collapse](glossary.md#mode-collapse)).
+  collapse](glossary.md#mode-collapse-)).
 
 ### Quantifying/measuring the problem
 

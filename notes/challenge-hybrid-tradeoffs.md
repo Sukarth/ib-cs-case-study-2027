@@ -12,7 +12,7 @@ combining is worth it, not how each component works alone.
 ### The mechanism: why hybrids exist at all
 
 - Each base architecture has a *different* dominant weakness: GANs risk
-  training instability/[mode collapse](glossary.md#mode-collapse);
+  training instability/[mode collapse](glossary.md#mode-collapse-);
   diffusion models are computationally expensive (see [that
   challenge](challenge-diffusion-cost.md)); VAEs alone can produce blurrier
   output; flow-based models carry architectural constraints — every layer

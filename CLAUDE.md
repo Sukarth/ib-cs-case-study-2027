@@ -342,11 +342,20 @@ rolling out to all four pages:
   (the raw response is `\u`-escaped; decode with
   `data.encode().decode('unicode_escape')` first if grepping for non-ASCII
   text). Use the `anchor` field verbatim as the `#fragment`.
+  **Editing a heading's text changes its slug** — e.g. appending a 📄
+  marker to a heading (as in `notes/glossary.md`) adds a trailing stray
+  character to the rendered heading text, which shifts the anchor (a
+  heading that was `#foo` becomes `#foo-`). This silently breaks every
+  existing link elsewhere in the repo that still points at the old
+  anchor — caught once already (2026-12-14) when adding 📄 markers to all
+  glossary headings broke every cross-file link to them at once. After
+  editing *any* heading's text, re-fetch the page and grep every file in
+  the repo for the old anchor fragment, not just the file you edited.
 - Every term the booklet italicizes at first mention — plus 3 appendix-only
   extras — is defined in `notes/glossary.md`, one heading per term.
   **Any file in this repo** that mentions a term with a glossary entry must
   link its *first* occurrence *within that file* to that term's heading,
-  e.g. `[mode collapse](notes/glossary.md#mode-collapse)` (path relative
+  e.g. `[mode collapse](notes/glossary.md#mode-collapse-)` (path relative
   to the linking file; files inside `notes/` drop the `notes/` prefix).
   Don't link every repeat within the same file — only the first. When a new
   case-study term is introduced anywhere in the material, check whether it
@@ -354,7 +363,7 @@ rolling out to all four pages:
   its real anchor (via the method above) before linking — don't guess it.
 - A term that has its own one-page deep dive (see Structure above) gets a
   small 📄 link, e.g.
-  `[segmentation maps](notes/glossary.md#segmentation-map) [📄](notes/segmentation-maps.md)`
+  `[segmentation maps](notes/glossary.md#segmentation-map-) [📄](notes/segmentation-maps.md)`
   — the glossary link stays the primary one; 📄 is a secondary "read more"
   pointer. **Place it at the most logical spot, not necessarily the literal
   first mention**: if `README.md` has a section heading dedicated to that

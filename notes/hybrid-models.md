@@ -1,6 +1,6 @@
 # Hybrid models (HL only)
 
-[Glossary entry](glossary.md#hybrid-model): a generative system combining
+[Glossary entry](glossary.md#hybrid-model-): a generative system combining
 more than one generative AI approach (e.g. VAE + GAN, or diffusion +
 flow-based) to overcome the limits of any single approach.
 
@@ -11,11 +11,11 @@ hybrid — a VAE or a flow-based model used alone is no different in kind
 from a GAN or a diffusion model used alone. They're covered on this page
 because they're the two most common ingredients a hybrid is built *from*.
 
-- [Variational autoencoder (VAE)](glossary.md#variational-autoencoder-vae) —
+- [Variational autoencoder (VAE)](glossary.md#variational-autoencoder-vae-) —
   learns to represent images in a [latent space](latent-space.md) (see that
   page for a worked example). Best when flexibility, experimentation or
   artistic exploration matters.
-- [Flow-based model](glossary.md#flow-based-model) — learns an exact,
+- [Flow-based model](glossary.md#flow-based-model-) — learns an exact,
   reversible mapping between random noise and a realistic image, so you can
   trace exactly how any given image was formed by running the mapping
   backwards. Best when precision, reproducibility or transparency matters.
@@ -30,7 +30,7 @@ deep internals.
 |---|---|---|---|---|
 | Output quality | Photorealistic, state-of-the-art | Sharp, high-quality | Can be blurrier alone | Precise, exact reconstructions |
 | Inference (computational) efficiency | Slow — many sequential denoising steps | Fast — single forward pass | Fast — single encode/decode pass | Fast, but the reversibility requirement constrains layer design |
-| Training stability | Stable | Unstable — risk of [mode collapse](glossary.md#mode-collapse) | Stable | Stable — no adversarial dynamic to balance |
+| Training stability | Stable | Unstable — risk of [mode collapse](glossary.md#mode-collapse-) | Stable | Stable — no adversarial dynamic to balance |
 | Flexibility and scalability | Scales well; widely used for large, conditioned models | Harder to scale stably; conditioning possible but training risk grows with it | Good for flexible, creative exploration, but weaker alone at scale | Limited — the same reversibility requirement restricts architecture choices |
 | Consistency (of character and style) | Needs explicit conditioning (e.g. a fixed seed/reference) to stay consistent across generations | Same — needs conditioning; no inherent consistency mechanism | Naturally easier — nearby latent space points give smoothly related outputs | High — the exact mapping can be reproduced deterministically |
 | Diversity | Good — covers the training distribution without an adversarial dynamic to collapse | At risk — mode collapse can sharply reduce variety | Good, though outputs can be less sharp | Good — the exact, reversible mapping covers the whole space of possible images |

@@ -1,6 +1,6 @@
 # Convolutional neural networks (CNN)
 
-[Glossary entry](glossary.md#convolutional-neural-network-cnn): a neural
+[Glossary entry](glossary.md#convolutional-neural-network-cnn-): a neural
 network architecture (using convolutional filters over spatial data)
 commonly used as the neural denoiser inside diffusion models.
 

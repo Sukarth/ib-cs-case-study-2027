@@ -44,7 +44,7 @@ itself evidence of the trade-off: fewer steps measurably costs less to run.
 | Factor | Diffusion model | GAN (for comparison) |
 |---|---|---|
 | Passes needed per image | Many sequential denoising steps (historically ~1000, reducible — see above) | One forward pass |
-| Output quality | State-of-the-art photorealism | Sharp, but training can be unstable ([mode collapse](glossary.md#mode-collapse)) |
+| Output quality | State-of-the-art photorealism | Sharp, but training can be unstable ([mode collapse](glossary.md#mode-collapse-)) |
 | Business consequence | Slower turnaround and/or higher cost per image at full quality, unless a distilled variant is used | Faster, cheaper per image, but a riskier training process ([GAN balance challenge](challenge-gan-balance.md)) |
 
 ### Business consequence for Visionary Studios

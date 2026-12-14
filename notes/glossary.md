@@ -98,7 +98,7 @@ minimizing-an-error idea as finding where a function's value is lowest.
 Converging means that error settles near a low value and stays there;
 failing to converge means it keeps swinging between values, climbs back up,
 or the model locks onto one narrow output instead of improving further
-(e.g. [mode collapse](#mode-collapse) in GANs). Repetitive/suboptimal output
+(e.g. [mode collapse](#mode-collapse-) in GANs). Repetitive/suboptimal output
 is the symptom you'd observe when it fails, not the definition. Traded off
 against training time/compute: more stable alternatives may cost more of
 both.
