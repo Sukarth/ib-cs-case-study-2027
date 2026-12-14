@@ -15,7 +15,10 @@ combining is worth it, not how each component works alone.
   training instability/[mode collapse](glossary.md#mode-collapse);
   diffusion models are computationally expensive (see [that
   challenge](challenge-diffusion-cost.md)); VAEs alone can produce blurrier
-  output; flow-based models carry architectural constraints.
+  output; flow-based models carry architectural constraints — every layer
+  must be exactly reversible, which is why Glow's main contribution was a
+  new type of reversible layer, not just a bigger network
+  ([Kingma & Dhariwal, 2018](#src-glow)).
 - A hybrid specifically targets one model's strength to cover another's
   gap, rather than hoping a single architecture does everything well.
 - VAE + diffusion specifically isn't just a convenient pairing: a
@@ -99,7 +102,7 @@ quoted directly from the paper.)
 |---|---|
 | VAE + GAN | Two different training objectives to balance; more complex to tune |
 | VAE + diffusion | An extra component (the autoencoder) that must itself be trained well |
-| Flow-based + another model | Flow-based models' architectural constraints still apply inside the hybrid |
+| Flow-based + another model | Flow-based models' architectural constraints — every layer must be exactly reversible ([Kingma & Dhariwal, 2018](#src-glow)) — still apply inside the hybrid |
 | GAN + diffusion | Reintroduces a discriminator — and with it, some of the GAN instability risk this whole challenge is about — into a pipeline chosen specifically for diffusion's stability |
 
 ```mermaid
@@ -139,6 +142,7 @@ flowchart LR
 - <a id="src-vahdat"></a>**[Score-based Generative Modeling in Latent Space](https://arxiv.org/abs/2106.05931)** — Vahdat, Kreis & Kautz (2021): a second, independent VAE + diffusion hybrid, reporting state-of-the-art FID on CIFAR-10 and far faster sampling than running diffusion on raw pixels.
 - <a id="src-add"></a>**[Adversarial Diffusion Distillation](https://arxiv.org/abs/2311.17042)** — Sauer, Lorenz, Blattmann & Rombach (2023): a GAN + diffusion hybrid that cuts generation from 20–50+ steps to 1–4 steps; the technique behind the deployed real-time model SDXL Turbo.
 - <a id="src-ladd"></a>**[Fast High-Resolution Image Synthesis with Latent Adversarial Diffusion Distillation](https://arxiv.org/abs/2403.12015)** — Sauer, Boesel, Dockhorn, Blattmann, Esser & Rombach (2024): combines VAE + diffusion + GAN in one pipeline; the technique behind SD3-Turbo, matching state-of-the-art text-to-image quality in 4 steps.
+- <a id="src-glow"></a>**[Glow: Generative Flow with Invertible 1x1 Convolutions](https://arxiv.org/abs/1807.03039)** — Kingma & Dhariwal (2018): the flow-based model behind the glossary's "exact, reversible mapping" claim; every layer is built to be invertible by construction, which is what the architectural constraint actually is.
 - <a id="src-udl"></a>**[Understanding Deep Learning](https://udlbook.github.io/udlbook/)** — Prince (2023, MIT Press, free CC-BY-NC-ND edition): textbook covering VAEs, GANs, flow-based and diffusion models; its notes on VAEs connect diffusion models to the same latent-compression idea.
 - <a id="src-yazdani"></a>**[Generative AI in Depth: A Survey of Recent Advances, Model Variants, and Real-World Applications](https://arxiv.org/abs/2510.21887)** — Yazdani et al. (2025): a broad, recent survey directly comparing GANs, VAEs, diffusion models and their combined/hybrid approaches.
 
