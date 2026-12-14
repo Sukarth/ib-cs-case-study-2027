@@ -36,8 +36,15 @@ coherent structure.
 
 ### Denoising diffusion probabilistic model (DDPM)
 
-The formal model underlying modern diffusion models; it formalizes
-gradually adding noise (training) and gradually removing it (generation).
+The formal model underlying modern diffusion models, with a fixed, known
+recipe run in two directions:
+- Training (forward): add a small, known amount of noise to a real image,
+  many times over (around 1000 steps) until it's pure noise. Because the
+  amount added at each step is fixed and known, the denoiser can be trained
+  to predict exactly that noise and have its prediction checked against it.
+- Generation (reverse): start from pure noise and run the same steps
+  backwards — at each step, the trained denoiser predicts and removes a
+  step's worth of noise — until a coherent image emerges.
 
 ### Diffusion model
 
