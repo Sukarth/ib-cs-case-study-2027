@@ -101,6 +101,54 @@ justified conclusion scores; the reasoning matters, not which side wins.
 | Consequence | Cannot assume training on scraped data is safe or unlawful; waiting for case law is itself a risk |
 | Evaluate | Favour conservative sourcing and curation now, weighed against cost and a smaller dataset; mention bias risk as a separate reason to curate |
 
+## Part D: Section B shaped sets (HL)
+
+Marking points, one per mark unless stated. For each 12-mark part, mark it
+against the bands on [exam format](exam-format.md): terminology, evidence,
+analysis of both sides and a conclusion that follows from the analysis.
+Evidence is from the challenge pages, where each figure is linked to its
+source.
+
+### D1: GAN training
+
+| Part | Points awarded | Max |
+|---|---|---|
+| (a)(i) | Generator turns random noise into candidate images (1); discriminator judges real against generated and both improve by competing, trained in alternating turns (1) | 2 |
+| (a)(ii) | Mode collapse (1); the generator settles on a narrow set of outputs that fool the discriminator instead of covering the range of the training data (1) | 2 |
+| (b) | Two limitations, each a limitation (1) plus an explanation (1). Options: imbalance, where a discriminator that is too strong gives the generator no useful feedback (vanishing gradients); mode collapse; low-quality output; instability from two opposing objectives trained at once; sensitivity to settings such as learning rates. Any other valid limitation | 4 |
+| (c) | Two solutions, each named (1) plus how it helps (1). Options: Wasserstein loss (smoother training signal); minibatch discrimination (discriminator compares samples within a batch, penalising low diversity); two learning rates (TTUR); spectral normalization (limits the discriminator); feature matching; one-sided label smoothing. "Controlling how often the discriminator wins" is accepted if it is explained as keeping the two networks balanced | 4 |
+| (d) | Several named techniques with mechanism and cost: for example Wasserstein loss reported improved stability and no observed collapse but needs careful implementation; gradient penalty adds a second loss term; spectral normalization is low cost but not a complete fix; two learning rates mean two values to tune; minibatch discrimination adds per-batch cost. Detection with FID, which compares the whole distribution of generated images with real ones. Solutions grouped by what they change (loss, architecture, optimizer). A comparison with diffusion (more stable, much costlier per image). A conclusion for the studio that follows, for example detect with FID and apply a small number of low-cost fixes before accepting the cost of a different architecture | 12 |
+
+### D2: GANs, VAEs and hybrids
+
+| Part | Points awarded | Max |
+|---|---|---|
+| (a)(i) | As D1 (a)(i) | 2 |
+| (a)(ii) | Encoder compresses an image to a point in a [latent space](glossary.md#latent-space) (1); decoder turns a point back into an image, so new points give new images (1) | 2 |
+| (b) | Two named architectures combined (1); a real example (1), for example latent diffusion (VAE plus diffusion, behind Stable Diffusion), VAE plus GAN, or adversarial distillation (GAN plus diffusion, behind SDXL Turbo); how they work together (1), for example denoising runs inside the VAE's latent space, or a discriminator judges a fast model against a slow one; the benefit (1) | 4 |
+| (c) | Two strengths (1 each): for example faster, better quality, sharper than a plain VAE. Two weaknesses (1 each): for example an extra component to train, two training objectives to balance, a GAN part brings instability back. Max 2 each side | 4 |
+| (d) | GAN: sharp and fast, but unstable and at risk of mode collapse. VAE: flexible for exploration, but blurrier alone. A VAE plus GAN hybrid gives sharper output than a plain VAE, at the cost of two objectives to balance. Evidence that gains can be large and measurable: latent diffusion at least 2.7 times faster with at least 1.6 times better FID than pixel-space diffusion. Costs and limits of hybrids. Judgement tied to the studio: a hybrid makes a meaningful difference only if a sector needs both sharpness and exploration and the tuning cost is worth it; suggest testing on one sector first | 12 |
+
+### D3: Hybrid or single diffusion model
+
+| Part | Points awarded | Max |
+|---|---|---|
+| (a)(i) | A model that combines two or more architectures (1) so that the strengths of one cover the weaknesses of another (1) | 2 |
+| (a)(ii) | The VAE compresses the image so the denoising runs in the smaller latent space (1); its decoder turns the final result into a full image in one pass (1) | 2 |
+| (b) | A GAN needs one forward pass (1); a diffusion model repeats a full network pass at every denoising step (1); the original DDPM used 1,000 steps (1); so more compute and time per image (1) | 4 |
+| (c) | A fast few-step model is trained to match a slow diffusion model, with a discriminator judging its output (1); 1 to 4 steps instead of 20 to 50 or more (1); fewer network passes means less compute and time (1); lower cost, for example Stability AI listed a distilled variant at $0.04 per image against $0.065 for the full model in Dec 2026 (1) | 4 |
+| (d) | For: speed and cost (latent diffusion, adversarial distillation), quality kept close (in [one report in The Batch](https://www.deeplearning.ai/the-batch/for-faster-diffusion-think-a-gan), judges preferred a four-step student over 50-step SDXL about 57 percent of the time for quality, but preferred the full model about 58 percent of the time against a one-step student), real-time previews. Against: extra components and engineering, a GAN part reintroduces instability, quality can drop at the extreme end, datasets and their IP and bias risks are unchanged. Judgement: adopt a hybrid for high-volume drafts and previews, and re-render final client work with the full multi-step model | 12 |
+
+### D4 to D8
+
+| # | Points awarded | Max |
+|---|---|---|
+| D4 | Repeated, near-identical outputs (1); clients want a range of ideas (1); wasted compute or reruns (1); a numeric check such as FID catches it before delivery (1) | 4 |
+| D5 | Learns an exact, reversible mapping between noise and image (1); so you can trace how an image was formed by running it backwards (1) | 2 |
+| D6 | GAN: two opposing objectives, risk of mode collapse, needs stabilisation techniques (2). Diffusion: generally more stable, at the price of many costly steps (2). Comparison on the same criterion | 4 |
+| D7 | The character is stored as a reusable identity (embedding) (2); the model is pointed back at it instead of the character being re-described in words each time, so the look stays the same across generations (2) | 4 |
+| D8 | Any two: copyright or IP risk in the training data; bias inherited from the data; transparency or disclosure to clients (1 each) | 2 |
+
 ## See also
 
 - [Practice questions](practice-questions.md)

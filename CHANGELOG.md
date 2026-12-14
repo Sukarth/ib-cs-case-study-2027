@@ -12,6 +12,9 @@ All notable changes to these notes. Format follows
   use. Replaced by `notes/links.md`.
 
 ### Added
+- `notes/practice-questions.md` and `notes/practice-mark-scheme.md`: Part D, three
+  HL Section B shaped sets (2, 2, 4, 4, 12) and five short questions,
+  rewritten from the class notebook's model questions, with marking points.
 - `notes/links.md`: Theme A syllabus statements mapped to the guide and the
   2027 specimen questions; checked videos and reading for the case study;
   notebook claims that were wrong or unsourced; links that were not checked.
