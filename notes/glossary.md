@@ -83,12 +83,18 @@ Diffusion).
 
 ### Training stability
 
-How reliably the training process itself converges — settling rather than
-diverging, oscillating, or collapsing (e.g. [mode collapse](#mode-collapse)
-in GANs) — independent of dataset content; that convergence behaviour is
-the defining property. Repetitive/suboptimal output is the symptom you'd
-observe when it fails, not the definition. Traded off against training
-time/compute: more stable alternatives may cost more of both.
+How reliably the training process itself converges — independent of
+dataset content; that convergence behaviour is the defining property.
+Training repeatedly measures an error (how far the model's current output
+is from what it should be) and adjusts the model to reduce it, the same
+minimizing-an-error idea as finding where a function's value is lowest.
+Converging means that error settles near a low value and stays there;
+failing to converge means it keeps swinging between values, climbs back up,
+or the model locks onto one narrow output instead of improving further
+(e.g. [mode collapse](#mode-collapse) in GANs). Repetitive/suboptimal output
+is the symptom you'd observe when it fails, not the definition. Traded off
+against training time/compute: more stable alternatives may cost more of
+both.
 
 ## Higher level only
 
