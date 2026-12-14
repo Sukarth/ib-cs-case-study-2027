@@ -1,0 +1,7 @@
+- Merge notes from Onenote
+- Convert to Remnote format (flashcards, etc)
+- make more practice questions
+- multiple choice questions that are automatically checked (check if it works in remnote)
+- longer answers checked by an AI (against repo material)
+- remnote pro
+- feed in all past paper 3's 
