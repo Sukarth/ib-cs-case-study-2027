@@ -1,0 +1,67 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #59636e;
+  --line: #d1d9e0;
+  --accent: #0b5cad;
+  --code-bg: #f3f5f7;
+  --band: #f6f8fa;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1419;
+    --fg: #e6edf3;
+    --muted: #9aa7b4;
+    --line: #2d3742;
+    --accent: #6cb2ff;
+    --code-bg: #1a222b;
+    --band: #151c24;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+a { color: var(--accent); }
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--band);
+}
+.site-title { font-weight: 700; color: var(--fg); text-decoration: none; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.95rem; }
+.site-nav a { text-decoration: none; }
+.site-nav a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+.content { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.25; margin: 1.8em 0 0.6em; }
+h1 { margin-top: 0.4em; font-size: 2rem; }
+h2 { font-size: 1.5rem; padding-bottom: 0.3em; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.2rem; }
+li { margin: 0.2em 0; }
+li > ul, li > ol { margin: 0.2em 0; }
+table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1em 0; font-size: 0.95rem; }
+th, td { border: 1px solid var(--line); padding: 0.4rem 0.7rem; vertical-align: top; text-align: left; }
+th { background: var(--band); }
+code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+pre { background: var(--code-bg); padding: 0.8rem 1rem; border-radius: 6px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+pre.mermaid { background: none; text-align: center; padding: 0; }
+img { max-width: 100%; height: auto; }
+blockquote { margin: 1em 0; padding: 0.1em 1em; border-left: 4px solid var(--line); color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.pager a { flex: 1 1 0; padding: 0.6rem 0.9rem; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
+.pager .next { text-align: right; }
+.pager .prev:only-child { margin-right: 50%; }
+.pager .next:only-child { margin-left: 50%; }
+.site-footer { max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 2.5rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); }
+.site-footer p { margin: 0.3em 0; }
+input[type="checkbox"] { margin-right: 0.4em; }

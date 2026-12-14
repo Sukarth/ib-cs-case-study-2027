@@ -14,6 +14,9 @@
 
 ## Command-term patterns to expect
 
+For the full list of command terms with the depth the IB attaches to each,
+and how much to write per mark, see [exam-format.md](exam-format.md).
+
 - Define/Identify — e.g. "Define _[mode collapse](glossary.md#mode-collapse)_."
   → pull the definition straight from [glossary.md](glossary.md).
 - Describe/Outline — e.g. "Describe the iterative process used by
@@ -39,10 +42,15 @@
   [embedding-based approaches](glossary.md#embedding-based-approach-appendix-only);
   possibly a hybrid model for extra control.
 
-## Long essay questions (6 marks SL / 12 marks HL)
+## Long evaluative question (6 marks SL / 12 marks HL)
 
-One of the four "Challenges faced" bullets is the usual source. Each has
-its own page with an essay scaffold, mark allocation and sources:
+Section B is not one essay. It is a run of short parts (SL 2, 4; HL 2, 2,
+4, 4) that ends in one longer evaluative part worth 6 marks at SL and 12
+at HL. See [exam-format.md](exam-format.md) for the full structure.
+
+The challenges bullets in the booklet are the likely source of that last
+part. Each has its own page with an essay scaffold, mark allocation and
+sources:
 
 | Challenge | Level | Page |
 |---|---|---|

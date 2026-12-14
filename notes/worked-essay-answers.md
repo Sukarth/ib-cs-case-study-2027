@@ -70,4 +70,4 @@ weaknesses of different generative approaches for Visionary Studios. [12]
 - [Essay evidence cheat sheet](essay-evidence-cheat-sheet.md)
 - [Practice questions](practice-questions.md) and its [mark scheme](practice-mark-scheme.md)
 - [Exam prep](exam-prep.md)
-- [Challenge pages' essay structure](exam-prep.md#long-essay-questions-6-marks-sl--12-marks-hl)
+- [Challenge pages' essay structure](exam-prep.md#long-evaluative-question-6-marks-sl--12-marks-hl)

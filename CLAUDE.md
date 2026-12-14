@@ -14,11 +14,14 @@ must not be lifted.
 
 ## Exam format
 
-Paper 1 includes a longer essay question covering one or more of the four
-"Challenges faced" bullets (see `README.md`'s "Challenges faced" section and
-`notes/exam-prep.md`) — 6 marks at SL, 12 marks at HL. This is why those
-four bullets matter more than a typical bullet list: they're the explicit
-essay-question source, not just a recap.
+Paper 1 Section B is the case study: 12 marks at SL (parts of 2, 4, 6) and
+24 marks at HL (parts of 2, 2, 4, 4, 12). The short parts apply syllabus
+vocabulary, including Theme A material, to the scenario. The last part is a
+longer evaluative question (6 marks SL, 12 marks HL) that draws on one or
+more of the four "Challenges faced" bullets (see `README.md`'s "Challenges
+faced" section and `notes/exam-prep.md`). Those four bullets matter more
+than a typical bullet list because they are the likely source of that last
+part, not just a recap. Full structure is in `notes/exam-format.md`.
 
 ## Planned: challenge essay pages
 
@@ -299,6 +302,25 @@ rolling out to all four pages:
   that turns up again elsewhere, it's worth clearing since it masks files
   from `git status` without any visible trace in the repo's tracked
   history.)
+
+## Front page and site
+
+- `index.md` is the front page of the GitHub Pages site. Its links are the
+  reading order, in dependency order (CNN before diffusion, the models before
+  the hybrids that combine them, evaluation and ethics after the models).
+  When a page is added, put its link in the right place in `index.md`, not
+  at the end.
+- `site/build.py` converts every `.md` file (except `CLAUDE.md` and
+  `CHANGELOG.md`) to HTML, rewrites relative `.md` links, and fails on any
+  broken link or anchor. Run `python3 site/build.py` (needs
+  `site/requirements.txt`) before pushing a change that touches links.
+- Heading ids on the site follow GitHub's slug rules, so a link that works
+  on GitHub works on the site. Mermaid diagrams render on both.
+- The Theme A bridge pages (`exam-format.md`, `ml-fundamentals.md`,
+  `cnn-architecture.md`, `ml-hardware.md`, `model-evaluation-metrics.md`,
+  `ml-ethics-checklist.md`) paraphrase the IB guide's learning statements and
+  the specimen paper style. Never copy sentences from IB documents.
+- Detailed change notes go in `CHANGELOG.md`; commit messages stay short.
 
 ## Conventions
 

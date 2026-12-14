@@ -31,17 +31,21 @@ two reference tables — the [topic map](#topic-map) and
 | 📄 after a heading or term | A one-page concept deep dive, or an essay challenge page |
 | (HL only) | Not examinable at SL — SL students can skip it |
 
-Suggested study path:
+Suggested study path (the [front page](index.md) lists every page in
+learning order, so a CNN comes before diffusion and the models come before
+the hybrids that combine them):
 
-1. Read the summary sections below, top to bottom.
-2. Open a 📄 concept page wherever a topic needs more than the summary
+1. Read the [exam format](notes/exam-format.md) page: Section B is a short
+   run of questions ending in one long evaluative part, not only an essay.
+2. Read the summary sections below, top to bottom.
+3. Open a 📄 concept page wherever a topic needs more than the summary
    gives (see the [topic map](#topic-map)).
-3. Learn the vocabulary and figures: [glossary](notes/glossary.md) and
+4. Learn the vocabulary and figures: [glossary](notes/glossary.md) and
    [diagrams](notes/diagrams.md).
-4. Prepare for the long essay: the four challenge pages, then the
-   [evidence cheat sheet](notes/essay-evidence-cheat-sheet.md) and the
+5. Prepare for the long evaluative question: the four challenge pages, then
+   the [evidence cheat sheet](notes/essay-evidence-cheat-sheet.md) and the
    [worked essay answers](notes/worked-essay-answers.md).
-5. Test yourself: [practice questions](notes/practice-questions.md) cold,
+6. Test yourself: [practice questions](notes/practice-questions.md) cold,
    then the [mark scheme](notes/practice-mark-scheme.md), then the
    [self-test checklist](notes/exam-prep.md#self-test-checklist).
 
@@ -112,7 +116,7 @@ predefined objective or style. Inputs can be:
 
 - Generate images via an iterative [denoising](notes/glossary.md#denoising-appendix-only) process.
 - Start from [noise injection](notes/glossary.md#noise-injection): random noise as the starting point.
-- A neural denoiser — typically a [CNN](notes/glossary.md#convolutional-neural-network-cnn) [📄](notes/convolutional-neural-networks.md) — repeatedly refines
+- A neural denoiser — typically a [CNN](notes/glossary.md#convolutional-neural-network-cnn) [📄](notes/convolutional-neural-networks.md) [layers and settings 📄](notes/cnn-architecture.md) — repeatedly refines
   the noisy image over many steps until it becomes a coherent output (see
   [Figure 1 in notes/diagrams.md](notes/diagrams.md#figure-1--diffusion-model-denoising-process)).
 - What the model produces is determined by its training data: a model
@@ -177,14 +181,14 @@ models, GANs and hybrid models, but only a broad understanding of VAEs
 and flow-based models individually (know what they're for and their one key
 mechanism — latent space vs. reversible mapping — not deep internals).
 
-## Evaluating generative AI models
+## Evaluating generative AI models [📄](notes/model-evaluation-metrics.md)
 
 Visionary Studios' evaluation criteria (good source of "evaluate/discuss"
 exam prompts):
 
 1. Output quality — resolution, photorealism, stylistic coherence with
    project goals.
-2. Computational efficiency — can existing infrastructure train/deploy
+2. Computational efficiency [📄](notes/ml-hardware.md) — can existing infrastructure train/deploy
    the model without unacceptable delay or resource cost?
 3. [Training stability](notes/glossary.md#training-stability) [📄](notes/ethics-and-training.md) — some models destabilize easily
    (repetitive/suboptimal output); more stable alternatives may cost more
@@ -202,7 +206,7 @@ exam prompts):
    - Style adherence: conditional/text-to-image models must keep
      generated output aligned to the prompt's intended style.
 
-## Ethical and legal considerations [📄](notes/ethics-and-training.md)
+## Ethical and legal considerations [📄](notes/ethics-and-training.md) [📄](notes/ml-ethics-checklist.md)
 
 1. [Dataset curation](notes/glossary.md#dataset-curation) — training data must be vetted to exclude
    copyrighted material and satisfy IP law.
@@ -239,17 +243,19 @@ Every summary section, with the pages that go deeper on it.
 | Summary section | Level | Concept pages 📄 | Essay challenge page | Also see |
 |---|---|---|---|---|
 | [Image generation techniques](#image-generation-techniques-) | SL + HL | [Conditioning image generation](notes/conditioning-image-generation.md), [Segmentation maps](notes/segmentation-maps.md) | — | [Conditional vs. unconditional chart](notes/diagrams.md#conditional-vs-unconditional-generation-quick-reference) |
-| [Diffusion models](#diffusion-models-sl--hl-) | SL + HL | [Diffusion models](notes/diffusion-models.md), [Convolutional neural networks](notes/convolutional-neural-networks.md) | [Diffusion cost](notes/challenge-diffusion-cost.md) | [Figure 1](notes/diagrams.md#figure-1--diffusion-model-denoising-process) |
+| [Diffusion models](#diffusion-models-sl--hl-) | SL + HL | [Diffusion models](notes/diffusion-models.md), [Convolutional neural networks](notes/convolutional-neural-networks.md), [CNN architecture](notes/cnn-architecture.md) (Theme A bridge), [Hardware and cloud](notes/ml-hardware.md) (Theme A bridge) | [Diffusion cost](notes/challenge-diffusion-cost.md) | [Figure 1](notes/diagrams.md#figure-1--diffusion-model-denoising-process) |
 | [GANs](#generative-adversarial-networks--gans-hl-only-lines-4859-) | HL only | [GAN mechanics](notes/gan-mechanics.md) | [GAN balance](notes/challenge-gan-balance.md) | [Figure 2](notes/diagrams.md#figure-2--gan-architecture) |
 | [Hybrid models](#hybrid-models-hl-only-lines-6075-) (VAEs, flow-based) | HL only | [Hybrid models](notes/hybrid-models.md), [Latent space](notes/latent-space.md) | [Hybrid trade-offs](notes/challenge-hybrid-tradeoffs.md) | [Model comparison table](notes/diagrams.md#model-comparison-revision-table) |
-| [Evaluating generative AI models](#evaluating-generative-ai-models) | SL + HL | [Ethics and training](notes/ethics-and-training.md) (training stability), [Conditioning image generation](notes/conditioning-image-generation.md) (consistency) | — | [Model comparison table](notes/diagrams.md#model-comparison-revision-table) |
-| [Ethical and legal considerations](#ethical-and-legal-considerations-) | SL + HL | [Ethics and training](notes/ethics-and-training.md) | [Dataset ethics](notes/challenge-dataset-ethics.md) | — |
-| [Challenges faced](#challenges-faced-as-framed-by-the-booklet) | SL + HL (first two), HL only (last two) | — | All four pages above | [Essay technique](notes/exam-prep.md#long-essay-questions-6-marks-sl--12-marks-hl) |
+| [Evaluating generative AI models](#evaluating-generative-ai-models-) | SL + HL | [Ethics and training](notes/ethics-and-training.md) (training stability), [Conditioning image generation](notes/conditioning-image-generation.md) (consistency), [Model evaluation metrics](notes/model-evaluation-metrics.md) (Theme A bridge) | — | [Model comparison table](notes/diagrams.md#model-comparison-revision-table) |
+| [Ethical and legal considerations](#ethical-and-legal-considerations--) | SL + HL | [Ethics and training](notes/ethics-and-training.md), [ML ethics checklist](notes/ml-ethics-checklist.md) (Theme A bridge) | [Dataset ethics](notes/challenge-dataset-ethics.md) | — |
+| [Challenges faced](#challenges-faced-as-framed-by-the-booklet) | SL + HL (first two), HL only (last two) | — | All four pages above | [Essay technique](notes/exam-prep.md#long-evaluative-question-6-marks-sl--12-marks-hl) |
 
 ## Revision and exam tools
 
 | Page | What's in it | When to use it |
 |---|---|---|
+| [Exam format](notes/exam-format.md) | Paper 1 and Section B structure, mark patterns, command terms and how much to write | Before anything else |
+| [Machine learning fundamentals](notes/ml-fundamentals.md) | Types of learning, perceptron and networks, data preprocessing, model selection (Theme A bridge) | Before the CNN and diffusion pages |
 | [Glossary](notes/glossary.md) | Every case-study term, SL + HL first, then HL only | Any time you meet an unfamiliar word |
 | [Diagrams](notes/diagrams.md) | Redrawn booklet figures, a five-model comparison table, a conditional vs. unconditional chart | Learning the models; drawing a diagram in an answer |
 | [Exam prep](notes/exam-prep.md) | How Paper 1 uses the case study, command terms, essay technique, cause→effect chains, self-test checklist | Before starting practice |
