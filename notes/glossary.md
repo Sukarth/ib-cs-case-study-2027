@@ -19,7 +19,7 @@ generated outputs don't produce exclusionary or inaccurate representations.
 The ability of a model to generate a recurring character or motif with a
 uniform appearance across multiple separate images.
 
-### Convolutional neural network (CNN)
+### Convolutional neural network (CNN) [📄](convolutional-neural-networks.md)
 
 A neural network architecture (using convolutional filters over spatial
 data) commonly used as the neural denoiser inside diffusion models.
