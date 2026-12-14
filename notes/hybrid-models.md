@@ -20,6 +20,8 @@ because they're the two most common ingredients a hybrid is built *from*.
   trace exactly how any given image was formed by running the mapping
   backwards. Best when precision, reproducibility or transparency matters.
 
+![A flow-based model's reversible mapping: random noise maps forward to a realistic image, and the exact same mapping run backwards recovers the original noise with no information lost](images/flow-based-reversible-mapping.svg)
+
 Only a broad understanding of these two is expected — know what each is
 for and its one key mechanism (latent space vs. reversible mapping), not
 deep internals.
