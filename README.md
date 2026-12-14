@@ -103,9 +103,10 @@ predefined objective or style. Inputs can be:
   learned during training, i.e. it samples from what it learned, unguided.
 - Useful for: exploratory/abstract creativity, novel unexpected visuals, and
   generating synthetic training datasets for other AI models.
-- Real-world example: NVIDIA's StyleGAN — samples a random face with no
-  text/label/sketch input at all, used for royalty-free stock imagery and
-  privacy-safe synthetic data.
+- Real-world example: NVIDIA's
+  [StyleGAN](https://arxiv.org/abs/1812.04948) — samples a random face
+  with no text/label/sketch input at all, used for royalty-free stock
+  imagery and privacy-safe synthetic data.
 
 ## Diffusion models (SL + HL) [📄](notes/diffusion-models.md)
 
