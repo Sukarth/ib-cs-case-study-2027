@@ -6,6 +6,11 @@ flow-based) to overcome the limits of any single approach.
 
 ## The two building blocks covered here
 
+Each of these is a standalone generative approach in its own right, not a
+hybrid — a VAE or a flow-based model used alone is no different in kind
+from a GAN or a diffusion model used alone. They're covered on this page
+because they're the two most common ingredients a hybrid is built *from*.
+
 - [Variational autoencoder (VAE)](glossary.md#variational-autoencoder-vae) —
   learns to represent images in a [latent space](latent-space.md) (see that
   page for a worked example). Best when flexibility, experimentation or
