@@ -1,11 +1,11 @@
 # Diffusion models
 
-[Glossary entry](glossary.md#diffusion-model): a generative model that creates
+[Glossary entry](glossary.md#diffusion-model-): a generative model that creates
 images via an iterative noise-injection-then-denoising process.
 
 ## What it looks like
 
-- Start from a canvas of pure random [noise](glossary.md#noise-injection) —
+- Start from a canvas of pure random [noise](glossary.md#noise-injection-) —
   same size as the image you want to end up with.
 - A neural denoiser (a [CNN](convolutional-neural-networks.md)) looks at the noisy canvas and predicts "what part
   of this is noise", then removes a bit of it.
@@ -27,9 +27,9 @@ detail is being added.
 
 | Term | Role |
 |---|---|
-| [Noise injection](glossary.md#noise-injection) | The starting point: a canvas of random values, not yet anything. |
-| [Denoising](glossary.md#denoising-appendix-only) | The repeated predict-and-remove-a-bit-of-noise step that turns that canvas into an image. |
-| [Denoising diffusion probabilistic model (DDPM)](glossary.md#denoising-diffusion-probabilistic-model-ddpm) | The formal recipe behind this: during training, known amounts of noise are added to real images step by step; generation just runs that process backwards. |
+| [Noise injection](glossary.md#noise-injection-) | The starting point: a canvas of random values, not yet anything. |
+| [Denoising](glossary.md#denoising-appendix-only-) | The repeated predict-and-remove-a-bit-of-noise step that turns that canvas into an image. |
+| [Denoising diffusion probabilistic model (DDPM)](glossary.md#denoising-diffusion-probabilistic-model-ddpm-) | The formal recipe behind this: during training, known amounts of noise are added to real images step by step; generation just runs that process backwards. |
 
 ```mermaid
 flowchart LR
@@ -64,7 +64,7 @@ is a mix of reds and greens.
 
 ## Where the work happens: latent diffusion
 
-- Stable Diffusion does not denoise the full picture. A [VAE](glossary.md#variational-autoencoder-vae) first
+- Stable Diffusion does not denoise the full picture. A [VAE](glossary.md#variational-autoencoder-vae-) first
   compresses it, and the denoising runs on the compressed version, which is
   decoded back to an image at the end.
 - Size example: a 512 by 512 colour image (786,432 values) becomes a 64 by
@@ -109,8 +109,8 @@ determining output content.
 ## See also
 
 - [Convolutional neural networks (CNN)](convolutional-neural-networks.md) — the denoiser itself
-- [Noise injection](glossary.md#noise-injection)
-- [Denoising diffusion probabilistic model (DDPM)](glossary.md#denoising-diffusion-probabilistic-model-ddpm)
+- [Noise injection](glossary.md#noise-injection-)
+- [Denoising diffusion probabilistic model (DDPM)](glossary.md#denoising-diffusion-probabilistic-model-ddpm-)
 - [Challenge: diffusion cost](challenge-diffusion-cost.md): the essay page
 - [Links](links.md): videos and reading
 - [Figure 1 in diagrams.md](diagrams.md#figure-1--diffusion-model-denoising-process) — the booklet's own version of this diagram

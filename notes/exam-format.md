@@ -18,7 +18,7 @@ papers; the specimen papers are all that exists before May 2027.
 | Total marks | 50 | 80 |
 | Section A (Theme A, extended response) | 38 marks | 56 marks |
 | Section B (case study) | 12 marks | 24 marks |
-| Challenges you research | 2 (diffusion cost, dataset ethics) | 4 (the SL two, plus [GAN](glossary.md#generative-adversarial-network-gan) balance and hybrid trade-offs) |
+| Challenges you research | 2 (diffusion cost, dataset ethics) | 4 (the SL two, plus [GAN](glossary.md#generative-adversarial-network-gan-) balance and hybrid trade-offs) |
 | Time per mark | about 1.5 min | about 1.5 min |
 | Time for Section B | about 18 min | about 36 min |
 

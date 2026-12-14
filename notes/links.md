@@ -27,7 +27,7 @@ numbers are from the 2027 Computer Science guide, as supplied in the class Proje
 | A4.3.6 | Reinforcement learning | HL | Question 4(e) |
 | A4.3.7 | Genetic algorithms | HL | Not in the case study booklet |
 | A4.3.8 | Artificial neural networks | HL | Not asked directly |
-| A4.3.9 | [CNN](glossary.md#convolutional-neural-network-cnn) architecture | HL | Question 4(a): name a layer |
+| A4.3.9 | [CNN](glossary.md#convolutional-neural-network-cnn-) architecture | HL | Question 4(a): name a layer |
 | A4.3.10 | Model selection and comparison | HL | Not asked directly |
 | A4.4.1 | Ethics of machine learning | SL + HL | Question 4(f): an NLP comment-monitoring scenario |
 | A4.4.2 | Ethics of technology in daily life | SL + HL | Not asked directly |
@@ -46,14 +46,14 @@ numbers are from the 2027 Computer Science guide, as supplied in the class Proje
 
 | Video | Channel | Topic | Level | Checked |
 |---|---|---|---|---|
-| [But how do AI images and videos actually work? Guest video by Welch Labs](https://www.youtube.com/watch?v=iv-5mZ_9CPY) | 3Blue1Brown | [Diffusion model](glossary.md#diffusion-model) and conditioning | SL + HL | Title and channel |
+| [But how do AI images and videos actually work? Guest video by Welch Labs](https://www.youtube.com/watch?v=iv-5mZ_9CPY) | 3Blue1Brown | [Diffusion model](glossary.md#diffusion-model-) and conditioning | SL + HL | Title and channel |
 | [How AI Image Generators Work (Stable Diffusion / Dall-E)](https://www.youtube.com/watch?v=1CIpzeNxIhU) | Computerphile | Diffusion | SL + HL | Title and channel |
 | [How AI "Understands" Images (CLIP)](https://www.youtube.com/watch?v=KcSXcpluDe4) | Computerphile | Text prompts and images | SL + HL | Title and channel |
 | [Diffusion Models for AI Image Generation](https://www.youtube.com/watch?v=x2GRE-RzmD8) | IBM Technology | Diffusion, 12 minutes | SL + HL | Title and channel |
-| [26. Generative Adversarial Networks](https://www.youtube.com/watch?v=OW_2zFqQ1TA) | Taylor Sparks | [GAN](glossary.md#generative-adversarial-network-gan), 15 minutes | HL | Title and channel |
-| [CS 152 NN, 16: GANs: Mode Collapse](https://www.youtube.com/watch?v=TLc6u8jwt7M) | Neil Rhodes | [Mode collapse](glossary.md#mode-collapse) | HL | Title and channel |
+| [26. Generative Adversarial Networks](https://www.youtube.com/watch?v=OW_2zFqQ1TA) | Taylor Sparks | [GAN](glossary.md#generative-adversarial-network-gan-), 15 minutes | HL | Title and channel |
+| [CS 152 NN, 16: GANs: Mode Collapse](https://www.youtube.com/watch?v=TLc6u8jwt7M) | Neil Rhodes | [Mode collapse](glossary.md#mode-collapse-) | HL | Title and channel |
 | [Overcoming the Curse of Dimensionality and Mode Collapse](https://www.youtube.com/watch?v=lO4HDchiegY) | Institute for Advanced Study (Ke Li) | Mode collapse, a research talk | HL | Title and channel |
-| [Variational Autoencoders, EXPLAINED!](https://www.youtube.com/watch?v=fcvYpzHmhvA) | CodeEmporium | [VAE](glossary.md#variational-autoencoder-vae) | HL | Title and channel |
+| [Variational Autoencoders, EXPLAINED!](https://www.youtube.com/watch?v=fcvYpzHmhvA) | CodeEmporium | [VAE](glossary.md#variational-autoencoder-vae-) | HL | Title and channel |
 | [What is a Variational Autoencoder (VAE)?](https://www.youtube.com/watch?v=gUWiYCforH8) | The Vibe Engineer | VAE | HL | Title and channel |
 | [Variational Autoencoder, VISUALLY EXPLAINED!](https://www.youtube.com/watch?v=h9kWaQQloPk) | Kapil Sachdeva | VAE | HL | Title and channel |
 

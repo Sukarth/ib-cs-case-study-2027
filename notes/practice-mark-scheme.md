@@ -13,26 +13,26 @@ before attempting them.
 
 | # | Points awarded | Max |
 |---|---|---|
-| Q1 | Random noise is used as the starting point for generating an image (1); in a [diffusion model](glossary.md#diffusion-model), instead of starting from an existing image (1) — this is [noise injection](glossary.md#noise-injection) | 2 |
-| Q2 | Starts from random noise (1); noise is removed gradually over many steps (1); each step uses a neural network (a [CNN](glossary.md#convolutional-neural-network-cnn)) as the denoiser (1); coherent structure appears step by step until the image is clear (1) | 3 |
-| Q3 | [Conditional](glossary.md#conditional): generation is constrained by a specific input such as a class label, sketch or [segmentation map](glossary.md#segmentation-map) (1); [unconditional](glossary.md#unconditional): no input, output sampled from patterns learned in training (1); contrast — conditional lets you steer output towards a predefined objective or style, unconditional gives no such control (1) | 3 |
+| Q1 | Random noise is used as the starting point for generating an image (1); in a [diffusion model](glossary.md#diffusion-model-), instead of starting from an existing image (1) — this is [noise injection](glossary.md#noise-injection-) | 2 |
+| Q2 | Starts from random noise (1); noise is removed gradually over many steps (1); each step uses a neural network (a [CNN](glossary.md#convolutional-neural-network-cnn-)) as the denoiser (1); coherent structure appears step by step until the image is clear (1) | 3 |
+| Q3 | [Conditional](glossary.md#conditional-): generation is constrained by a specific input such as a class label, sketch or [segmentation map](glossary.md#segmentation-map-) (1); [unconditional](glossary.md#unconditional-): no input, output sampled from patterns learned in training (1); contrast — conditional lets you steer output towards a predefined objective or style, unconditional gives no such control (1) | 3 |
 | Q4 | Intellectual property / copyright infringement from copyrighted material in the data (1); bias — skewed or unrepresentative output inherited from the data (1) | 2 |
 | Q5 | The dataset is far too large to review by hand (1); so whatever risk is in it is inherited unless filtered, and automatic filtering is imperfect (1) | 2 |
 | Q6 | Turbo/distilled variants use fewer denoising steps (1); each step is a full pass through the network, so less compute and time per image (1); supporting evidence, e.g. Stability AI's $0.04 vs $0.065 per image (1) | 3 |
-| Q7 | [Character consistency](glossary.md#character-consistency) is the goal — same appearance across separate generations (1); use an [embedding-based approach](glossary.md#embedding-based-approach-appendix-only), representing the character as a reusable identity vector (1); point the model back at that identity instead of re-describing the character in words each time (1) | 3 |
-| Q8 | A segmentation map labels regions of an image by category (1); using it as input gives high control over exact layout/structure, e.g. converting a signed-off layout into a realistic image ([image-to-image translation](glossary.md#image-to-image-translation)) (1) | 2 |
+| Q7 | [Character consistency](glossary.md#character-consistency-) is the goal — same appearance across separate generations (1); use an [embedding-based approach](glossary.md#embedding-based-approach-appendix-only-), representing the character as a reusable identity vector (1); point the model back at that identity instead of re-describing the character in words each time (1) | 3 |
+| Q8 | A segmentation map labels regions of an image by category (1); using it as input gives high control over exact layout/structure, e.g. converting a signed-off layout into a realistic image ([image-to-image translation](glossary.md#image-to-image-translation-)) (1) | 2 |
 
 ## Part B — Short questions (HL only)
 
 | # | Points awarded | Max |
 |---|---|---|
-| Q9 | A [GAN](glossary.md#generative-adversarial-network-gan) training failure (1); the generator produces only a limited range of outputs, often variations of one image, instead of the full diversity of the training data (1) | 2 |
-| Q10 | [Generator](glossary.md#generator) turns noise vectors into candidate images (1); [discriminator](glossary.md#discriminator) is updated on real and candidate images to tell them apart (1); generator is then updated to fool the current discriminator (1); repeat, so each network's target keeps moving (1) | 3 |
-| Q11 | The two networks optimize opposing objectives at the same time (1); discriminator too strong too early → rejects everything, generator gets no useful signal (1); generator wins too easily → settles on one output that fools the discriminator, [mode collapse](glossary.md#mode-collapse) (1); each network's target moves as the other improves / GANs rest on game theory rather than plain optimization (1) | 4 |
+| Q9 | A [GAN](glossary.md#generative-adversarial-network-gan-) training failure (1); the generator produces only a limited range of outputs, often variations of one image, instead of the full diversity of the training data (1) | 2 |
+| Q10 | [Generator](glossary.md#generator-) turns noise vectors into candidate images (1); [discriminator](glossary.md#discriminator-) is updated on real and candidate images to tell them apart (1); generator is then updated to fool the current discriminator (1); repeat, so each network's target keeps moving (1) | 3 |
+| Q11 | The two networks optimize opposing objectives at the same time (1); discriminator too strong too early → rejects everything, generator gets no useful signal (1); generator wins too easily → settles on one output that fools the discriminator, [mode collapse](glossary.md#mode-collapse-) (1); each network's target moves as the other improves / GANs rest on game theory rather than plain optimization (1) | 4 |
 | Q12 | Technique named (1); how it works (1); a trade-off (1). Options: Wasserstein loss (smoother signal; needs careful implementation); WGAN-GP (gradient penalty; a second loss term to tune); spectral normalization (limits discriminator's sharpness; only part of a fix); TTUR (different learning rates; two to tune); minibatch discrimination (penalizes low-diversity batches; extra per-batch cost); feature matching (generator matches average discriminator features; softer signal) | 3 |
 | Q13 | FID compares the distribution of generated images with real images (1); diversity is part of what it checks (1); so mode collapse gives a poor FID even when each image looks sharp (1). Credit also: it is still a proxy, not a perfect substitute for human judgment | 3 |
-| Q14 | [VAE](glossary.md#variational-autoencoder-vae): learns a latent-space representation of images (1); best for flexibility, experimentation, artistic exploration (1). [Flow-based](glossary.md#flow-based-model): learns an exact, reversible mapping between noise and image (1); best for precision, reproducibility, traceability (1) | 4 |
-| Q15 | No single architecture is good at everything (1); each has a different dominant weakness, e.g. GAN instability, diffusion cost, VAE blurriness (1); a [hybrid](glossary.md#hybrid-model) pairs one model's strength with another's gap, at the price of more engineering complexity (1); example such as latent diffusion (1) | 3 |
+| Q14 | [VAE](glossary.md#variational-autoencoder-vae-): learns a latent-space representation of images (1); best for flexibility, experimentation, artistic exploration (1). [Flow-based](glossary.md#flow-based-model-): learns an exact, reversible mapping between noise and image (1); best for precision, reproducibility, traceability (1) | 4 |
+| Q15 | No single architecture is good at everything (1); each has a different dominant weakness, e.g. GAN instability, diffusion cost, VAE blurriness (1); a [hybrid](glossary.md#hybrid-model-) pairs one model's strength with another's gap, at the price of more engineering complexity (1); example such as latent diffusion (1) | 3 |
 | Q16 | Extra data, such as a class label, is fed to both the generator and the discriminator (1); so the output can be steered or controlled (1) | 2 |
 | Q17 | Denoising runs inside a compressed latent space learned by an autoencoder, instead of on raw pixels (1); reported at least 2.7× faster than pixel-space diffusion (1); with at least 1.6× better FID, so quality improved too (1) | 3 |
 
@@ -57,10 +57,10 @@ justified conclusion scores; the reasoning matters, not which side wins.
 
 | Step | Points to look for |
 |---|---|
-| Mechanism | LAION-5B has 5.85 billion pairs, so [dataset curation](glossary.md#dataset-curation) review is automated and imperfect; risk is inherited unless filtered |
+| Mechanism | LAION-5B has 5.85 billion pairs, so [dataset curation](glossary.md#dataset-curation-) review is automated and imperfect; risk is inherited unless filtered |
 | IP evidence | Getty alleged 12M+ images in a US case; UK High Court (Nov 2025) did not decide whether training infringes, so the law is unsettled; model weights not ruled "copies" |
 | Bias evidence | 2025 study: 2,293,295 filtered images from five leading models reinforced traditional gender roles in everyday scenarios |
-| Evaluate | Curation reduces risk but cannot guarantee removal at this scale; pair it with [bias mitigation](glossary.md#bias-mitigation) and conservative sourcing |
+| Evaluate | Curation reduces risk but cannot guarantee removal at this scale; pair it with [bias mitigation](glossary.md#bias-mitigation-) and conservative sourcing |
 | HL extra | Distinguish IP (legal, unsettled) from bias (appears in client-facing output) and say why each needs a different response |
 
 ### Q20 — mode collapse and the business case
@@ -124,7 +124,7 @@ source.
 | Part | Points awarded | Max |
 |---|---|---|
 | (a)(i) | As D1 (a)(i) | 2 |
-| (a)(ii) | Encoder compresses an image to a point in a [latent space](glossary.md#latent-space) (1); decoder turns a point back into an image, so new points give new images (1) | 2 |
+| (a)(ii) | Encoder compresses an image to a point in a [latent space](glossary.md#latent-space-) (1); decoder turns a point back into an image, so new points give new images (1) | 2 |
 | (b) | Two named architectures combined (1); a real example (1), for example latent diffusion (VAE plus diffusion, behind Stable Diffusion), VAE plus GAN, or adversarial distillation (GAN plus diffusion, behind SDXL Turbo); how they work together (1), for example denoising runs inside the VAE's latent space, or a discriminator judges a fast model against a slow one; the benefit (1) | 4 |
 | (c) | Two strengths (1 each): for example faster, better quality, sharper than a plain VAE. Two weaknesses (1 each): for example an extra component to train, two training objectives to balance, a GAN part brings instability back. Max 2 each side | 4 |
 | (d) | GAN: sharp and fast, but unstable and at risk of mode collapse. VAE: flexible for exploration, but blurrier alone. A VAE plus GAN hybrid gives sharper output than a plain VAE, at the cost of two objectives to balance. Evidence that gains can be large and measurable: latent diffusion at least 2.7 times faster with at least 1.6 times better FID than pixel-space diffusion. Costs and limits of hybrids. Judgement tied to the studio: a hybrid makes a meaningful difference only if a sector needs both sharpness and exploration and the tuning cost is worth it; suggest testing on one sector first | 12 |

@@ -6,9 +6,9 @@ distinct.
 
 | Term | What it means | Why it matters |
 |---|---|---|
-| [Dataset curation](glossary.md#dataset-curation) | Vetting training data *before* it's used | Must exclude copyrighted material and satisfy IP law |
-| [Bias mitigation](glossary.md#bias-mitigation) | Checking for skewed/unfair patterns *carried through* from the dataset into generated output | Prevents exclusionary or inaccurate representations reaching clients/audiences |
-| [Training stability](glossary.md#training-stability) | How reliably the *training process itself* converges, independent of dataset content | Unstable training wastes compute time and can produce repetitive/suboptimal models; some architectures (e.g. GANs) are much less stable than others (e.g. diffusion models) |
+| [Dataset curation](glossary.md#dataset-curation-) | Vetting training data *before* it's used | Must exclude copyrighted material and satisfy IP law |
+| [Bias mitigation](glossary.md#bias-mitigation-) | Checking for skewed/unfair patterns *carried through* from the dataset into generated output | Prevents exclusionary or inaccurate representations reaching clients/audiences |
+| [Training stability](glossary.md#training-stability-) | How reliably the *training process itself* converges, independent of dataset content | Unstable training wastes compute time and can produce repetitive/suboptimal models; some architectures (e.g. GANs) are much less stable than others (e.g. diffusion models) |
 
 ## How they relate
 

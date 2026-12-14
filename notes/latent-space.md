@@ -1,6 +1,6 @@
 # Latent space (HL only)
 
-[Glossary entry](glossary.md#latent-space): a compressed, organized
+[Glossary entry](glossary.md#latent-space-): a compressed, organized
 representation of data learned by a model (e.g. a VAE), where similar
 images are placed close together.
 
@@ -44,5 +44,5 @@ idea, nearby = similar, is exactly the same.
 
 ## See also
 
-- [Variational autoencoder (VAE)](glossary.md#variational-autoencoder-vae)
+- [Variational autoencoder (VAE)](glossary.md#variational-autoencoder-vae-)
 - [Full glossary](glossary.md)

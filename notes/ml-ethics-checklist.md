@@ -2,7 +2,7 @@
 
 The Theme A list of machine learning ethical issues, each tied to the
 generative AI case study. The booklet itself names three ethical and legal
-points ([dataset curation](glossary.md#dataset-curation), bias and fairness, transparency and AI
+points ([dataset curation](glossary.md#dataset-curation-), bias and fairness, transparency and AI
 disclosure). The syllabus list is longer, so a question can ask about an
 issue the booklet never names. This page gives you something to say for
 each one.
@@ -15,9 +15,9 @@ Level marker: SL and HL.
 |---|---|---|
 | Accountability | Someone must be answerable for what the system does | If a generated image infringes copyright or harms someone, is the studio, the model vendor or the dataset provider responsible? |
 | Algorithmic fairness | The system should not treat groups of people unfairly | Generated images that systematically under-represent or stereotype some groups |
-| Bias | Systematic skew, often inherited from training data | A model trained on skewed data repeats the skew (see [bias mitigation](glossary.md#bias-mitigation)) |
+| Bias | Systematic skew, often inherited from training data | A model trained on skewed data repeats the skew (see [bias mitigation](glossary.md#bias-mitigation-)) |
 | Consent | People agreed to how their data or work is used | Artists and photographers whose work was scraped for training never agreed to it |
-| Environmental impact | The energy and resources used to build and run the system | Many [denoising](glossary.md#denoising-appendix-only) steps per image, multiplied by millions of images (see [diffusion cost challenge](challenge-diffusion-cost.md)) |
+| Environmental impact | The energy and resources used to build and run the system | Many [denoising](glossary.md#denoising-appendix-only-) steps per image, multiplied by millions of images (see [diffusion cost challenge](challenge-diffusion-cost.md)) |
 | Privacy | Personal information is protected | Training images that contain identifiable people or private places |
 | Security | The system and its data are protected from misuse | Stolen model weights, or the model used to produce convincing fakes |
 | Societal impact | Effects on jobs, culture and trust | Pressure on freelance illustrators; realistic fake images that weaken trust in real ones |
@@ -27,7 +27,7 @@ Level marker: SL and HL.
 
 | Booklet theme | Issues from the list that fit |
 |---|---|
-| [Dataset curation](glossary.md#dataset-curation) | Consent, privacy, accountability (who vetted the data) |
+| [Dataset curation](glossary.md#dataset-curation-) | Consent, privacy, accountability (who vetted the data) |
 | Bias and fairness | Bias, algorithmic fairness, societal impact |
 | Transparency and AI disclosure | Transparency, accountability |
 | Challenge: dataset ethics | All of the above, with the legal evidence on [dataset ethics challenge](challenge-dataset-ethics.md) |
@@ -41,7 +41,7 @@ Level marker: SL and HL.
 - Mitigation is not free: checking and balancing a dataset of billions of
   images needs automated tools that are themselves imperfect.
 - The booklet's term for this work is
-  [bias mitigation](glossary.md#bias-mitigation). The evidence is on
+  [bias mitigation](glossary.md#bias-mitigation-). The evidence is on
   [dataset ethics challenge](challenge-dataset-ethics.md).
 
 ## Emerging technology (A4.4.2)
@@ -71,7 +71,7 @@ Level marker: SL and HL.
 ## See also
 
 - [Ethics and training considerations](ethics-and-training.md): the booklet's
-  curation, bias mitigation and [training stability](glossary.md#training-stability)
+  curation, bias mitigation and [training stability](glossary.md#training-stability-)
 - [Challenge: dataset ethics](challenge-dataset-ethics.md)
 - [Essay evidence cheat sheet](essay-evidence-cheat-sheet.md)
 - [Links](links.md): the syllabus statements this list comes from (A4.4)

@@ -1,6 +1,6 @@
 # GAN mechanics (HL only)
 
-[Glossary entry](glossary.md#generative-adversarial-network-gan): a
+[Glossary entry](glossary.md#generative-adversarial-network-gan-): a
 generative architecture made of two competing networks — a generator and a
 discriminator — trained together.
 
@@ -8,10 +8,10 @@ discriminator — trained together.
 
 | Network | Role |
 |---|---|
-| [Generator](glossary.md#generator) | Takes a [D-dimensional noise vector](glossary.md#d-dimensional-noise-vector) — a list of D random numbers — and transforms it into a candidate image. |
-| [Discriminator](glossary.md#discriminator) | Looks at an image, real or candidate, and predicts whether it's real. |
+| [Generator](glossary.md#generator-) | Takes a [D-dimensional noise vector](glossary.md#d-dimensional-noise-vector-) — a list of D random numbers — and transforms it into a candidate image. |
+| [Discriminator](glossary.md#discriminator-) | Looks at an image, real or candidate, and predicts whether it's real. |
 
-This is the [adversarial dynamic](glossary.md#adversarial-dynamic): the
+This is the [adversarial dynamic](glossary.md#adversarial-dynamic-): the
 generator keeps trying to fool the discriminator, the discriminator keeps
 trying to catch fakes, and training pushes both to improve together. See
 [Figure 2 in diagrams.md](diagrams.md#figure-2--gan-architecture) for the
@@ -35,7 +35,7 @@ other to completion:
 
 ## When it goes wrong: mode collapse
 
-[Mode collapse](glossary.md#mode-collapse) is what happens when the
+[Mode collapse](glossary.md#mode-collapse-) is what happens when the
 generator finds *one* output that reliably fools the discriminator and
 keeps producing minor variations of just that, instead of covering the
 full range of the training data.
@@ -54,8 +54,8 @@ The basic design can be adapted. Details and sources are in the
 
 | Variant | One-line idea |
 |---|---|
-| Conditional GAN (cGAN) | Feed extra data (e.g. a class label) to both networks so the output can be steered — the GAN version of [conditional](glossary.md#conditional) generation, see [conditioning image generation](conditioning-image-generation.md#the-four-main-approaches) |
-| CycleGAN | [Image-to-image translation](glossary.md#image-to-image-translation) without paired examples |
+| Conditional GAN (cGAN) | Feed extra data (e.g. a class label) to both networks so the output can be steered — the GAN version of [conditional](glossary.md#conditional-) generation, see [conditioning image generation](conditioning-image-generation.md#the-four-main-approaches) |
+| CycleGAN | [Image-to-image translation](glossary.md#image-to-image-translation-) without paired examples |
 | StyleGAN | A redesigned generator giving finer control over high-resolution output |
 
 ## Why it matters for Visionary Studios

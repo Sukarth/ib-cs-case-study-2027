@@ -11,11 +11,11 @@ link only; notes below paraphrase it, they don't quote it):
 Scenario company: Visionary Studios, a creative design company evaluating
 generative AI to produce images for advertising campaigns, concept art and
 digital media. They compare
-[diffusion models](notes/glossary.md#diffusion-model),
-[GANs](notes/glossary.md#generative-adversarial-network-gan)
-(HL) and [hybrid models](notes/glossary.md#hybrid-model)
+[diffusion models](notes/glossary.md#diffusion-model-),
+[GANs](notes/glossary.md#generative-adversarial-network-gan-)
+(HL) and [hybrid models](notes/glossary.md#hybrid-model-)
 (HL), each offering unique capabilities in
-[image generation](notes/glossary.md#image-generation).
+[image generation](notes/glossary.md#image-generation-).
 
 ## Start here
 
@@ -85,23 +85,23 @@ flowchart TB
 
 ## Image generation techniques [📄](notes/conditioning-image-generation.md)
 
-### [Text-to-image generation](notes/glossary.md#text-to-image-generation-appendix-only)
+### [Text-to-image generation](notes/glossary.md#text-to-image-generation-appendix-only-)
 
 - Generates an image from a text prompt (e.g. DALL·E, Stable Diffusion).
 - Lets a user translate a written description into a visual output.
 - Good for: concept art, advertising — anything needing a specific theme/style.
 
-### [Conditional](notes/glossary.md#conditional) image generation
+### [Conditional](notes/glossary.md#conditional-) image generation
 
 Generates images constrained by a specific input, so the output matches a
 predefined objective or style. Inputs can be:
 - Class labels → class-conditional models generate a specific category
   of image (e.g. "a dog", "a landscape").
-- Sketches / [segmentation maps](notes/glossary.md#segmentation-map) [📄](notes/segmentation-maps.md) →
-  [image-to-image translation](notes/glossary.md#image-to-image-translation)
+- Sketches / [segmentation maps](notes/glossary.md#segmentation-map-) [📄](notes/segmentation-maps.md) →
+  [image-to-image translation](notes/glossary.md#image-to-image-translation-)
   turns one image type into another (sketch → realistic render, black-and-white → colour).
 
-### [Unconditional](notes/glossary.md#unconditional) image generation
+### [Unconditional](notes/glossary.md#unconditional-) image generation
 
 - No predefined input at all — the model generates purely from patterns
   learned during training, i.e. it samples from what it learned, unguided.
@@ -114,9 +114,9 @@ predefined objective or style. Inputs can be:
 
 ## Diffusion models (SL + HL) [📄](notes/diffusion-models.md)
 
-- Generate images via an iterative [denoising](notes/glossary.md#denoising-appendix-only) process.
-- Start from [noise injection](notes/glossary.md#noise-injection): random noise as the starting point.
-- A neural denoiser — typically a [CNN](notes/glossary.md#convolutional-neural-network-cnn) [📄](notes/convolutional-neural-networks.md) — repeatedly refines
+- Generate images via an iterative [denoising](notes/glossary.md#denoising-appendix-only-) process.
+- Start from [noise injection](notes/glossary.md#noise-injection-): random noise as the starting point.
+- A neural denoiser — typically a [CNN](notes/glossary.md#convolutional-neural-network-cnn-) [📄](notes/convolutional-neural-networks.md) — repeatedly refines
   the noisy image over many steps until it becomes a coherent output (see
   [Figure 1 in notes/diagrams.md](notes/diagrams.md#figure-1--diffusion-model-denoising-process)).
 - What the model produces is determined by its training data: a model
@@ -126,7 +126,7 @@ predefined objective or style. Inputs can be:
 - Weakness: the iterative, step-by-step nature is computationally expensive
   — this is the central engineering trade-off for diffusion models, and a
   named "challenge" in the case study.
-- Modern diffusion models formalize this with the [denoising diffusion probabilistic model (DDPM)](notes/glossary.md#denoising-diffusion-probabilistic-model-ddpm): a
+- Modern diffusion models formalize this with the [denoising diffusion probabilistic model (DDPM)](notes/glossary.md#denoising-diffusion-probabilistic-model-ddpm-): a
   formal model of gradually adding noise (training) and gradually removing it
   (generation).
 
@@ -136,15 +136,15 @@ Two neural networks trained against each other:
 
 | Network                                                             | Role                                                                                                           |
 |----------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| [Generator](notes/glossary.md#generator)             | Takes a [D-dimensional noise vector](notes/glossary.md#d-dimensional-noise-vector) and transforms it into a candidate (fake) image. |
-| [Discriminator](notes/glossary.md#discriminator)     | Compares candidate images against real training images and predicts real vs. fake.                            |
+| [Generator](notes/glossary.md#generator-)             | Takes a [D-dimensional noise vector](notes/glossary.md#d-dimensional-noise-vector-) and transforms it into a candidate (fake) image. |
+| [Discriminator](notes/glossary.md#discriminator-)     | Compares candidate images against real training images and predicts real vs. fake.                            |
 
-- This is the [adversarial dynamic](notes/glossary.md#adversarial-dynamic): the generator improves by
+- This is the [adversarial dynamic](notes/glossary.md#adversarial-dynamic-): the generator improves by
   learning to fool the discriminator; the discriminator improves by learning
   to catch fakes. Training pushes both networks to improve together.
 - Strength: produces sharp, high-quality images.
 - Weakness: training is unstable and prone to
-  [mode collapse](notes/glossary.md#mode-collapse) — the generator
+  [mode collapse](notes/glossary.md#mode-collapse-) — the generator
   settles on producing only a narrow range of outputs instead of the full
   diversity of the training data (e.g. it only ever generates one type of
   face). Various mitigation techniques exist for this.
@@ -156,14 +156,14 @@ See [Figure 2 in notes/diagrams.md](notes/diagrams.md#figure-2--gan-architecture
 Combine more than one generative approach to overcome a single model's
 limitations — better quality, more control over attributes, more flexibility.
 
-- [Variational autoencoders (VAEs)](notes/glossary.md#variational-autoencoder-vae)
-  - Learn to represent images in a [latent space](notes/glossary.md#latent-space) [📄](notes/latent-space.md): a compressed,
+- [Variational autoencoders (VAEs)](notes/glossary.md#variational-autoencoder-vae-)
+  - Learn to represent images in a [latent space](notes/glossary.md#latent-space-) [📄](notes/latent-space.md): a compressed,
     organized encoding where similar images sit close together.
   - Generating/modifying images = moving around in or sampling from that
     latent space.
   - Best when: flexibility, experimentation, artistic exploration matter.
 
-- [Flow-based models](notes/glossary.md#flow-based-model)
+- [Flow-based models](notes/glossary.md#flow-based-model-)
   - Learn an exact, reversible mapping between random noise and a
     realistic image (no information loss either direction).
   - Because it's reversible, you can trace exactly how a given image was
@@ -190,7 +190,7 @@ exam prompts):
    project goals.
 2. Computational efficiency [📄](notes/challenge-diffusion-cost.md) — can existing infrastructure train/deploy
    the model without unacceptable delay or resource cost?
-3. [Training stability](notes/glossary.md#training-stability) [📄](notes/ethics-and-training.md) — some models destabilize easily
+3. [Training stability](notes/glossary.md#training-stability-) [📄](notes/ethics-and-training.md) — some models destabilize easily
    (repetitive/suboptimal output); more stable alternatives may cost more
    time/compute.
 4. Flexibility and scalability — adaptable across use cases (ads, concept
@@ -199,16 +199,16 @@ exam prompts):
    unaffordable — see [diffusion cost](notes/challenge-diffusion-cost.md)
    for how that cost scales.
 5. Consistency — needed for brand identity/artistic coherence:
-   - [Character consistency](notes/glossary.md#character-consistency) [📄](notes/conditioning-image-generation.md): same character/motif must look
+   - [Character consistency](notes/glossary.md#character-consistency-) [📄](notes/conditioning-image-generation.md): same character/motif must look
      uniform across many images;
-     [embedding-based approaches](notes/glossary.md#embedding-based-approach-appendix-only)
+     [embedding-based approaches](notes/glossary.md#embedding-based-approach-appendix-only-)
      help with this.
    - Style adherence: conditional/text-to-image models must keep
      generated output aligned to the prompt's intended style.
 
 ## Ethical and legal considerations [📄](notes/ethics-and-training.md) [📄](notes/ml-ethics-checklist.md)
 
-1. [Dataset curation](notes/glossary.md#dataset-curation) — training data must be vetted to exclude
+1. [Dataset curation](notes/glossary.md#dataset-curation-) — training data must be vetted to exclude
    copyrighted material and satisfy IP law.
 2. Bias and fairness — datasets must be checked for biases that would
    cause exclusionary or inaccurate representation in outputs.
@@ -222,7 +222,7 @@ SL + HL:
   computational cost for photorealistic images.
   [📄](notes/challenge-diffusion-cost.md)
 - Navigating ethical issues of large training datasets — IP and
-  [bias mitigation](notes/glossary.md#bias-mitigation) specifically.
+  [bias mitigation](notes/glossary.md#bias-mitigation-) specifically.
   [📄](notes/challenge-dataset-ethics.md)
 
 HL only:
